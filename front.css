@@ -198,3 +198,15 @@ body.game .play .side:not(.special) .cards button.card{width:var(--hand-width)}
  body.game .play .side:not(.special) .cards{--hand-width:min(22vw,100px,16dvh)}
 }
 
+
+body.game #app{grid-template-columns:minmax(0,1fr)}
+body.game #app .play{width:100%;max-width:100vw;min-width:0;animation:none}
+body.game .play .side:not(.special) .cards>.guide.ten{
+ position:absolute;inset:auto auto calc(100% + 7px) 50%;transform:translateX(-50%);margin:0;width:max-content;max-width:96vw;display:flex;flex-direction:row;align-items:center;gap:12px;padding:4px 9px;height:44px;box-sizing:border-box;z-index:12;border-radius:14px;background:#14273f;animation:none
+}
+body.game .play .side .cards>.guide.ten .row{display:flex;align-items:center;width:auto;gap:7px;flex-wrap:nowrap}
+body.game .play .side .cards>.guide.ten .row button{min-height:32px;height:32px;padding:3px 10px;box-shadow:none;white-space:nowrap;font-size:16px}
+body.game .play .side .cards>.guide.ten b{font:600 14px "Noto Sans KR",sans-serif;color:white}
+body.game .play .side .cards>.guide.ten small{display:none}
+@media(max-width:740px){body.game .play .side .cards>.guide.ten b{display:none}body.game .play .side .cards>.guide.ten .row button{font-size:clamp(12px,3.8vw,16px);padding:3px 6px}}
+

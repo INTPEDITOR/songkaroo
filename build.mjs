@@ -124,6 +124,7 @@ page=page.replace('✦ 증강 모드','증강 모드').replace(/\.mode button\.o
 page=page.replace('<header><div><button onclick="settings()">⚙ 설정</button></div></header>','')
 .replace('if(sel===k)return cancelPick();perkChoice=',"if(g.opts.every(a=>a.every(m=>!m.steps.length&&m.burn==null))){sel=k;trail=[];index=0;return send('play')} if(sel===k)return cancelPick();perkChoice=")
 if(!page.includes('index=0;return send('))throw Error('missing direct discard')
+page=page.replace(':hand(pass)+guideHtml)',':guideHtml.includes("guide ten")?discardHand(hand(pass),guideHtml):hand(pass)+guideHtml)')
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
 
