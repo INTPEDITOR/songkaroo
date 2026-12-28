@@ -1,0 +1,171 @@
+
+body.game{background:radial-gradient(ellipse at 50% 36%,#318f9a,#175770 60%,#102d49);--ink:#102d49;--pop:#8df6de}
+.game #account{display:none}
+.game header{height:54px;position:relative;z-index:5;padding:6px 2vw}
+.game .play{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding:0 0 14px;min-height:0;max-width:none;width:100%;position:relative;--size:min(74vw, max(335px,calc(96dvh - 225px)),780px)}
+.arena{position:relative;width:var(--size);flex:none;margin-bottom:calc(var(--size)*.035 + 10px)}
+.arena .tableWrap{width:100%;max-width:none}
+.arena:before{content:'';position:absolute;inset:6% 2% -4%;border-radius:32%;background:#02183285;filter:blur(20px)}
+.seat{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;color:white;background:linear-gradient(110deg,#112f49,#153e56ee);border:2px solid #ffffff56;border-radius:44px 14px 14px 44px;width:clamp(155px,16vw,210px);padding:5px 10px 5px 5px;box-shadow:0 5px #09233c80;text-align:left}
+.s0,.s1{right:96%}.s2,.s3{left:96%}.s1,.s2{top:12%}.s0,.s3{bottom:9%}
+.seat>div{min-width:0}.seat b,.seat small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}.seat small{font-size:12px;color:var(--c)}
+.portrait{width:38%;aspect-ratio:1;flex:none;border-radius:50%;background:url(crew.jpg) 0 0/300% 200%;border:2px solid var(--c)}
+.s1 .portrait{background-position:50% 0}.s2 .portrait{background-position:100% 0}.s3 .portrait{background-position:0 100%}
+.goals{display:flex;gap:4px;padding:4px 0}.goals i{width:9px;height:9px;border-radius:50%;border:1px solid var(--c);background:#071f33}.goals .in{background:var(--c);box-shadow:0 0 5px var(--c)}
+.lit{border-color:var(--c);background:linear-gradient(110deg,#12354b,#135e70);box-shadow:0 0 0 2px white,0 0 25px var(--c)}
+.lit .portrait{animation:shineSeat 1.6s ease-in-out infinite alternate}
+@keyframes shineSeat{to{box-shadow:0 0 0 3px white,0 0 15px var(--c)}}
+.seat #expression[data-seat]{inset:50% auto auto 20%;transform:translate(-50%,-50%);width:100px;height:auto;aspect-ratio:1;animation:none;pointer-events:none}
+.seat #expression span{display:none}
+.game .side{display:flex;align-items:center;flex-direction:column;width:100%;max-width:none;background:none;border:none;box-shadow:none;padding:0;gap:6px;color:white;position:static;overflow:visible}
+.game .side .tools,.game .side .reactions{position:absolute;right:2vw;top:0;display:flex;flex-direction:column;z-index:6;padding:0}
+.game .side .reactions{top:auto;bottom:18px}
+.game .side .tools button,.game .side .emoteLaunch{background:#123752;color:white;border:1px solid #92dfec88;box-shadow:0 3px #0a2944}
+.game .side .cards{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-height:none;gap:8px;overflow:visible;padding:4px;order:2}
+.game .side .cards .card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:clamp(93px,14dvh,124px);height:clamp(119px,18dvh,160px);min-height:0;border:2px solid #153751;border-radius:14px;background:linear-gradient(155deg,#fff 46%,var(--pale));box-shadow:0 4px #09233b, inset 0 0 0 2px white,inset 0 0 0 3px var(--pale);padding:4px 1px;font-size:13px;line-height:1.25;transform:translateY(var(--rise)) rotate(var(--tilt));transition:transform .2s,box-shadow .2s;color:#153751}
+.game .side .cards .card b{font-size:15px;color:var(--hue)}
+.game .side .cards .card:after,.game .side .cards .card:before{display:none}
+.game .side .cards .card:is(:hover,:focus-visible,.selected){transform:translateY(-7px);box-shadow:0 0 0 3px #8df6de,0 0 18px #8df6deaa;z-index:3}
+.game .side .cards .blocked{opacity:1;filter:grayscale(.85) brightness(.84)}
+.gemArt{display:block;height:52%;aspect-ratio:1;color:var(--hue)}
+.game .side .turnTitle,.game .side .guide,.game .side .abilities,.game .side .buffline{border-radius:15px;color:white;background:#102d49;padding:6px 12px;max-width:96vw}
+.game .side :is(.turnTitle strong,.guide b,.guide small,.abilities small,.buffline small){color:white}
+.game .side .guide{order:1}.game .side .guide button{min-height:36px}
+.game .side.special{background:#133850;border:2px solid #88f5de;border-radius:20px;padding:14px;max-width:min(500px,96vw);color:white}
+.game .special .tools,.game .special .reactions{position:static;flex-direction:row}
+.champ{width:100%;border-radius:14px}.result,.pending,.waiting{color:#14384e;background:white;border-radius:12px;padding:10px}
+.game .draft button{animation:flipIn .3s both}.draft button:nth-of-type(2){animation-delay:.06s}.draft button:nth-of-type(3){animation-delay:.12s}
+@keyframes flipIn{from{opacity:0;transform:perspective(480px) rotateX(48deg)}}
+.arena .board{background:repeating-linear-gradient(117deg,#94643009 0 1px,transparent 2px 6px, #fff3 7px,transparent 8px 13px),radial-gradient(ellipse at 32% 22%,#fff6df,#f6dcab 72%,#dbab69)}
+.arena .board .ball{box-shadow:inset -.22cqw -.35cqw .55cqw #15385780,inset .18cqw .1cqw .18cqw white,0 .36cqw .32cqw #411f17ae;outline:1px solid #ffffffa6}
+.arena .board .ball:before{content:'';position:absolute;inset:9% 46% 65% 18%;border-radius:50%;background:white;transform:rotate(-32deg);pointer-events:none}
+.shock{position:absolute;pointer-events:none;z-index:8;border:2px solid #fff;border-radius:50%;color:#fc8db4;width:4%;aspect-ratio:1;translate:-50% -50%;animation:ring .6s both}
+.shock.goal{color:#ffe058}.shock i{position:absolute;left:50%;top:50%;font:900 1.4cqw sans-serif;transform:rotate(var(--a)) translateY(-3cqw);text-shadow:0 0 3px white}
+@keyframes ring{from{scale:.4}to{scale:3;opacity:0}}
+body:not(.low) .enter .arena .ball{animation:land .36s ease-out}
+@keyframes land{from{translate:0 -16px;opacity:0}75%{translate:0 2px}}
+
+
+:root{--art:url('pop.jpg')}
+.game .seat .portrait{box-shadow:none;border:2px solid #11162a}
+.game .arena .seat,.game .side .card,.game .side .emoteLaunch,.lobby .panel,.lobby button,dialog,.reactionGrid button{border:2px solid #11162a;box-shadow:0 4px #11162a}
+.game .arena .lit{border-color:var(--c);box-shadow:0 0 0 2px #101833,0 0 0 5px var(--c),0 6px 16px #0b243daa}
+.game .seat.lit .portrait{animation:shineSeat 1.3s infinite alternate}
+.game .arena .seat:has(#expression){z-index:10}
+.game .seat #expression[data-seat]{animation:none;transform:none;inset:-8px auto auto 0;width:88px}
+.game .seat #expression .face{width:100%;border:3px solid var(--c);box-shadow:0 0 0 2px #12223e}
+.game .side .guide .row{flex-wrap:wrap}
+.game .side .guide small{display:none}
+.game .side .turnTitle small:empty{display:none}
+.game .side .turnTitle strong{font-size:14px}
+.game .side .cards .card.selected{outline:2px solid #fff;outline-offset:2px}
+.game .side .cards .card .corner{display:block;font-size:12px}
+.game .gemArt{background:none!important;width:auto;max-width:90%}
+.game .side .cards .card.rose{--hue:#b2405e}
+.game .side .cards .card.golden{--hue:#8c5808}
+.game .special .draft .dealer{display:none}
+.game .side.special{position:absolute;top:5px;z-index:15;max-height:calc(100dvh - 72px);overflow:auto;box-shadow:0 0 0 100vmax #0b223b91}
+.game .side.special .tools{order:8}.game .special .draft{order:1}
+.game .side .tools #status{color:white}
+.game .side .giftbar{position:absolute;left:2vw;top:0;max-width:24vw;background:#153751;color:white}
+.game .side .buffline{font-size:12px}
+body .face:is(.dealer,.f0,.f1,.f2,.f3,.f4,.f5,.f6,.f7,.f8,.f9,.f10,.f11){background-image:url('express.jpg');background-size:400% 300%}
+body .face.f0{background-position:0% 0%}
+body .face.f1{background-position:33.333333333333336% 0%}
+body .face.f2{background-position:66.66666666666667% 0%}
+body .face.f3{background-position:100% 0%}
+body .face.f4{background-position:0% 50%}
+body .face.f5{background-position:33.333333333333336% 50%}
+body .face.f6{background-position:66.66666666666667% 50%}
+body .face.f7{background-position:100% 50%}
+body .face.f8{background-position:0% 100%}
+body .face.f9{background-position:33.333333333333336% 100%}
+body .face.f10{background-position:66.66666666666667% 100%}
+body .face.f11{background-position:100% 100%}
+body:is(.game,:has(.room)):before,.lobby:not(.room) .panel:before{background-image:url('mini.png')}
+.lobby .panel,.lobby:not(.room) .panel,.room .panel,dialog{background:#f4fffd;border:3px solid #10162b;box-shadow:6px 7px #10162b;border-radius:22px 6px;color:#132039}
+.lobby .panel button{border-radius:10px}.lobby .panel .primary{background:#7bf5d2;color:#122135}
+.lobby .panel .on{background:#183553;color:white}
+.lobby .panel h1{color:#162642;text-shadow:3px 3px #75e8d0}
+@media(min-width:901px){
+.game .play{--size:min(calc(100vw - 388px),max(340px,calc(96dvh - 225px)),780px)}
+.game .side:not(.special) .guide,.game .side:not(.special) .turnTitle,.game .side .abilities{position:absolute;top:calc(var(--size)*.44);right:1.5vw;width:calc((100vw - var(--size))*.45);max-width:305px;justify-content:center;text-align:center}
+.game .side .buffline{position:absolute;top:45%;left:2vw;width:calc((100vw - var(--size))*.43)}
+.game .side .giftbar{max-width:calc((100vw - var(--size))*.46);top:-42px;left:150px}
+.game .play:has(.giftbar) .arena{margin-top:15px}
+}
+@media(max-width:900px){
+.game .play{--size:min(96vw,max(306px,calc(100dvh - 385px)),585px);padding:0 4px 12px}
+.game .arena{margin:64px 0 78px}
+.game .arena .seat{width:48%;height:52px;padding:3px;gap:6px}
+.game .arena .s1,.game .arena .s0{right:auto;left:0}
+.game .arena .s2,.game .arena .s3{left:auto;right:0}
+.game .arena .s1,.game .arena .s2{top:-60px}
+.game .arena .s0,.game .arena .s3{bottom:-72px}
+.game .seat .portrait{width:42px}
+.game .seat b{font-size:12px}.game .seat small{font-size:10px}.goals{padding:1px 0}.goals i{width:7px;height:7px}
+.game .seat #expression[data-seat]{width:59px;top:-4px}
+.game .side .cards{gap:3px;padding:3px 0 10px}
+.game .side .cards .card{width:min(23vw,96px);height:106px;font-size:11px;transform:none}
+.game .side .cards .card b{font-size:13px}
+.game .side .tools,.game .side .reactions,.game .side .giftbar{position:static;max-width:98vw;order:5}
+.game .side .reactions{order:4}
+.game .side:not(.special){display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center}
+.game .side .guide{order:0}
+.game .side .cards{flex-basis:100%}
+.game .side .giftbar{order:3}
+.game .side .abilities{order:1}
+.game .side .reactions .emoteLaunch{font-size:12px;padding-right:8px}
+.game .side .tools button{padding:5px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.game *{animation:none!important;transition:none!important}}
+.game.low *{animation:none!important;transition:none!important}
+
+
+.champ{aspect-ratio:2;background:url(crew.jpg) 100% 100%/150% 200%}
+body,body button,body input,body .game,body .seal,body h1,body h2,body strong,body b,body .card b,body .primary,body .tag,body .roomCode,body .turnTitle,body header strong,body .lobby h1{font-family:Bangers,Jua,"Noto Sans KR",sans-serif;letter-spacing:.025em;font-weight:400}
+body .roomCode{font-family:monospace;width:7ch}
+body.game{background:radial-gradient(#11172c30 1px,transparent 1.2px) 0 0/7px 7px,radial-gradient(ellipse at 50% 42%,#43b7b2,#21667e 65%,#163754)}
+.game header strong,.lobby .panel h1{transform:rotate(-4deg);font-family:Jua,sans-serif;font-weight:400;color:#fff;-webkit-text-stroke:4px #10162c;paint-order:stroke fill;text-shadow:3px 4px #10162c,5px 6px #48e6c0}
+.game header strong{background:none;border:0;box-shadow:none;font-size:29px}
+.game header button,.game .side .tools button,.game .side .reactions .emoteLaunch{background:#17223c;border:2px solid #101426;box-shadow:0 3px #080f23;color:white;border-radius:12px}
+.game .arena .seat{background:#192641;border-radius:42px 10px 16px 42px}
+.game .arena .seat.lit{background:#163c4d}
+.game .arena .seat.lit:after{content:'TURN!';position:absolute;right:2px;top:-13px;color:#ffdf61;-webkit-text-stroke:3px #11152e;paint-order:stroke fill;font:21px Bangers;transform:rotate(7deg)}
+.game .arena .seat b{font-weight:400;font-size:17px}
+.game .arena .seat small{font-size:14px}
+.game .side .cards .card b{font-weight:400;font-size:18px}
+.game .side .cards .card{font-size:15px;letter-spacing:0}
+.game .side .cards .card .corner{color:#17203c}
+.game .side .cards .card.selected{box-shadow:0 0 0 4px #ffda55,0 5px #111735}
+.game .side .cards .card.selected:before{display:block;content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,#ffffffbf 50%,transparent 62%);animation:glint .45s both}
+@keyframes glint{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.game .arena .board .seal{background:#162644;border:solid .5cqw #10162b;box-shadow:0 0 0 .65cqw #8df6de,inset 0 0 0 .32cqw #ffffff35}
+.game .arena .board .seal b{font:400 4cqw/1.1 Jua,sans-serif}
+.game .arena .seat .portrait{background-size:300% 200%}
+body .lobby .panel .tag{letter-spacing:.12em}
+body .lobby button,body .lobby input{font-size:17px}
+body .lobby .primary{font-size:23px}
+.game .side .powers{order:0}
+@media(max-width:900px){.game .arena .seat b{font-size:14px}.game .arena .seat small{font-size:11px}.game .side .cards .card b{font-size:15px}.game .side .cards .card{font-size:12px}.game .arena .seat.lit:after{font-size:15px;top:-8px}.game header strong{font-size:22px}}
+
+
+.game .arena .seat #expression[data-seat]{
+ --tip:24px;translate:none;inset:auto auto calc(100% + 11px) 0;width:106px;aspect-ratio:1.14;
+ background:white;border:3px solid #0d1327;border-radius:39% 43% 42% 35%;box-shadow:0 4px #08112855;
+ animation:talkPop .22s cubic-bezier(.2,1.55,.42,1);transform-origin:25% 95%;overflow:visible}
+.game .arena .seat:is(.s1,.s2) #expression[data-seat]{top:calc(100% + 11px);bottom:auto;transform-origin:25% 0}
+.game .arena .seat #expression:after,.reactionGrid button:after{content:'';position:absolute;background:white;bottom:-9px;left:var(--tip,20%);width:14px;height:14px;border:solid #0d1327;border-width:0 3px 3px 0;transform:rotate(45deg) skew(10deg,10deg)}
+.game .arena .seat:is(.s1,.s2) #expression:after{top:-9px;transform:rotate(225deg) skew(10deg,10deg)}
+.game .arena .seat #expression .face{width:80%;border:0;box-shadow:none}
+.reactionGrid{gap:16px 8px;padding-bottom:10px}
+.reactionGrid button{position:relative;background:white;border-radius:40%;box-shadow:0 3px #11172b40;padding:4px}
+.reactionGrid button:after{width:10px;height:10px;border-width:0 2px 2px 0;bottom:-5px}
+.reactionGrid button .face{box-shadow:none}
+.reactionGrid button:hover{background:white;box-shadow:0 0 0 4px #68e9ce}
+@keyframes talkPop{from{scale:.3;opacity:.1}}
+@media(max-width:900px){
+.game .arena .seat #expression[data-seat]{width:74px;left:0;--tip:16px}
+.game .arena .seat:is(.s2,.s3) #expression[data-seat]{left:auto;right:0;--tip:40px}
+}
+

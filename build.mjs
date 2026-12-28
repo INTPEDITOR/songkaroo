@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import worker from './worker/index.js'
 if(!fs.readFileSync('worker/index.js','utf8').startsWith(fs.readFileSync('augments.js','utf8')))throw Error('Run node sync.cjs first')
 const html=await (await worker.fetch(new Request('https://local/'))).text()
-const engine=fs.readFileSync('worker/index.js','utf8').split('const html=')[0].replace('export default','const worker=').replace('code,me,v:rev','code,me,matchId:s.game,summary:s.stats?.[me],v:rev')
+const engine=fs.readFileSync('worker/index.js','utf8').split('const html=')[0].replace('export default','const worker=').replace('code,me,v:rev','code,me,sizes:s.p?s.h.map(h=>h?.length):[],matchId:s.game,summary:s.stats?.[me],v:rev')
 let page=html.replace('<script>',()=>'<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>'+engine+fs.readFileSync('peer.js','utf8'))
 .replace('<style>',`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"><style>`)
 .replace('</style>',`body{font-family:"Noto Sans KR",sans-serif;letter-spacing:-.025em}h1,h2,strong,.primary,.card b{font-family:"Noto Sans KR",sans-serif;font-weight:800}h1{font-size:clamp(52px,6vw,78px);color:#08695f;text-shadow:0 3px white,0 6px #a0ebd7;letter-spacing:-.045em}strong{font-size:25px}button,input{font-family:inherit}button{font-weight:700}.primary{font-size:23px}.card b{font-size:28px}.card{font-weight:700}#status{font-size:13px;color:#12625a;text-align:center}.side{gap:9px}@media(max-width:600px){header button{padding:7px 8px}strong{font-size:18px;padding:5px 10px}.card b{font-size:20px}.card{font-size:12px}}</style>`)
@@ -99,6 +99,8 @@ page=page.replace('앞으로 10칸','10칸 전진 또는 다음 사람 카드 �
 .replace('if(!careful&&stage().final','if(!careful&&stage().final')
 page=page.replace('</style>',()=>fs.readFileSync('atelier.css','utf8')+'</style>')
 page=page.replace(/^ let paths=steps\.map.*polyline.*$/m," let paths=swap?'':steps.map(a=>roadLines(a,g.p[a.i])).join('')").replace('<svg viewBox="0 0 100 100" style="position:absolute;inset:0;pointer-events:none;z-index:3">','<svg class="chosenRoute" viewBox="0 0 100 100" style="position:absolute;inset:0;pointer-events:none;z-index:3">')
+page=page.replace('</style>',()=>fs.readFileSync('salon.css','utf8')+'</style>').replace('burst(i,l.old[i])','burst(i,l.old[i]);shock(i,l.old[i])').replace('for(let a of l.steps)burst(a.i)','for(let a of l.steps){burst(a.i);if(g.p[a.i]>=76)shock(a.i,g.p[a.i],true)}')
+page=page.replace('family=Noto+Sans+KR','family=Bangers&family=Jua&family=Noto+Sans+KR').replace(/--art:url\(data:image[^)]+\)/,"--art:url('pop.jpg')")
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
 
