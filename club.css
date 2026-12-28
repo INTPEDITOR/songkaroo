@@ -63,3 +63,18 @@ body:not(.low) .enter .cards .card{animation:dealIn .36s backwards}
 @media(max-width:950px){.side .turnStrip{padding:5px 9px;gap:5px}.turnStrip strong{font-size:14px}.turnStrip b{font-size:12px}.turnStrip i{width:22px;height:22px}}
 
 .turnTitle small:empty{display:none}
+
+.tableWrap{filter:drop-shadow(0 5px 0 #7f552a) drop-shadow(0 4px 0 #15483e) drop-shadow(0 12px 14px #17433833)}
+.tableWrap .board{background:linear-gradient(128deg,#f6dfaa,#fff2d2 35%,#f5d699 72%,#fff0cb);clip-path:polygon(30.6% 0,69.4% 0,100% 30.6%,100% 69.4%,69.4% 100%,30.6% 100%,0 69.4%,0 30.6%);border-radius:0;box-shadow:none}
+.board .spot{width:3.16%;background:radial-gradient(ellipse at 65% 76%,#e9c68f,#bb8957 64%,#774824);box-shadow:inset .22cqw .34cqw .44cqw #58341490,.12cqw .17cqw .16cqw #fff6d8}
+.board .spot.nest{width:3.7%;background:#123e3b}
+.board .spot.safe{background:color-mix(in srgb,var(--c),#154041 31%);color:white;width:3.3%}
+.board .spot.base{background:var(--c);border-radius:50%;width:3.68%;font-size:2.15cqw;outline:.25cqw solid #15564b}
+.board .ball{width:3.76%;font-size:2.08cqw}
+.board .point,.board .chosen,.board .ghost{width:3.8%}
+.board .point.piece{outline-color:#fdfbea;box-shadow:0 0 0 .62cqw #057361,0 0 2cqw #00856b}
+.board .point:not(.piece){background:#0b6157;color:white;outline-color:#fff}
+.board .hoverPath polyline{stroke:#0f7865}
+.board .hoverPath circle{fill:#007764}
+#expression[data-seat="0"]{top:79%;left:29%}#expression[data-seat="1"]{top:29%;left:21%}#expression[data-seat="2"]{top:21%;left:71%}#expression[data-seat="3"]{top:71%;left:79%}
+

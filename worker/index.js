@@ -74,14 +74,14 @@ const teamOf=(s,i)=>s.n===2?i:i%2
 const hostile=(s,i,j)=>teamOf(s,i)!==teamOf(s,j)
 const others=(s,t)=>seats(s.n).filter(i=>hostile(s,t,i))
 const marbles=i=>[4*i,4*i+1,4*i+2,4*i+3]
-const track=(s,j)=>s.p[j]>=0&&s.p[j]<64
+const track=(s,j)=>s.p[j]>=0&&s.p[j]<76
 const liveBalls=(s,i)=>marbles(i).filter(j=>track(s,j))
-const leftCount=(s,i)=>marbles(i).filter(j=>s.p[j]<64).length
+const leftCount=(s,i)=>marbles(i).filter(j=>s.p[j]<76).length
 const actor=(s,i)=>s.n===4&&!leftCount(s,i)?(i+2)%4:i
 const cell=(s,j)=>pos(j,s.p[j])
-const atCell=(s,x)=>s.p.findIndex((v,j)=>track(s,j)&&cell(s,j)===(x+64)%64)
+const atCell=(s,x)=>s.p.findIndex((v,j)=>track(s,j)&&cell(s,j)===(x+76)%76)
 const fixed=(s,j)=>!track(s,j)||s.p[j]===0||atCell(s,cell(s,j)-1)>=0
-const locate=(j,x)=>(x-16*owner(j)+128)%64
+const locate=(j,x)=>(x-19*owner(j)+152)%76
 const ballName=j=>['♣','♥','◆','★'][owner(j)]+(j%4+1)+'번'
 const copyObj=x=>JSON.parse(JSON.stringify(x))
 function note(s,x){s.events.unshift(x);s.events.length=Math.min(s.events.length,12)}
@@ -124,7 +124,7 @@ function initialize(s,i){
  for(let id of powersOf(s,i)){
  if(a.once['init'+id])continue
  a.once['init'+id]=true
- if(id===14)a.apple=rand(64)
+ if(id===14)a.apple=rand(76)
  if(id===15){a.lucky=rand(3);if(a.lucky===2)a.roundShield=true}
  if(id===16)a.pocket=draw(s)
  if(id===36)askEffect(s,i,id,'소모품을 고르세요',sample(range(8),3).map(x=>[itemNames[x]+' · '+itemHelp[x],'item',x]),false)
@@ -169,9 +169,9 @@ function geometric(s,j,d,puppet=false){
  if(d===0){if(v!==-1)return;v=0;path.push(0)}
  else if(!track(s,j)||puppet&&fixed(s,j))return
  for(let k=1;k<=Math.abs(d||1);k++){
- if(d){v+=Math.sign(d);if(v<0)v+=64;path.push(v)}
- if(v>67||puppet&&v>=64)return
- let target=v>=64?marbles(i).find(b=>s.p[b]===v)??-1:atCell(s,pos(j,v))
+ if(d){v=d>0&&v===75?0:d>0&&!puppet&&v===74?76:v+Math.sign(d);if(v<0)v+=76;path.push(v)}
+ if(v>79||puppet&&v>=76)return
+ let target=v>=76?marbles(i).find(b=>s.p[b]===v)??-1:atCell(s,pos(j,v))
  if(target>=0){
  if(owner(target)===i||fixed(s,target))return
  if(k===Math.abs(d||1)){if(guarded(s,target))return;hits.push(target)}
@@ -180,7 +180,7 @@ function geometric(s,j,d,puppet=false){
  return {j,d,v,path,hits}
 }
 function safePut(s,j,v){
- if(s.p[j]>=64||v<0||v>63||atCell(s,pos(j,v))>=0)return false
+ if(s.p[j]>=76||v<0||v>75||atCell(s,pos(j,v))>=0)return false
  s.p[j]=v;return true
 }
 function loose(s,j){return !fixed(s,j)&&!guarded(s,j)}
@@ -260,7 +260,7 @@ function shielded(s,j){
  note(s,ballName(j)+' · 방패로 방어');return true
 }
 function enter(s,j,v){
- if(s.p[j]<64&&v>=64){unlink(s,j);s.stats[owner(j)][2]++;s.undo=null}
+ if(s.p[j]<76&&v>=76){unlink(s,j);s.stats[owner(j)][2]++;s.undo=null}
  s.p[j]=v
 }
 function softMove(s,j,d,killer=owner(j),puppet=false,depth=0){
@@ -282,7 +282,7 @@ function askWalk(s,i,id,d){
 }
 function hazards(s,j,path,depth=0){
  if(!track(s,j))return
- let i=owner(j),f=s.fx[i],last=cell(s,j),xs=path.filter(v=>v<64).map(v=>pos(j,v))
+ let i=owner(j),f=s.fx[i],last=cell(s,j),xs=path.filter(v=>v<76).map(v=>pos(j,v))
  if(has(s,i,14)&&f.apple!=null&&xs.includes(f.apple)){addCard(s,i);f.apple=null;note(s,'청사과 · 카드 한 장 획득')}
  for(let z of s.haz.slice()){
  if(!hostile(s,i,z.i)||!(z.kind==='ghost'?z.born!==s.logId&&xs.includes(z.x):last===z.x))continue
@@ -296,13 +296,13 @@ function triggerMove(s,a,old,passed){
  let {i:j,d,path}=a,w=owner(j),f=s.fx[w],started=d===0,steps=d??0
  if(s.p[j]<0)return
  if(started&&has(s,w,27))f.ward.push(j)
- let x=cell(s,j),xs=path.filter(v=>v<64).map(v=>pos(j,v))
+ let x=cell(s,j),xs=path.filter(v=>v<76).map(v=>pos(j,v))
  for(let b of passed){
  let i=owner(b),z=s.fx[i]
  if(has(s,i,13))s.slow[j]=true
  if(has(s,i,29))z.toll=Math.min(5,z.toll+1)
  }
- if(s.p[j]>=64&&has(s,w,14)&&f.apple!=null&&xs.includes(f.apple)){addCard(s,w);f.apple=null}
+ if(s.p[j]>=76&&has(s,w,14)&&f.apple!=null&&xs.includes(f.apple)){addCard(s,w);f.apple=null}
  hazards(s,j,path)
  if(has(s,w,23)&&!f.once.mine&&steps!==0){
  let slots=(track(s,j)?xs.slice(0,-1):xs).filter(u=>atCell(s,u)<0)
@@ -325,13 +325,13 @@ function triggerMove(s,a,old,passed){
  if(z.ride===j&&has(s,i,21)&&times(z,21)<3&&steps>1){
  spend(z,21);askWalk(s,i,21,Math.floor(steps/2))
  }
- if(started&&has(s,i,46)&&times(z,46)<2&&atCell(s,x-1)<0&&marbles(i).some(b=>s.p[b]<0))askEffect(s,i,46,'상대 출발점 뒤에 등장할까요?',[['등장','appear',(x+63)%64]])
+ if(started&&has(s,i,46)&&times(z,46)<2&&atCell(s,x-1)<0&&marbles(i).some(b=>s.p[b]<0))askEffect(s,i,46,'상대 출발점 뒤에 등장할까요?',[['등장','appear',(x+75)%76]])
  let near=[]
  for(let b of liveBalls(s,i)){
- let gap=(cell(s,b)-x+64)%64
+ let gap=(cell(s,b)-x+76)%76
  if(started&&gap>0&&gap<=5&&has(s,i,17))softMove(s,b,3)
  else if(gap>0&&gap<=3&&has(s,i,3)&&!z.once.scared&&softMove(s,b,2))z.once.scared=true
- if(z.tracker===j&&has(s,i,38)&&times(z,38)<3&&Math.min(gap,64-gap)<=5&&loose(s,j)&&loose(s,b))near.push([ballName(b)+' 교환','track',j,b])
+ if(z.tracker===j&&has(s,i,38)&&times(z,38)<3&&Math.min(gap,76-gap)<=5&&loose(s,j)&&loose(s,b))near.push([ballName(b)+' 교환','track',j,b])
  }
  askEffect(s,i,38,'추적 대상과 교환할까요?',near)
  }
@@ -472,7 +472,7 @@ function augmentedPlay(s,k,b){
  if(f.shield||f.roundShield||has(s,w,41)&&times(f,41)<3)continue
  let choices=[]
  if(has(s,w,24)&&times(f,24)<2)for(let i of liveBalls(s,w))if(i!==j&&loose(s,i)&&!m.hits.includes(i)&&!m.steps.some(x=>x.i===i))choices.push([ballName(i)+' 대신 희생','def',j,'rescue',i])
- if(has(s,w,34)&&!f.once.back&&geometric(s,j,-8)?.hits.length===0&& !m.steps.some(z=>pos(z.i,m.r[z.i])===(cell(s,j)+56)%64))choices.push(['8칸 후진','def',j,'back'])
+ if(has(s,w,34)&&!f.once.back&&geometric(s,j,-8)?.hits.length===0&& !m.steps.some(z=>pos(z.i,m.r[z.i])===(cell(s,j)+68)%76))choices.push(['8칸 후진','def',j,'back'])
  askEffect(s,w,choices[0]?.[3]==='rescue'?24:34,ballName(j)+' 포획 위기',choices)
  }
  pump(s)
@@ -482,7 +482,7 @@ function resolveCard(s){
  s.wait=null;s.phase='played';s.stats[t][3]++
  let old=s.p.slice(),main=m.steps[0]?.i
  if(m.hits.some(j=>shielded(s,j)))m={...m,r:old.slice(),steps:[],hits:[]}
- let crossing=m.steps.map(a=>a.path.slice(0,-1).map(v=>v<64?atCell(s,pos(a.i,v)):-1).filter(b=>b>=0&&hostile(s,owner(a.i),owner(b))&&!m.hits.includes(b)))
+ let crossing=m.steps.map(a=>a.path.slice(0,-1).map(v=>v<76?atCell(s,pos(a.i,v)):-1).filter(b=>b>=0&&hostile(s,owner(a.i),owner(b))&&!m.hits.includes(b)))
  s.last={c,t,old,steps:m.steps,hits:[],turn:++s.logId}
  for(let a of m.steps){
  if(c!==7&&c!==11)s.slow[a.i]=false
@@ -490,7 +490,7 @@ function resolveCard(s){
  }
  for(let j of m.hits){
  if(s.p[j]<0)continue
- let x=pos(j,old[j]),source=m.steps.find(a=>a.path.some(v=>v<64&&pos(a.i,v)===x))?.i??main
+ let x=pos(j,old[j]),source=m.steps.find(a=>a.path.some(v=>v<76&&pos(a.i,v)===x))?.i??main
  let oldX=old[source]>=0?pos(source,old[source]):null,who=j,decision=def[j]
  if(decision?.[0]==='rescue'){
  let other=decision[1]
@@ -517,7 +517,7 @@ function revertAction(s,i){
 function reloadPos(s,i){
  let a=s.fx[i],save=a.save;a.save=null
  if(!save)return
- let wanted=marbles(i).filter(j=>s.p[j]<64&&save.p[j]<64&&save.p[j]!==s.p[j])
+ let wanted=marbles(i).filter(j=>s.p[j]<76&&save.p[j]<76&&save.p[j]!==s.p[j])
  let blocked=new Set()
  for(let j of wanted){
  let x=save.p[j]>=0?pos(j,save.p[j]):-1,b=x<0?-1:atCell(s,x)
@@ -558,11 +558,11 @@ function resolveChoice(s,i,k){
 
 function skillList(s,i){
  if(!s.aug||!s.p||s.offer||s.jobs.length||s.t!==i||s.win!=null||s.phase!=='card')return []
- const f=s.fx[i],list=[],h=s.h[i],en=others(s,i),mineBalls=liveBalls(s,i),targets=en.flatMap(w=>liveBalls(s,w)),empty=range(64).filter(x=>atCell(s,x)===-1)
+ const f=s.fx[i],list=[],h=s.h[i],en=others(s,i),mineBalls=liveBalls(s,i),targets=en.flatMap(w=>liveBalls(s,w)),empty=range(76).filter(x=>atCell(s,x)===-1)
  const add=(id,label,...args)=>list.push([id,label,...args])
  const card=k=>(k+1)+'번 '+shortCards[h[k]]
  const replace=(id,prefix,slot)=>h.forEach((c,k)=>range(13).forEach(x=>{if(x+1!==c)add(id,prefix+card(k)+' → '+shortCards[x+1],k,x+1,slot)}))
- const open=marbles(i).some(j=>s.p[j]<0)&&atCell(s,i*16)<0
+ const open=marbles(i).some(j=>s.p[j]<0)&&atCell(s,i*19)<0
  for(let id of powersOf(s,i)){
  let used=times(f,id),once=f.once[id],spent=f.spent[id]
  switch(id){
@@ -584,13 +584,13 @@ function skillList(s,i){
  if(f.toll>=2)h.forEach((c,k)=>add(id,'② '+card(k)+' 교체',2,k))
  if(f.toll>=3&&open)add(id,'③ 무료 출발',3)
  }break
- case 30:case 32:if(id===30?!once:!f.gates)for(let x of empty)if(id!==32||empty.includes((x+10)%64))add(id,'트랙 '+(x+1)+'번'+(id===32?' ↔ '+((x+10)%64+1)+'번':''),x);break
+ case 30:case 32:if(id===30?!once:!f.gates)for(let x of empty)if(id!==32||empty.includes((x+10)%76))add(id,'트랙 '+(x+1)+'번'+(id===32?' ↔ '+((x+10)%76+1)+'번':''),x);break
  case 33:if(f.focus==null)for(let w of en)add(id,s.u[w].name+' 지정',w);break
  case 36:if(!spent)f.bag.forEach((item,slot)=>{
  let name=itemNames[item]+' · '
  if([0,6].includes(item)||item===5&&open)add(id,name+itemHelp[item],0,0,slot)
  if(item===1)for(let j of targets)if(geometric(s,j,-5,true))add(id,name+ballName(j)+' 5칸 후진',j,0,slot)
- if(item===2)for(let j of mineBalls)for(let k of targets){let d=(cell(s,k)-cell(s,j)+64)%64;if(d>=2&&d<=6&&geometric(s,j,d-1))add(id,name+ballName(j)+' → '+ballName(k)+' 뒤',j,d-1,slot)}
+ if(item===2)for(let j of mineBalls)for(let k of targets){let d=(cell(s,k)-cell(s,j)+76)%76;if(d>=2&&d<=6&&geometric(s,j,d-1))add(id,name+ballName(j)+' → '+ballName(k)+' 뒤',j,d-1,slot)}
  if(item===3)for(let j of mineBalls)add(id,name+ballName(j)+' 1~6칸',j,0,slot)
  if(item===4)replace(id,name,slot)
  if(item===7)for(let x of empty)add(id,name+'트랙 '+(x+1)+'번',x,0,slot)
@@ -627,7 +627,7 @@ function useSkill(s,i,k){
  case 28:for(let j=0;j<h.length;j++)h[j]=draw(s);break
  case 29:f.toll-=x;if(x===1)softMove(s,y,2);if(x===2)h[y]=draw(s);if(x===3)freeStart(s,i);break
  case 30:mine(s,i,x,'fake');break
- case 32:f.gates=[x,(x+10)%64];break
+ case 32:f.gates=[x,(x+10)%76];break
  case 33:f.focus=x;break
  case 36:{
  let item=f.bag.splice(z,1)[0]
@@ -643,7 +643,7 @@ function useSkill(s,i,k){
  case 40:revertAction(s,i);break
  case 43:softMove(s,x,y,i,true);spend(f,id);break
  case 45:{
- let center=cell(s,x),victims=s.p.map((v,j)=>j).filter(j=>j!==x&&loose(s,j)&&Math.min((cell(s,j)-center+64)%64,(center-cell(s,j)+64)%64)<=4)
+ let center=cell(s,x),victims=s.p.map((v,j)=>j).filter(j=>j!==x&&loose(s,j)&&Math.min((cell(s,j)-center+76)%76,(center-cell(s,j)+76)%76)<=4)
  for(let b of victims)if(track(s,b)&&!shielded(s,b))afterHit(s,i,b,null,cell(s,b),null,'bonus')
  spend(f,id);break}
  case 47:f.copy=x;break
@@ -655,7 +655,7 @@ function useSkill(s,i,k){
  case 53:f.save={p:s.p.slice(),turn:f.turn};spend(f,id);break
  case 56:{
  let r=rand(4);spend(f,id)
- if(!r){if(!safePut(s,x,63))note(s,'도착 직전 칸이 막혀 있습니다')}
+ if(!r){if(!safePut(s,x,74))note(s,'도착 직전 칸이 막혀 있습니다')}
  else if(r===3)homeBall(s,x)
  else softMove(s,x,15)
  note(s,'룰렛 · '+['도착 직전','15칸 전진','15칸 전진','귀환'][r]);break}
@@ -691,24 +691,24 @@ function powerView(s,me){
 }
 
 
-const owner=i=>i>>2, pos=(i,v)=>(v+16*owner(i))%64, seats=n=>n===2?[0,2]:[0,1,2,3]
+const owner=i=>i>>2, pos=(i,v)=>(v+19*owner(i))%76, seats=n=>n===2?[0,2]:[0,1,2,3]
 function moves(s,c,direct){
- let p=s.p,t=s.t,done=i=>p.slice(i*4,i*4+4).every(x=>x>=64),a=done(t)?(t+2)%4:t,out=[]
+ let p=s.p,t=s.t,done=i=>p.slice(i*4,i*4+4).every(x=>x>=76),a=done(t)?(t+2)%4:t,out=[]
  function go(q,i,d,prev=[],dead=[]){
  let r=q.slice(),v=r[i],w=owner(i),path=[],hits=dead.slice()
- let at=x=>r.findIndex((z,j)=>j!==i&&z>=0&&z<64&&pos(j,z)===x)
- let base=j=>r[j]===0||at((pos(j,r[j])+63)%64)>=0
- if(!d){if(v!==-1||at(w*16)>=0&&base(at(w*16)))return;v=0;path.push(v)}
- else if(v<0||v>=64&&d<0||w!==a&&(v>=64||base(i)))return
+ let at=x=>r.findIndex((z,j)=>j!==i&&z>=0&&z<76&&pos(j,z)===x)
+ let base=j=>r[j]===0||at((pos(j,r[j])+75)%76)>=0
+ if(!d){if(v!==-1||at(w*19)>=0&&base(at(w*19)))return;v=0;path.push(v)}
+ else if(v<0||v>=76&&d<0||w!==a&&(v>=76||base(i)))return
  for(let k=1;k<=Math.abs(d||1);k++){
- if(d)v+=Math.sign(d)
- if(v<0)v+=64
- if(v>=64&&(d<0||w!==a))v%=64
- if(v>67)return
+ if(d)v=d>0&&v===75?0:d>0&&w===a&&v===74?76:v+Math.sign(d)
+ if(v<0)v+=76
+ if(v>=76&&(d<0||w!==a))v%=76
+ if(v>79)return
  if(d)path.push(v)
- let j=v>=64?r.findIndex((z,b)=>z===v&&owner(b)===w):at(pos(i,v))
+ let j=v>=76?r.findIndex((z,b)=>z===v&&owner(b)===w):at(pos(i,v))
  if(j>=0){
- if(owner(j)===w||base(j)||c===13&&p[j]>=0&&p[j]<64&&p.some((u,b)=>b!==i&&u>=0&&u<64&&pos(b,u)===(pos(j,p[j])+63)%64))return
+ if(owner(j)===w||base(j)||c===13&&p[j]>=0&&p[j]<76&&p.some((u,b)=>b!==i&&u>=0&&u<76&&pos(b,u)===(pos(j,p[j])+75)%76))return
  if(k===Math.abs(d||1)||c===13){r[j]=-1;hits.push(j)}
  }
  }
@@ -720,11 +720,11 @@ function moves(s,c,direct){
  p.forEach((v,i)=>{
  if(owner(i)!==a&&c!==5)return
  if(c===11){
- const free=j=>p[j]>0&&p[j]<64&&!p.some((x,k)=>x>=0&&x<64&&pos(k,x)===(pos(j,p[j])+63)%64)
+ const free=j=>p[j]>0&&p[j]<76&&!p.some((x,k)=>x>=0&&x<76&&pos(k,x)===(pos(j,p[j])+75)%76)
  if(!free(i))return
  p.forEach((x,j)=>{if(owner(j)===a||!free(j))return
- let r=p.slice();r[i]=(pos(j,x)+64-owner(i)*16)%64;r[j]=(pos(i,v)+64-owner(j)*16)%64
- if(r[i]<64&&r[j]<64)out.push({r,hits:[],steps:[i,j].map(i=>({i,path:[r[i]]}))})})
+ let r=p.slice();r[i]=(pos(j,x)+76-owner(i)*19)%76;r[j]=(pos(i,v)+76-owner(j)*19)%76
+ if(r[i]<76&&r[j]<76)out.push({r,hits:[],steps:[i,j].map(i=>({i,path:[r[i]]}))})})
  }else for(let d of direct!==undefined?[direct]:c===1?[0,1,11]:c===13?[0,13]:c===7?[1,2,3,4,5,6,7]:[c===4?-4:c])go(p,i,d)
  })
  return out
@@ -743,9 +743,9 @@ function play(s,k,b){
  let m=options(s)[k]?.[b]
  if(!m)throw Error('다시 선택해 주세요')
  let t=s.t,c=s.h[t].splice(k,1)[0]
- s.stats[t][3]++;for(let j of m.hits){s.stats[owner(j)][1]++;if(owner(j)!==t)s.stats[t][0]++}for(let a of m.steps)if(m.r[a.i]>=64&&s.p[a.i]<64)s.stats[owner(a.i)][2]++;s.last={...m,c,t,turn:s.stats.reduce((n,a)=>n+a[3],0),old:s.p};s.p=m.r
+ s.stats[t][3]++;for(let j of m.hits){s.stats[owner(j)][1]++;if(owner(j)!==t)s.stats[t][0]++}for(let a of m.steps)if(m.r[a.i]>=76&&s.p[a.i]<76)s.stats[owner(a.i)][2]++;s.last={...m,c,t,turn:s.stats.reduce((n,a)=>n+a[3],0),old:s.p};s.p=m.r
  let ids=seats(s.n)
- for(let i of ids)if(ids.filter(j=>s.n===2?j===i:j%2===i%2).every(j=>s.p.slice(4*j,4*j+4).every(v=>v>=64)))s.win=i
+ for(let i of ids)if(ids.filter(j=>s.n===2?j===i:j%2===i%2).every(j=>s.p.slice(4*j,4*j+4).every(v=>v>=76)))s.win=i
  s.t=ids[(ids.indexOf(t)+1)%ids.length]
  if(!s.h[s.t].length)deal(s);nextGift(s)
 }
@@ -783,7 +783,7 @@ export default {async fetch(req,env){
  if(s.aug&&!s.fx[s.t].spent.any&&skillList(s,s.t).length&&rand(4)!==0){
  let skills=skillList(s,s.t);useSkill(s,s.t,rand(skills.length));act='auto'
  }else{
- let a=s.t,list=options(s).flatMap((arr,k)=>arr.map((m,b)=>({k,b,value:m.r.reduce((z,v,i)=>z+((s.n===2?owner(i)===a:owner(i)%2===a%2)?1:-1)*(v<0?-12:v>=64?v+30:v),0)+Math.random()*4})))
+ let a=s.t,list=options(s).flatMap((arr,k)=>arr.map((m,b)=>({k,b,value:m.r.reduce((z,v,i)=>z+((s.n===2?owner(i)===a:owner(i)%2===a%2)?1:-1)*(v<0?-12:v>=76?v+30:v),0)+Math.random()*4})))
  let choice=list.sort((a,b)=>b.value-a.value)[0];play(s,choice.k,choice.b);act='auto'}
  }
  if(act==='ready'&&!s.p)s.u[me].ready=!s.u[me].ready; if(act==='start'){if(me||s.u.filter((x,i)=>x&&(i===0||x.ready)).length!==s.n||s.p&&s.win==null)throw Error('모든 참가자를 기다려 주세요');begin(s)}
@@ -818,7 +818,7 @@ let id=localStorage.player||(localStorage.player=(crypto.randomUUID?.()||Array.f
 function notice(x){clearTimeout(timer);$('note').textContent=x;timer=setTimeout(()=>$('note').textContent='',3000)}
 function popup(x){modal.innerHTML='<button style="float:right" onclick="modal.close()">닫기</button>'+x;modal.showModal()}
 const desc=[0,['✦','출발 또는 1·11칸'],['↑ 2','앞으로 2칸'],['↑ 3','앞으로 3칸'],['↶ 4','뒤로 4칸'],['◎ 5','아무 말 5칸 전진'],['↑ 6','앞으로 6칸'],['⑦','7칸 이동·분배'],['↑ 8','앞으로 8칸'],['↑ 9','앞으로 9칸'],['↑ 10','앞으로 10칸'],['⇄','다른 색과 교환'],['↑ 12','앞으로 12칸'],['♛','출발 또는 13칸 쓸기']]
-function help(){popup('<h2>송카루 게임 방법</h2><p>맞은편이 같은 팀이에요. 1대1은 내 말 4개, 팀전은 두 사람의 말 8개를 모두 안전지대에 넣으면 승리해요. 내 말을 모두 넣으면 팀원의 말을 움직여요.</p><p>4장씩 받아 한 장씩 냅니다. 출발 카드로 별도 대기 중인 말을 같은 문양의 출발점에 놓고 시계 방향으로 한 바퀴 돌아 안쪽 네 칸에 정확히 들어가세요. 후진으로 지름길도 가능해요.</p><p>도착한 칸의 다른 색 말은 집으로 돌아갑니다. 자기 말은 넘을 수 없고 자기 출발점에 선 말과 연속한 두 말 중 앞말은 보호되어 잡거나 넘거나 옮길 수 없어요. 안전지대에서는 추월·후진할 수 없어요.</p><p>교환은 트랙의 보호되지 않은 말끼리만 가능해요. 쓸기는 경로의 다른 색 말도 잡아요. 쓸 수 있는 카드가 없다면 한 장을 버려요.</p>'+desc.slice(1).map(d=>d.join('　')).join('<br>'))}
+function help(){popup('<h2>송카루 게임 방법</h2><p>맞은편이 같은 팀이에요. 1대1은 내 말 4개, 팀전은 두 사람의 말 8개를 모두 안전지대에 넣으면 승리해요. 내 말을 모두 넣으면 팀원의 말을 움직여요.</p><p>4장씩 받아 한 장씩 냅니다. 출발 카드로 별도 대기 중인 말을 같은 문양의 출발점에 놓고 숫자가 커지는 방향으로 한 바퀴 돌아 안쪽 네 칸에 정확히 들어가세요. 후진으로 지름길도 가능해요.</p><p>도착한 칸의 다른 색 말은 집으로 돌아갑니다. 자기 말은 넘을 수 없고 자기 출발점에 선 말과 연속한 두 말 중 앞말은 보호되어 잡거나 넘거나 옮길 수 없어요. 안전지대에서는 추월·후진할 수 없어요.</p><p>교환은 트랙의 보호되지 않은 말끼리만 가능해요. 쓸기는 경로의 다른 색 말도 잡아요. 쓸 수 있는 카드가 없다면 한 장을 버려요.</p>'+desc.slice(1).map(d=>d.join('　')).join('<br>'))}
 const lines={card:['자, 이 카드 어때?','내 차례지? 간다!'],out:['민트 출동!','드디어 나왔다!'],hit:['야! 나 방금 나왔잖아!','아 진짜! 내 말 돌려줘!'],catch:['딱 걸렸어!','미안~ 집에 잘 가!'],safe:['쏙 들어갔다! 봤지?','야호! 여긴 못 잡지!'],swap:['우리 자리 좀 바꿀까?'],split:['한 번에 두 개!'],pass:['아… 한 장만 더 주라.'],win:['우리가 해냈다!'],lose:['한 판 더! 이번엔 진짜야.']}
 const labels=['카드 사용','출발','잡혔을 때','잡았을 때','안전지대','교환','분배','버리기','승리','패배']
 function settings(){popup('<h2>환경 설정</h2><p><input style="width:auto" type=checkbox '+(sound?'checked':'')+' onchange="sound=this.checked;localStorage.sound=sound?\'on\':\'off\'"> 소리 켜기　<input style="width:auto" type=checkbox '+(low?'checked':'')+' onchange="low=this.checked;localStorage.low=low?\'yes\':\'no\';document.body.classList.toggle(\'low\',low)"> 움직임 줄이기</p><h3>송민트 음성</h3>이 기기에서 재생할 짧은 녹음 파일을 선택하세요. 새 파일로 교체할 수 있어요.'+Object.keys(lines).map((k,i)=>'<p>'+labels[i]+' · '+lines[k][0]+'<input type=file accept="audio/*" onchange="voice(this,\''+k+'\')"><button class=mini onclick="say(\''+k+'\')">미리 듣기</button> <button class=mini onclick="delete localStorage.v'+k+';this.textContent=\'초기화됨\'">초기화</button></p>').join(''))}
@@ -830,17 +830,17 @@ function home(){g=null;document.body.classList.remove('game');app.innerHTML='<di
 function pick(n,e){mode=n;for(let b of e.parentNode.children)b.classList.toggle('on',b===e)}
 
 function team(i){return g.n===2?names[i]:(i%2?'B팀':'A팀')}
-function people(){return '<div class=players>'+ids(g.n).map(i=>'<div class="person '+(g.p&&g.t===i?'turn':'')+'" style="--c:'+colors[i]+'">'+marks[i]+' '+team(i)+' · '+esc(g.names[i]||'빈 자리')+(i===g.me?' (나)':'')+'<br>'+(g.p?g.p.slice(i*4,i*4+4).filter(v=>v>=64).length+' / 4 도착':!g.names[i]?'대기 중':!i?'호스트':g.ready[i]?'준비 완료':'준비 중')+(!g.p&&!g.me&&i&&(!g.names[i]||g.bots[i])?'<button class=mini onclick="send(\'bot\','+i+')">'+(g.bots[i]?'AI 빼기':'+ AI 추가')+'</button>':'')+'</div>').join('')+'</div>'}
+function people(){return '<div class=players>'+ids(g.n).map(i=>'<div class="person '+(g.p&&g.t===i?'turn':'')+'" style="--c:'+colors[i]+'">'+marks[i]+' '+team(i)+' · '+esc(g.names[i]||'빈 자리')+(i===g.me?' (나)':'')+'<br>'+(g.p?g.p.slice(i*4,i*4+4).filter(v=>v>=76).length+' / 4 도착':!g.names[i]?'대기 중':!i?'호스트':g.ready[i]?'준비 완료':'준비 중')+(!g.p&&!g.me&&i&&(!g.names[i]||g.bots[i])?'<button class=mini onclick="send(\'bot\','+i+')">'+(g.bots[i]?'AI 빼기':'+ AI 추가')+'</button>':'')+'</div>').join('')+'</div>'}
 function invite(){let u=location.origin+'/?room='+g.code;if(!navigator.clipboard)return prompt('초대 주소',u);navigator.clipboard.writeText(u).then(()=>notice('초대 주소 복사 완료'),()=>prompt('초대 주소',u))}
 function leave(){if(confirm(g.me?'나가면 진행 중인 경기가 종료됩니다. 나갈까요?':'방을 닫을까요?'))send('leave')}
 function bar(){return '<div class=row><button class=mini onclick="invite()">방 '+g.code+' · 초대</button><button class=mini onclick="leave()">나가기</button></div>'}
 function lobby(){document.body.classList.remove('game');app.innerHTML='<div class="lobby enter"><section class="panel stack">'+bar()+'<div class=tag>SONG MINT　✦　LOBBY</div><h2>대기실 · '+(g.n===2?'1 대 1':'2 대 2')+'</h2>'+people()+'<button class=primary onclick="send(\''+(g.me?'ready':'start')+'\')">'+(!g.me?'게임 시작':g.ready[g.me]?'준비 취소':'준비 완료')+'</button></section></div>'}
 const angle=(i,r)=>[50-Math.sin(i*Math.PI/32)*r,50+Math.cos(i*Math.PI/32)*r],xy=([x,y])=>'left:'+x+'%;top:'+y+'%;'
-function coord(i,v){let w=i>>2;return v<0?angle(w*16+7+(i%2)*1.7,29+(i%4>>1)*5):v<64?angle(w*16+v,45):angle(w*16,39-(v-64)*5)}
+function coord(i,v){let w=i>>2;return v<0?angle(w*16+7+(i%2)*1.7,29+(i%4>>1)*5):v<76?angle(w*16+v,45):angle(w*16,39-(v-64)*5)}
 function board(p,m){
 let h='',targets=m?.steps.map(a=>coord(a.i,m.r[a.i]).map(x=>x.toFixed(2)).join())||[]
 function spot(pt,c,txt=''){h+='<div class="spot '+(targets.includes(pt.map(x=>x.toFixed(2)).join())?'target':'')+'" style="'+xy(pt)+(c?'background:'+c:'')+'">'+txt+'</div>'}
-for(let j=0;j<64;j++){let a=j%16===0&&ids(g.n).includes(j/16);spot(angle(j,45),a?colors[j/16]:'',a?marks[j/16]:'')}
+for(let j=0;j<76;j++){let a=j%16===0&&ids(g.n).includes(j/16);spot(angle(j,45),a?colors[j/16]:'',a?marks[j/16]:'')}
 for(let w of ids(g.n))for(let j=0;j<4;j++){spot(coord(w*4,64+j),colors[w],marks[w]);spot(coord(w*4+j,-1),'#cbdede')}
 for(let w of ids(g.n))for(let j=0;j<4;j++){let i=w*4+j;h+='<div id="b'+i+'" class="ball '+(m?.steps.some(a=>a.i===i)?'target':'')+'" style="'+xy(coord(i,p[i]))+'--c:'+colors[w]+'">'+marks[w]+'</div>'}
 return h+'<div class=center><div class=portrait></div><b>'+esc(g.names[g.t])+'</b>'+team(g.t)+' 차례<br>'+(g.last?desc[g.last.c][1]:'송카루')+'</div>'
@@ -860,7 +860,7 @@ function stage(){
  let z=trail.length,f=list[0],final=f&&z===f.seq.length?f.m:null,swap=g.hand[sel]===11,ball=swap||z%2===0
  let items=final?[]:[...new Set(list.map(x=>x.seq[z]))].map(v=>{
  let i=ball?v:trail[z-1],pt=coord(i,ball?g.p[i]:v),a=list.find(x=>x.seq[z]===v).m.steps[z>>1]
- return {v,i,pt,a,label:ball?marks[i>>2]+names[i>>2]+' '+(i%4+1)+'번':a.d===0?'출발':(a.d>0?'+':'')+a.d+'칸'+(v>=64?' · 도착':'')}
+ return {v,i,pt,a,label:ball?marks[i>>2]+names[i>>2]+' '+(i%4+1)+'번':a.d===0?'출발':(a.d>0?'+':'')+a.d+'칸'+(v>=76?' · 도착':'')}
  })
  return {items,ball,final,f,z,swap}
 }
@@ -896,7 +896,7 @@ document.addEventListener('keydown',e=>{if(!g?.p||modal.open||g.win!=null)return
 document.addEventListener('click',e=>{if(e.target.matches('.ball,.spot'))notice(sel<0?'먼저 카드를 선택하세요':'테두리가 빛나는 선택지를 눌러 주세요')})
 function burst(i){if(low)return;let b=$('b'+i);if(!b)return;for(let j=0;j<20;j++){let el=document.createElement('i');el.className='spark';el.style.cssText=xy(coord(i,g.p[i]))+'background:'+[...colors,'#ffbf33'][j%5];$('board').append(el);el.animate([{opacity:1},{transform:'translate('+Math.sin(j)*65+'px,'+Math.cos(j)*65+'px) scale(.1)',opacity:0}],{duration:660,easing:'ease-out'}).onfinish=()=>el.remove()}}
 async function motion(){
- let l=g.last,k=g.win!=null?(team(g.win)===team(g.me)?'win':'lose'):l.hits.some(i=>i>>2===g.me)?'hit':l.hits.length?'catch':!l.steps.length?'pass':l.steps.some(a=>g.p[a.i]>=64&&l.old[a.i]<64)?'safe':l.c===11?'swap':l.steps.length>1?'split':l.steps[0].d===0?'out':'card'
+ let l=g.last,k=g.win!=null?(team(g.win)===team(g.me)?'win':'lose'):l.hits.some(i=>i>>2===g.me)?'hit':l.hits.length?'catch':!l.steps.length?'pass':l.steps.some(a=>g.p[a.i]>=76&&l.old[a.i]<76)?'safe':l.c===11?'swap':l.steps.length>1?'split':l.steps[0].d===0?'out':'card'
  speech=lines[k][g.v%lines[k].length];say(k)
  if(low){trail=[];sel=-1;return render()}
  let card=$('c'+sel)||document.querySelector('.center')

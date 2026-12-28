@@ -1,7 +1,9 @@
-const DB={prepare(sql){let a;return {bind(...args){a=args;return this},first(){return JSON.parse(localStorage['table_'+a[0]]||'null')},run(){
-if(sql.startsWith('INSERT'))localStorage['table_'+a[0]]=JSON.stringify({data:a[1],v:0})
-if(sql.startsWith('DELETE'))delete localStorage['table_'+a[0]]
-if(sql.startsWith('UPDATE'))localStorage['table_'+a[1]]=JSON.stringify({data:a[0],v:a[2]+1})
+if(sessionStorage.room&&sessionStorage.boardVersion!=='76'){delete sessionStorage.room;delete sessionStorage.host}
+sessionStorage.boardVersion='76'
+const DB={prepare(sql){let a;return {bind(...args){a=args;return this},first(){return JSON.parse(localStorage['octagon_'+a[0]]||'null')},run(){
+if(sql.startsWith('INSERT'))localStorage['octagon_'+a[0]]=JSON.stringify({data:a[1],v:0})
+if(sql.startsWith('DELETE'))delete localStorage['octagon_'+a[0]]
+if(sql.startsWith('UPDATE'))localStorage['octagon_'+a[1]]=JSON.stringify({data:a[0],v:a[2]+1})
 return {meta:{changes:1}}
 }}}}
 let peer,wire,ownerCode,opening,queue=Promise.resolve(),pending=new Map(),clients=new Set(),failed=false
@@ -28,14 +30,14 @@ async function local(x){
  if(typeof x.name!=='string'||!x.name.trim()||x.name.length>10||/[<>]/.test(x.name))return {error:'닉네임을 1~10자로 입력하세요. 꺾쇠는 사용할 수 없어요.'}
  x.name=x.name.trim()
  if(x.act==='join'){
- const data=JSON.parse(localStorage['table_'+x.code]||'null')?.data
+ const data=JSON.parse(localStorage['octagon_'+x.code]||'null')?.data
  if(data&&JSON.parse(data).u.some(u=>u&&u.id!==x.id&&u.name.toLowerCase()===x.name.toLowerCase()))return {error:'이미 사용 중인 닉네임이에요.'}
  }
  }
- let before=localStorage['table_'+x.code]
+ let before=localStorage['octagon_'+x.code]
  let r=await worker.fetch({method:'POST',json:async()=>x},{DB})
  let result=await r.json()
- if(x.code&&before!==localStorage['table_'+x.code])ping()
+ if(x.code&&before!==localStorage['octagon_'+x.code])ping()
  return result
  }
  let p=queue.then(run,run);queue=p.catch(()=>{});return p
@@ -49,7 +51,7 @@ function serve(c){
  if(Number.isInteger(msg?.react)&&c.bound&&g?.p){
  if(Date.now()-(c.reacted||0)<1000)return
  c.reacted=Date.now()
- let row=JSON.parse(localStorage['table_'+ownerCode]||'null')
+ let row=JSON.parse(localStorage['octagon_'+ownerCode]||'null')
  if(!row)return
  const seat=JSON.parse(row.data).u.findIndex(u=>u?.id===c.bound)
  if(seat>0)relayFace(seat,msg.react)
@@ -66,7 +68,7 @@ function serve(c){
 }
 function connect(code,hosting){
  if(typeof Peer==='undefined')return Promise.reject(Error('연결 모듈 로드 실패'))
- const key='songkaru-v4-'+code
+ const key='songkaru-v5-'+code
  return new Promise((ok,no)=>{
  let done=false
  let fail=()=>{if(!done){done=true;clearTimeout(limit);no(Error('방장 연결 실패'))}}
@@ -114,7 +116,7 @@ async function fetch(url,opts){
  if(!/^[A-Z2-9]{6}$/.test(x.code))return Response.json({error:'6자리 방 코드를 확인하세요'})
  x.id=sessionStorage['pid_'+x.code]||localStorage['resume_'+x.code]||crypto.randomUUID()
  sessionStorage['pid_'+x.code]=x.id
- const host=sessionStorage.host===x.code&&localStorage['table_'+x.code]
+ const host=sessionStorage.host===x.code&&localStorage['octagon_'+x.code]
  if(host){
  if(!ownerCode&&!failed&&x.act!=='leave'){try{await connect(x.code,true)}catch{stopPeer();failed=true}}
  result=await local(x)

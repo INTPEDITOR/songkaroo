@@ -6,11 +6,11 @@ assert.equal(new Set(gifts.map(x=>x[0])).size,60)
 const choose=a=>a[Math.floor(Math.random()*a.length)]
 const create=(n=4)=>{let s={n,aug:true,u:[0,1,2,3].map(i=>({name:'P'+i}))};begin(s);return s}
 function valid(s){
- let on=s.p.flatMap((x,j)=>x>=0&&x<64?[(x+16*(j>>2))%64]:[])
+ let on=s.p.flatMap((x,j)=>x>=0&&x<76?[(x+19*(j>>2))%76]:[])
  assert.equal(new Set(on).size,on.length,'duplicate '+s.p)
- assert(s.p.every(v=>Number.isInteger(v)&&v>=-1&&v<68))
+ assert(s.p.every(v=>Number.isInteger(v)&&v>=-1&&v<80))
  for(let i of [0,1,2,3]){
- let v=s.p.slice(i*4,i*4+4).filter(x=>x>=64)
+ let v=s.p.slice(i*4,i*4+4).filter(x=>x>=76)
  assert.equal(v.length,new Set(v).size)
  assert.equal(v.length,s.stats[i][2],'safety '+JSON.stringify(s.p))
  assert(s.h[i].every(x=>Number.isInteger(x)&&x>=1&&x<=13))
@@ -34,7 +34,7 @@ function advance(s,random=false){
  }
  let actions=skillList(s,s.t)
  if(actions.length&&!s.fx[s.t].spent.any&&(!random||Math.random()<.67)){useSkill(s,s.t,Math.floor(Math.random()*actions.length));return}
- let opts=options(s).flatMap((a,k)=>a.map((m,b)=>({k,b,score:m.r.reduce((z,v,i)=>z+((s.n===2?i>>2===s.t:(i>>2)%2===s.t%2)?1:-1)*(v<0?-15:v>=64?v+45:v),0)})))
+ let opts=options(s).flatMap((a,k)=>a.map((m,b)=>({k,b,score:m.r.reduce((z,v,i)=>z+((s.n===2?i>>2===s.t:(i>>2)%2===s.t%2)?1:-1)*(v<0?-15:v>=76?v+45:v),0)})))
  let pick=random?choose(opts):opts.sort((a,b)=>b.score-a.score)[0]
  assert(pick);play(s,pick.k,pick.b)
 }
@@ -48,7 +48,7 @@ function run(s,count,random){
 try{
  for(let a=0;a<60;a++)for(let b=a+1;b<60;b++){
  let s=create()
- s.p=[64,65,4,9,64,6,8,12,64,2,6,11,64,2,6,10]
+ s.p=[76,77,4,9,76,6,8,12,76,2,6,11,76,2,6,10]
  s.stats.forEach((x,i)=>x[2]=i===0?2:1)
  s.picks=[[a,b],[b],[a],[b]]
  s.h=s.h.map(()=>[2,7,11,13]);s.fx[0].toll=5;s.fx[0].rage=2

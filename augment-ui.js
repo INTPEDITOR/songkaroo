@@ -8,7 +8,7 @@ function powerBadge(id){
  return '<span class="tier t'+Math.floor(id/20)+'">'+icon(id)+['S','G','P'][Math.floor(id/20)]+String(id%20+1).padStart(2,'0')+' '+gifts[id][0]+'</span>'
 }
 function giftBook(){
- popup('<h2>증강 현황</h2><p>처음 세 번의 안전지대 진입마다 한 개를 선택합니다. 다른 사람과 같은 증강을 가져도 됩니다. 라운드는 모두의 손패가 소진될 때 끝납니다.</p><p>✦ 소모품과 직접 사용하는 능력은 내 차례의 증강 사용에서 선택하세요. 트랙 번호는 아래 민트 출발점이 1번이고 시계 방향입니다.</p>'+ids(g.n).map(i=>'<h3>'+marks[i]+' '+esc(g.names[i])+'</h3>'+g.order.map((tier,j)=>{
+ popup('<h2>증강 현황</h2><p>처음 세 번의 안전지대 진입마다 한 개를 선택합니다. 다른 사람과 같은 증강을 가져도 됩니다. 라운드는 모두의 손패가 소진될 때 끝납니다.</p><p>✦ 소모품과 직접 사용하는 능력은 내 차례의 증강 사용에서 선택하세요. 트랙 번호는 민트 출발점을 1번으로 세며 구역마다 19칸입니다.</p>'+ids(g.n).map(i=>'<h3>'+marks[i]+' '+esc(g.names[i])+'</h3>'+g.order.map((tier,j)=>{
  let id=g.picks[i][j];return '<p>'+(id==null?tiers[tier]+' · 미획득':powerBadge(id)+(g.effects[i].includes(id)?'':' · 일시 정지')+'<br>'+gifts[id][1])+'</p>'
  }).join('')+g.effects[i].filter(x=>!g.picks[i].includes(x)).map(x=>'<p>'+powerBadge(x)+'<br>'+gifts[x][1]+'</p>').join('')).join('')+'<h3>최근 효과</h3>'+g.events.map(esc).join('<br>')+'<h3>표식</h3>✹ 지뢰 · ◉ 차원문 · ♧ 청사과 · ☁ 유령 · ◇ 보호 · ♛ 왕 · ∞ 연결 · − 감속')
 }
@@ -39,7 +39,7 @@ function cast(k,v){modal.close();if(g?.v!==v)return notice('턴이 변경되었�
 function boardTokens(){
  if(!g.aug)return ''
  let symbols={mine:'✹',gate:'◉',apple:'♧',ghost:'☁',fake:'●',decoy:'●',trap:'✹'}
- return g.tokens.map(([x,kind,i])=>'<span class="token '+kind+'" style="'+xy(angle(x,45))+'--c:'+colors[i]+'">'+symbols[kind]+'</span>').join('')+g.buffs.map(([j,symbol])=>'<span class="token buff" style="'+xy(coord(j,g.p[j]))+'">'+symbol+'</span>').join('')+[0,8,16,24,32,40,48,56].map(x=>'<span class=tick style="'+xy(angle(x,40.9))+'">'+(x+1)+'</span>').join('')
+ return g.tokens.map(([x,kind,i])=>'<span class="token '+kind+'" style="'+xy(road(x))+'--c:'+colors[i]+'">'+symbols[kind]+'</span>').join('')+g.buffs.map(([j,symbol])=>'<span class="token buff" style="'+xy(coord(j,g.p[j]))+'">'+symbol+'</span>').join('')
 }
 function powers(){
  if(sel<0||!g.opts[sel])return ''
