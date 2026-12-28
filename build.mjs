@@ -100,7 +100,7 @@ page=page.replace('앞으로 10칸','10칸 전진 또는 다음 사람 카드 �
 page=page.replace('</style>',()=>fs.readFileSync('atelier.css','utf8')+'</style>')
 page=page.replace(/^ let paths=steps\.map.*polyline.*$/m," let paths=swap?'':steps.map(a=>roadLines(a,g.p[a.i])).join('')").replace('<svg viewBox="0 0 100 100" style="position:absolute;inset:0;pointer-events:none;z-index:3">','<svg class="chosenRoute" viewBox="0 0 100 100" style="position:absolute;inset:0;pointer-events:none;z-index:3">')
 page=page.replace('</style>',()=>fs.readFileSync('salon.css','utf8')+'</style>').replace('burst(i,l.old[i])','burst(i,l.old[i]);shock(i,l.old[i])').replace('for(let a of l.steps)burst(a.i)','for(let a of l.steps){burst(a.i);if(g.p[a.i]>=76)shock(a.i,g.p[a.i],true)}')
-page=page.replace('family=Noto+Sans+KR','family=Bangers&family=Jua&family=Noto+Sans+KR').replace(/--art:url\(data:image[^)]+\)/,"--art:url('twins.jpg')")
+page=page.replace('family=Noto+Sans+KR','family=Bangers&family=Jua&family=Noto+Sans+KR').replace(/--art:url\(data:image[^)]+\)/,"--art:url('pigtails.jpg')")
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
 
