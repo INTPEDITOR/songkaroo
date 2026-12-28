@@ -124,3 +124,11 @@ header strong{font-size:17px;padding:5px 9px}header button{font-size:12px;paddin
 .guide b{color:#096855;font-size:14px;word-break:keep-all}
 @media(max-width:950px){.picking .powers{order:0}.lobby:has(.variants) .panel{gap:8px}.variants button{font-size:14px}.giftbar{font-size:12px;gap:4px}.tier{padding:3px 7px}.draft button{padding:8px}.guide .choices button{font-size:12px}.picking .players{display:none}}
 
+
+.tools .row{flex:0 0 auto;gap:6px}.tools button{flex:0 0 auto;min-width:max-content}.tools{flex-wrap:wrap}
+.tools #status{flex:1 1 auto;text-align:left}
+.side{min-width:0;grid-template-columns:minmax(0,1fr)}
+.reactions button{min-width:44px}
+@media(max-width:490px){.tools button{font-size:12px;padding:6px 7px}.tools #status{font-size:11px}.ribbon{font-size:11px}.guide .choices button{font-size:13px}.side .person b{max-width:100%}.tableWrap{max-width:100%}}
+@media(max-width:365px){.tools #status{text-align:center}.tools{justify-content:center}.side .person small{font-size:10px}.reactions{gap:5px}.reactions span{font-size:12px}}
+
