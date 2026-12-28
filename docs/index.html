@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>송카루</title>
+<!doctype html><html lang=ko><meta charset=utf-8><link rel="preload" as="image" href="title.png"><meta name=viewport content="width=device-width,initial-scale=1"><title>송카루</title>
 
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"><style>
@@ -674,6 +674,47 @@ body :is(input,textarea,select,small,p,label,.guide,.chair span,#explainMode),bo
 }
 body :is(button,h1,h2,h3,.chair b,.turnTitle strong),body.game .side .cards button.card b{font-family:"Do Hyeon","Noto Sans KR",sans-serif!important;font-weight:400!important;letter-spacing:.015em!important}
 @media(min-width:821px) and (aspect-ratio>1/1){.sprite{bottom:clamp(-12dvh,calc(94dvh - 66vw),0px)}}
+
+
+.poster .sprite{animation:none}
+.poster .sprite svg{visibility:hidden}
+.poster.artReady .sprite svg{visibility:visible;animation:dealIn .42s ease-out both}
+@keyframes dealIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sprite .orb{animation:floatGlass 4s ease-in-out infinite}
+.sprite .cast{transform-box:fill-box;transform-origin:center;animation:palmShade 4s ease-in-out infinite}
+.sprite .suitSpin{transform-box:fill-box;transform-origin:center;animation:turnSuit 8s ease-in-out infinite}
+@keyframes floatGlass{0%,100%{transform:translate(-3px,31px)}50%{transform:translate(3px,-42px)}}
+@keyframes palmShade{0%,100%{opacity:.27;scale:1}50%{opacity:.07;scale:.54}}
+@keyframes turnSuit{0%,28%,70%,100%{transform:scaleX(1)}49%,86%{transform:scaleX(.08)}}
+.sprite .tw{animation:gleam 4s ease-in-out infinite}
+.sprite .tw.second{animation-delay:-2s}
+@keyframes gleam{0%,100%{opacity:.35;transform:scale(.6)}48%{opacity:1;transform:scale(1.08)}}
+body .lobby.enter .panel{background:#fffefa;border:3px solid #152338;border-radius:25px;box-shadow:0 7px 0 #142136,0 22px 40px #15334924}
+body .lobby.enter .panel .tag{display:none}
+body .lobby.enter .panel button{filter:none;text-shadow:none;transition:background-color .16s,box-shadow .16s,translate .16s;transform:none;border-radius:13px}
+body .lobby.enter .mode button{background:#f3f5f9;color:#47566c;border:2px solid #dce3eb;box-shadow:none;font-size:20px}
+body .lobby.enter .mode button.on{background:#20314b;color:white;border-color:#20314b;box-shadow:inset 0 -3px #101e34}
+body .lobby.enter .mode button.on:before{color:#72f3ce}
+body .lobby.enter .panel .primary{font-size:26px;letter-spacing:.04em!important;background:#62edc6;border:3px solid #152338;color:#102038;box-shadow:0 5px #142136;margin-bottom:5px}
+body .lobby.enter .panel .primary:after{content:'›';position:absolute;right:7%;font:700 26px/1 sans-serif;top:50%;translate:0 -50%;background:none;animation:none;width:auto;height:auto;transform:none}
+body .lobby.enter .panel .primary{position:relative}
+body .lobby.enter .panel button:hover{translate:0 -2px;border-color:#1b8079}
+body .lobby.enter .panel button:active{translate:0 2px;box-shadow:none}
+body .lobby.enter .panel input{background:#f5f8f9;border:2px solid #d7e3e7;color:#17293f}
+body .lobby.enter .panel input:focus{border-color:#218578;background:white}
+@media(max-width:450px){body .lobby.enter .mode button{font-size:17px}}
+
+
+.game .arena .seat:has(.earned){overflow:visible;pointer-events:auto}
+.game .arena .seat .earned{display:flex;gap:4px;position:absolute;top:calc(100% + 4px);left:5px;z-index:8;pointer-events:auto}
+.game .arena .seat .earned .token{display:grid;place-items:center;background:#e0e9fb;color:#e0e9fb;min-width:0;width:32px;height:38px;padding:1px;border:2px solid #142139;border-radius:6px;box-shadow:1px 2px #142139;touch-action:manipulation;pointer-events:auto}
+.game .arena .seat .earned .rank1{background:#ffda68;color:#ffda68}
+.game .arena .seat .earned .rank2{background:linear-gradient(130deg,#85ffeb,#f2c7ff,#bcbaff);color:#e9bbff}
+.game .arena .seat .earned .token svg{width:100%;height:auto;position:static;margin:0}
+.game .arena .seat .earned .token:is(:hover,:focus-visible){outline:2px solid white;translate:0 -2px}
+#giftTip{position:fixed;pointer-events:none;z-index:99999;background:#121e36;color:white;border:2px solid #a7f6e4;border-radius:13px;width:min(268px,90vw);padding:13px;box-shadow:0 6px 18px #09112b44;font:600 15px/1.55 "Noto Sans KR",sans-serif;word-break:keep-all}
+#giftTip strong{display:block;color:#77f6d6;font-size:17px;margin-bottom:4px}
+@media(max-width:900px){.game .arena .seat .earned{position:static;gap:2px;flex-wrap:wrap}.game .arena .seat:has(.earned){flex-wrap:wrap}.game .arena .seat .earned .token{width:26px;height:30px}}
 
 </style><header><div><button onclick="settings()">⚙ 설정</button></div></header><main id="app"></main><dialog id="modal"></dialog><div id="note" role=status></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>const tiers=['실버','골드','프리즘']
@@ -1820,19 +1861,12 @@ let augMode=false,perkChoice=null
 function setAug(v,e){
  augMode=v
  for(let b of e.parentNode.children)b.classList.toggle('on',b===e)
- $('explainMode').textContent=v?'구슬이 도착할 때마다 증강 선택 · 최대 3개':''
+
 }
 function powerBadge(id){
  return '<span class="tier t'+Math.floor(id/20)+'">'+icon(id)+['S','G','P'][Math.floor(id/20)]+String(id%20+1).padStart(2,'0')+' '+gifts[id][0]+'</span>'
 }
-function giftBook(){
- popup('<h2>증강 현황</h2><p>처음 세 번의 안전지대 진입마다 한 개를 선택합니다. 다른 사람과 같은 증강을 가져도 됩니다. 라운드는 모두의 손패가 소진될 때 끝납니다.</p><p>✦ 소모품과 직접 사용하는 능력은 내 차례의 증강 사용에서 선택하세요. 트랙 번호는 민트 출발점을 1번으로 세며 구역마다 19칸입니다.</p>'+ids(g.n).map(i=>'<h3>'+marks[i]+' '+esc(g.names[i])+'</h3>'+g.order.map((tier,j)=>{
- let id=g.picks[i][j];return '<p>'+(id==null?tiers[tier]+' · 미획득':powerBadge(id)+(g.effects[i].includes(id)?'':' · 일시 정지')+'<br>'+gifts[id][1])+'</p>'
- }).join('')+g.effects[i].filter(x=>!g.picks[i].includes(x)).map(x=>'<p>'+powerBadge(x)+'<br>'+gifts[x][1]+'</p>').join('')).join('')+'<h3>최근 효과</h3>'+g.events.map(esc).join('<br>')+'<h3>표식</h3>✹ 지뢰 · ◉ 차원문 · ♧ 청사과 · ☁ 유령 · ◇ 보호 · ♛ 왕 · ∞ 연결 · − 감속')
-}
-function giftRow(){
- if(!g.aug)return ''
- return '<button class=giftbar onclick="giftBook()">'+g.level+'라운드　증강 '+g.picks[g.me].length+'/3 '+g.order.map((x,j)=>'<span class="tier t'+x+'">'+(g.picks[g.me].length>j?icon(g.picks[g.me][j]):'')+tiers[x]+'</span>').join('')+'</button>'+((g.flags.length||g.events.length)?'<div class="buffline" role=status>'+g.flags.map(x=>'<span>'+esc(x)+'</span>').join('')+'<small>'+esc(g.events[0]||'')+'</small></div>':'')
+function giftRow(){if(!g.aug)return "";return ((g.flags.length||g.events.length)?'<div class="buffline" role=status>'+g.flags.map(x=>'<span>'+esc(x)+'</span>').join('')+'<small>'+esc(g.events[0]||'')+'</small></div>':'')
 }
 function draft(){
  if(g.offer.i!==g.me)return '<div class=waiting>'+esc(g.names[g.offer.i])+' 님이 '+tiers[g.offer.tier]+' 증강을 선택하고 있어요.</div>'
@@ -1883,7 +1917,71 @@ document.addEventListener('change',e=>{
 })
 
 
-function home(){g=null;augMode=false;document.body.classList.remove('game');app.innerHTML='<div class="lobby enter"><div class="poster" aria-hidden="true"><div class="rays"></div><div class="sprite"><svg viewBox="0 0 800 800"><image href="dealer-pop.png" width="800" height="800"/><g class="orb"><circle cx="688" cy="289" r="39" fill="#bd99ff" stroke="#151027" stroke-width="7"/><circle cx="674" cy="276" r="10" fill="white"/><path fill="#6039a8" d="M654 299Q692 327 723 283Q717 328 678 322Q660 317 654 299"/></g><g stroke="#11182a" stroke-width="5" fill="#ffdb51"><path class="tw" d="M65 160L74 194L101 205L74 215L65 250L55 215L28 205L55 194Z"/><path class="tw second" d="M714 95L723 129L750 140L723 150L714 185L704 150L677 140L704 129Z"/></g></svg></div></div><section class="panel stack"><div class=tag>SONG MINT　✦　MARBLE CLUB</div><h1><img alt="송카루" src="title.png"></h1><label>닉네임<input id=nick maxlength=10 required autocomplete="nickname" placeholder="1~10자"></label><div class="row mode"><button class=on onclick="pick(2,this)">1 대 1</button><button onclick="pick(4,this)">2 대 2 팀전</button></div><div class="row mode variants"><button class=on onclick="setAug(false,this)">일반 모드</button><button onclick="setAug(true,this)">✦ 증강 모드</button></div><small id=explainMode></small><button class=primary onclick="send(\'create\')">방 만들기</button><div class=sep></div><div class=row><input id=code maxlength=6 placeholder="6자리 방 코드" style="text-transform:uppercase"><button class=join onclick="send(\'join\')">입장하기</button></div></section></div>';mode=2;$('nick').value=sessionStorage.nick||'';$('code').value=new URLSearchParams(location.search).get('room')||'';if(location.search)history.replaceState(null,'',location.pathname)}
+
+function revealDealer(){
+ const stage=document.querySelector('.poster:not(.artReady)')
+ if(!stage)return
+ stage.classList.add('artReady')
+ const parts=Object.fromEntries([...stage.querySelectorAll('[data-part]')].map(el=>[el.dataset.part,el]))
+ const set=(key,value)=>parts[key].setAttribute('transform',value)
+ let prev=-1,start=performance.now()
+ function tick(now){
+  if(!stage.isConnected)return
+  const low=document.body.classList.contains('low')||matchMedia('(prefers-reduced-motion: reduce)').matches
+  const frame=low?0:Math.floor((now-start)*24/1000)%96
+  if(frame!==prev){
+   prev=frame
+   const t=Math.max(0,Math.min(1,(frame-21)/30)),arc=4*t*(1-t),wave=Math.sin(frame*Math.PI/48)
+   const pulse=(n,w)=>Math.exp(-(((frame-n)/w)**2))
+   const lift=6*pulse(17,3)-6*pulse(24,4)+6*pulse(53,3)
+   const angle=lift*Math.PI/180
+   set('arm','rotate('+lift+' 541 597)')
+   set('ball','translate('+(541+99*Math.cos(angle)+250*Math.sin(angle)+14*Math.sin(2*Math.PI*t))+' '+(597+99*Math.sin(angle)-250*Math.cos(angle)-206*arc)+')')
+   parts.shadow.setAttribute('opacity',.28*(1-arc))
+   set('head','rotate('+(wave-4*arc)+' 386 395)')
+   set('fan','rotate('+(-3*arc+wave*1.3)+' 193 588)')
+   set('left','rotate('+(3*wave+8*pulse(43,10))+' 0 0)')
+   set('right','rotate('+(-2*wave+7*pulse(42,10))+' 0 0)')
+   const close=Math.max(0,Math.min(1,(6-Math.abs(frame-36))/3))
+   set('eyes','translate(0 '+(211*close)+') scale(1 '+(1-close)+')')
+   parts.lashes.setAttribute('opacity',close===1?1:0)
+   parts.smile.setAttribute('d','M346 306Q368 '+(326-17*arc)+' 391 304Q370 '+(324+39*arc)+' 346 306Z')
+  }
+  requestAnimationFrame(tick)
+ }
+ tick(start)
+}
+function earnedCards(i){
+ if(!g.aug||!g.picks?.[i]?.length)return ''
+ return '<aside class="earned">'+[...new Set([...g.picks[i],...g.effects[i]])].map(id=>{
+ const label=tiers[Math.floor(id/20)]+' · '+gifts[id][0]+(g.effects[i].includes(id)?'':' (일시 정지)')
+ return '<button type="button" data-earned="'+id+'" class="token rank'+Math.floor(id/20)+'" aria-label="'+esc(label+' '+gifts[id][1])+'">'+icon(id)+'</button>'
+ }).join('')+'</aside>'
+}
+let tipOwner
+function hideEarned(){document.getElementById('giftTip')?.remove();tipOwner=null}
+function showEarned(el){
+ if(!el||tipOwner===el)return
+ hideEarned()
+ const tip=document.createElement('div'),id=Number(el.dataset.earned)
+ tipOwner=el;tip.id='giftTip';tip.role='tooltip'
+ tip.innerHTML='<strong>'+esc(el.getAttribute('aria-label').slice(0,-gifts[id][1].length))+'</strong>'+esc(gifts[id][1])
+ document.body.append(tip)
+ const r=el.getBoundingClientRect()
+ tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left+r.width/2-tip.offsetWidth/2))+'px'
+ tip.style.top=(r.top>tip.offsetHeight+10?r.top-tip.offsetHeight-7:r.bottom+7)+'px'
+}
+for(const type of ['focusin','pointerover','click'])document.addEventListener(type,e=>showEarned(e.target.closest?.('[data-earned]')))
+document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&tipOwner?.contains(e.target)&&!tipOwner.contains(e.relatedTarget))hideEarned()})
+document.addEventListener('focusout',e=>{if(tipOwner===e.target)hideEarned()})
+document.addEventListener('pointerdown',e=>{if(!tipOwner?.contains(e.target))hideEarned()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideEarned()})
+window.addEventListener('resize',hideEarned)
+window.addEventListener('scroll',hideEarned,true)
+new MutationObserver(()=>{if(tipOwner&&!tipOwner.isConnected)hideEarned();revealDealer()}).observe(document.body,{childList:true,subtree:true})
+revealDealer()
+
+function home(){g=null;augMode=false;document.body.classList.remove('game');app.innerHTML='<div class="lobby enter"><div class="poster" aria-hidden="true"><div class="rays"></div><div class="sprite"><svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="silk" x2="0" y2="1"><stop stop-color="#fffaff"/><stop offset=".64" stop-color="#efe5fe"/><stop offset="1" stop-color="#83ffda"/></linearGradient><radialGradient id="gem" cx=".32" cy=".22" r=".82"><stop stop-color="#ffeaff"/><stop offset=".3" stop-color="#d387fb"/><stop offset=".8" stop-color="#6729a5"/><stop offset="1" stop-color="#381466"/></radialGradient><g id="lock"><path fill="url(#silk)" d="M0 0Q-46 39 -74 130C-116 248 -279 304 -193 470L-184 415Q-170 523 -58 536L-91 486Q46 511 91 410Q-5 439 12 355C35 245 119 115 35 1Z"/><path fill="#c9b5ef" stroke="none" d="M29 19Q90 101 42 201Q48 109 0 75Z"/><path fill="#6bf2cf" stroke="none" d="M-179 401Q-163 464 -91 505L-123 459L-54 478Q-115 439 -137 382L-141 429Z"/><path fill="#48ebbd" d="M-16 16Q3 -7 46 14L52 -10Q22 -33 -12 -12Z"/></g><g id="card"><rect x="-40" y="-121" width="80" height="130" rx="8" fill="white"/><path fill="#ede5fa" stroke="none" d="M-36 -51L36 -76V-2H-36Z"/></g><g id="eye"><path fill="#fff" d="M-12 0H127L111 53H22Z"/><path fill="currentColor" d="M54 0H109L102 52H65Q45 33 54 0Z"/><path stroke="none" fill="#fff" d="M79 10Q90 8 90 31Q77 36 79 10"/><path d="M4 6L-24 -15H137L128 6Z" fill="#0c0915" stroke="none"/></g></defs><g fill="#ffe6e5" stroke="#100c1b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(275 342)"><use data-part="left" href="#lock"/></g><g transform="translate(487 320) scale(-1 1)"><use data-part="right" href="#lock"/></g><path fill="#211e32" d="M232 819L319 623L460 630L552 821"/><path fill="#464061" stroke="none" d="M263 798L324 669L343 679L317 798ZM445 690L464 679L516 799H490Z"/><path d="M358 330L348 410L431 443L405 327Z" fill="#ecabbc"/><path fill="white" d="M301 416L203 446L178 527L285 561L326 509L430 524L514 569L561 481L463 419L415 399L374 423L340 394Z"/><path fill="#231f32" d="M301 415L338 405L424 512L423 401L466 422L495 527L459 626L484 684L416 751L384 704L334 755L278 683L310 620L271 526Z"/><path fill="#484360" d="M318 418L343 479L316 485L426 557L339 411ZM440 418L466 466L446 471L425 552Z"/><path stroke="#6affcf" fill="none" d="M323 493L424 560M285 681L332 735L382 684L416 730L474 682"/><path fill="white" d="M340 382L386 406L420 383L439 448L388 421L369 455Z"/><path fill="#66f9ce" d="M378 422L388 410L412 424L407 446L431 488L424 530L389 456L394 441Z"/><g fill="#56facc"><circle cx="421" cy="591" r="11"/><circle cx="406" cy="649" r="11"/></g><path d="M222 534L251 551L227 611L183 622L143 535L182 520L207 557Z"/><path d="M491 546L534 493L565 559L561 619L518 634L474 588Z"/><g data-part="head"><g transform="rotate(-10 365 224)"><path d="M154 209Q120 49 331 27Q543 20 549 211L502 328L402 378L268 345Z"/><path fill="#efb5c1" stroke="none" d="M212 276L264 303L283 344L239 312ZM453 301L504 272L493 319Z"/><g data-part="eyes"><use href="#eye" x="225" y="211" color="#b64df6"/><use href="#eye" transform="translate(405 211) scale(.83 1)" color="#02e1cf"/></g><path data-part="lashes" d="M246 241Q301 212 345 240M406 241Q452 211 501 240" stroke-width="12" fill="none" opacity="0"/><g fill="#110d1b" stroke="none"><circle cx="463" cy="283" r="5"/><circle cx="480" cy="283" r="5"/></g><path data-part="smile" d="M346 306Q368 326 391 304Q370 324 346 306Z" fill="#ff89aa" stroke-width="5"/><path fill="#faf4ff" d="M144 275Q95 219 158 117C261 -51 508 -9 553 161L569 245L501 287L511 204L479 204L452 113L463 204H376L367 161L362 204H252L223 115L232 205L199 206L247 299Z"/><path fill="#d8bdf7" stroke="none" d="M150 215Q163 77 322 40L285 63L408 34Q227 81 191 182L194 150ZM511 127L550 233L521 260L532 217Z"/><path fill="none" stroke-width="5" d="M328 201L310 85M413 192L396 105M254 177Q272 161 294 165M410 166Q427 156 447 165"/><path fill="#0e0919" stroke="none" d="M191 193H361L348 217H222ZM394 198L541 188L508 216H401Z"/></g></g><g data-part="fan"><path d="M185 620L126 487L174 467L220 580" stroke-width="7"/><g transform="translate(162 465)" stroke-width="5"><g transform="rotate(-49)"><use href="#card"/><path fill="#81c6ff" d="M0 -99Q-42 -62 -7 -66L-11 -55H11L6 -66Q43 -62 0 -99Z"/></g><g transform="rotate(-24)"><use href="#card"/><path fill="#bf89ff" d="M0 -101L19 -78L0 -53L-19 -78Z"/></g><use href="#card"/><path fill="#ff8db5" d="M0 -61C-53 -96 -14 -112 0 -93C15 -114 48 -92 0 -61Z"/><g transform="rotate(24)"><use href="#card"/><path fill="#6dfbd4" d="M-5 -69C-39 -55 -28 -94 -12 -87C-24 -116 24 -116 12 -87C31 -94 39 -53 5 -69L11 -56H-11Z"/></g></g><path fill="white" d="M116 489L96 455Q91 441 144 416Q176 411 164 432Q198 419 188 447Q208 449 187 466L169 478L187 501L124 522Z"/><path fill="none" stroke-width="5" d="M164 432L130 451M188 447L146 467"/></g><g data-part="arm"><path d="M516 606Q542 663 569 598L633 451L579 425L534 556"/><g data-part="hand"><path fill="white" d="M558 451L578 421Q554 369 580 343Q595 328 599 354L602 379Q637 353 695 346Q721 346 700 362L660 383Q767 358 748 388L681 410Q744 412 729 432L658 428L622 440L614 469Z"/><path fill="#e6d8f6" stroke="none" d="M572 446L584 428L608 438L610 459ZM598 400Q617 417 676 403L620 429Z"/><ellipse data-part="shadow" fill="#884baf" stroke="none" cx="640" cy="385" rx="26" ry="6"/></g></g><g data-part="ball"><circle fill="url(#gem)" r="36" stroke-width="5"/><ellipse fill="white" stroke="none" cx="-13" cy="-15" rx="10" ry="8"/><path fill="#dfa7ff" stroke="none" d="M-22 15Q5 30 27 -3Q19 34 -22 15"/></g></g></svg></div></div><section class="panel stack"><div class=tag>SONG MINT　✦　MARBLE CLUB</div><h1><img alt="송카루" src="title.png"></h1><label>닉네임<input id=nick maxlength=10 required autocomplete="nickname" placeholder="1~10자"></label><div class="row mode"><button class=on onclick="pick(2,this)">1 대 1</button><button onclick="pick(4,this)">2 대 2 팀전</button></div><div class="row mode variants"><button class=on onclick="setAug(false,this)">일반 모드</button><button onclick="setAug(true,this)">✦ 증강 모드</button></div><small id=explainMode></small><button class=primary onclick="send(\'create\')">방 만들기</button><div class=sep></div><div class=row><input id=code maxlength=6 placeholder="6자리 방 코드" style="text-transform:uppercase"><button class=join onclick="send(\'join\')">입장하기</button></div></section></div>';mode=2;$('nick').value=sessionStorage.nick||'';$('code').value=new URLSearchParams(location.search).get('room')||'';if(location.search)history.replaceState(null,'',location.pathname)}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&['nick','code'].includes(e.target.id)&&!e.isComposing&&!modal.open){e.preventDefault();send($('code').value.trim()?'join':'create')}})
 function pick(n,e){mode=n;for(let b of e.parentNode.children)b.classList.toggle('on',b===e)}
 
@@ -1982,7 +2080,7 @@ function roster(){
  return ids(g.n).map(i=>{
  let count=g.p.slice(i*4,i*4+4).filter(v=>v>=76).length
  let turn=activeSeat()===i
- return '<div id="seat'+i+'" class="seat s'+i+(turn?' lit':'')+'" style="--c:'+colors[i]+'"><i class=portrait></i><div><b>'+(turn?'<span class=nowArrow aria-label="현재 차례"></span>':'')+esc(g.names[i])+(g.me===i?' · 나':'')+'</b><small>'+marks[i]+' '+team(i)+'　▥ '+(g.sizes?.[i]??(i===g.me?g.hand.length:'–'))+'</small><div class=goals aria-label="도착 '+count+'개">'+[0,1,2,3].map(n=>'<i class="'+(n<count?'in':'')+'"></i>').join('')+'</div></div></div>'
+ return '<div id="seat'+i+'" class="seat s'+i+(turn?' lit':'')+'" style="--c:'+colors[i]+'"><i class=portrait></i><div><b>'+(turn?'<span class=nowArrow aria-label="현재 차례"></span>':'')+esc(g.names[i])+(g.me===i?' · 나':'')+'</b><small>'+marks[i]+' '+team(i)+'　▥ '+(g.sizes?.[i]??(i===g.me?g.hand.length:'–'))+'</small><div class=goals aria-label="도착 '+count+'개">'+[0,1,2,3].map(n=>'<i class="'+(n<count?'in':'')+'"></i>').join('')+'</div></div>'+earnedCards(i)+'</div>'
  }).join('')
 }
 const rankText=[null,['출발','또는 1·11칸'],['앞으로','2칸'],['앞으로','3칸'],['뒤로','4칸'],['아무 말','5칸 전진'],['앞으로','6칸'],['7칸 이동','나누기 가능'],['앞으로','8칸'],['앞으로','9칸'],['10칸 전진','또는 버리기 공격'],['다른 말과','자리 교환'],['앞으로','12칸'],['출발 또는','13칸 쓸기']]
