@@ -37,3 +37,4 @@ body:not(.low) .enter .cards .card{animation:dealIn .36s backwards}
 @keyframes dealIn{from{opacity:0;translate:-30px -10px;rotate:-9deg}}
 @media(prefers-reduced-motion:reduce){body:after{animation:none!important}}
 
+.mix label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #d6ebe6;color:#154c4a;font-weight:700}.mix input{accent-color:#00866f;padding:0;box-shadow:none;border:0}.mix input[type=checkbox]{width:22px;height:22px}.mix input[type=range]{width:52%;height:28px}

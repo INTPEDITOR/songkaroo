@@ -5,9 +5,6 @@ function medallion(){
  return '<div class="center seal" style="--seat:'+colors[i]+'"><small>✦ '+team(i)+(g.level?' · '+g.level+'R':'')+' ✦</small><b>'+headline+'</b><span>'+(g.win!=null?'경기 종료':c?(sel>=0?'선택 · ':'직전 · ')+desc[c][1]:'SONG KARU')+'</span></div>'
 }
 function levelFx(kind){return Math.min(1,Math.max(0,Number(localStorage[kind]??.65)))}
-function volumeUI(){
- return ['fxVol','voiceVol'].map((k,i)=>'<label style="display:flex;align-items:center;gap:12px">'+(i?'음성':'효과음')+'<input style="width:65%" type=range min=0 max=1 step=.05 value="'+levelFx(k)+'" oninput="localStorage.'+k+'=this.value" onchange="say(\'card\')"></label>').join('')
-}
 function unlockFx(){
  if(!sound||!window.AudioContext)return
  try{ctx??=new AudioContext();if(ctx.state==='suspended')ctx.resume().catch(()=>{})}catch{}

@@ -60,17 +60,3 @@ function glass(){
  o.connect(a).connect(ctx.destination);o.start();o.stop(t+.21)
  }
 }
-let clubAudio
-function musicUI(){return '<h3>배경음악</h3><small>현재 탭에서만 재생됩니다.</small><input type=file accept="audio/*" onchange="setTrack(this.files[0])"><label>음악 음량<input type=range min=0 max=1 step=.05 value="'+(localStorage.musicVol||.22)+'" oninput="localStorage.musicVol=this.value;if(clubAudio)clubAudio.volume=this.value"></label><button onclick="toggleTrack()">재생 / 일시정지</button>'}
-function setTrack(file){
- if(!file)return
- if(clubAudio){clubAudio.pause();URL.revokeObjectURL(clubAudio.src)}
- clubAudio=new Audio(URL.createObjectURL(file));clubAudio.volume=Number(localStorage.musicVol||.22);clubAudio.loop=true
- if(sound)toggleTrack()
-}
-function toggleTrack(){
- if(!clubAudio)return notice('먼저 음악 파일을 선택하세요')
- if(!sound)return notice('소리를 켜 주세요')
- if(clubAudio.paused)clubAudio.play().catch(()=>notice('재생 가능한 음악 파일을 선택하세요'))
- else clubAudio.pause()
-}
