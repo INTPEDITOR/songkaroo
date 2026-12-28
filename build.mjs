@@ -117,6 +117,7 @@ if(fs.existsSync('docs/'+swingFile)){
  if(wav.length!==12288044||wav.toString('ascii',0,4)!=='RIFF'||wav.toString('ascii',8,12)!=='WAVE')throw Error('Invalid swing WAV')
  page=page.replace("const defaultMusic=''","const defaultMusic='"+swingFile+"'")
 }
+page=page.replace('family=Jua','family=Do+Hyeon').replaceAll('Jua', 'Do Hyeon')
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
 

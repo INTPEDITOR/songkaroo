@@ -2,7 +2,7 @@ let careful=localStorage.confirmMoves==='yes'
 function quickHint(s){
  const left=cardEffect()===7&&s.z>=2&&!s.final?' · 남은 '+(7-s.f.m.steps[0].d)+'칸':''
  if(s.final)return s.final.steps.length?(s.final.hits.length?s.final.hits.length+'개 잡기 · ':'')+'이동 확인':'카드 버리기'
- if(s.swap)return s.z?'교환할 구슬을 누르세요':'내 구슬을 누르세요'
+ if(s.swap)return s.z?'교환할 구슬을 누르세요':g.n===4?'우리 팀 구슬을 누르세요':'내 구슬을 누르세요'
  if(!s.ball)return '빛나는 도착 칸을 누르세요'+left
  if(s.z)return '두 번째 구슬을 누르세요'+left
  return '빛나는 구슬을 누르세요'

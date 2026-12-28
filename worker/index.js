@@ -726,11 +726,12 @@ function moves(s,c,direct){
  out.push({r,steps,hits})
  }
  p.forEach((v,i)=>{
- if(owner(i)!==a&&c!==5)return
+ const allySwap=c===11&&s.n===4&&owner(i)===(s.t+2)%4&&owner(i)!==a
+ if(owner(i)!==a&&c!==5&&!allySwap)return
  if(c===11){
  const free=j=>p[j]>0&&p[j]<76&&!p.some((x,k)=>x>=0&&x<76&&pos(k,x)===(pos(j,p[j])+75)%76)
  if(!free(i))return
- p.forEach((x,j)=>{if(owner(j)===a||!free(j))return
+ p.forEach((x,j)=>{if(owner(j)===a||(allySwap&&owner(j)===owner(i))||!free(j))return
  let r=p.slice();r[i]=(pos(j,x)+76-owner(i)*19)%76;r[j]=(pos(i,v)+76-owner(j)*19)%76
  if(r[i]<76&&r[j]<76)out.push({r,hits:[],steps:[i,j].map(i=>({i,path:[r[i]]}))})})
  }else for(let d of direct!==undefined?[direct]:c===1?[0,1,11]:c===13?[0,13]:c===7?[1,2,3,4,5,6,7]:[c===4?-4:c])go(p,i,d)
