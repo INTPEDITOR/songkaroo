@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm')
+let doc={hidden:false,addEventListener(){}}
+let context=vm.createContext({document:doc,window:doc,localStorage:{},sound:true,careful:false,low:false,popup(){},levelFx:()=>.5,URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}},Audio:class{paused=true;play(){this.paused=false;return Promise.resolve()}pause(){this.paused=true}}})
+let run=s=>vm.runInContext(s,context)
+run(fs.readFileSync('garden.js','utf8'))
+run('loadSong({})')
+assert(run('garden.track.loop&&!garden.track.paused'))
+run('gardenVolume(.17)');assert.equal(run('garden.track.volume'),.17)
+run('document.hidden=true;gardenSync()');assert(run('garden.track.paused'))
+run('document.hidden=false;gardenSync()');assert(!run('garden.track.paused'))
+run('sound=false;gardenSync()');assert(run('garden.track.paused'))
+run('sound=true;garden.enabled=false;gardenSync()');assert(run('garden.track.paused'))
+console.log('Loop, pause/resume, independent mute, settings, volume OK')
