@@ -222,7 +222,7 @@ async function send(act,slot){
  if(g&&g.v===x.v&&act==='get')return
  let animate=g?.p&&x.last&&x.v!==g.v
  g=x;localStorage.room=x.code;localStorage.nick=name
- if(animate){busy=true;await motion()}
+ schedule();if(animate){busy=true;await motion()}
  sel=-1;index=0;if(!animate){trail=[];if(!x.last)speech="첫 수는 출발 카드로!";render()}
  }catch(e){notice('연결 확인 중 · 자동 재시도합니다')}finally{if(act==='get')polling=false;if(act!=='get'||original!==g)busy=false}
 }
@@ -245,5 +245,14 @@ async function auth(act){
 }
 
 home();if(localStorage.room&&!$('code').value)send('get')
-setInterval(()=>{if(!busy&&(g||localStorage.room&&!$('code')?.value))send('get')},950)
+function sync(){if(!busy&&!polling&&(g||localStorage.room&&!$('code')?.value))return send('get')}
+let wake
+function schedule(){
+ clearTimeout(wake)
+ const ms=document.hidden?30000:!g?5000:!g.p?3500:g.win!=null?4500:g.t===g.me?15000:g.bots[g.t]?950:1500
+ wake=setTimeout(()=>{sync();schedule()},ms)
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();schedule()})
+window.addEventListener('online',sync)
+schedule()
 </script></html>
