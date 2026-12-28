@@ -1545,7 +1545,7 @@ function road(x){
 }
 function coord(i,v){
  let w=i>>2
- if(v<0)return quarter(w,32.8+4.2*(i%2),87.5+4.2*(i%4>>1))
+ if(v<0)return quarter(w,31.6+4.2*(i%2),87.5+4.2*(i%4>>1))
  if(v>=76)return quarter(w,50,88-4*(v-76))
  return road((w*19+v)%76)
 }
@@ -1556,14 +1556,14 @@ function ornaments(){
  out+='<circle cx="50" cy="50" r="19.1" fill="#15574e" stroke="url(#rim)" stroke-width=".7"/><circle cx="50" cy="50" r="18.4" fill="none" stroke="#fbdea0" stroke-width=".2"/>'
  for(let w=0;w<4;w++){
  let live=ids(g.n).includes(w),c=live?colors[w]:'#e6cc96'
- out+='<g transform="rotate('+w*90+' 50 50)"><circle cx="34.9" cy="89.6" r="5.95" stroke="url(#rim)" stroke-width=".52" fill="#18534d"/><rect x="47.55" y="73.35" width="4.9" height="17" rx="2.45" fill="'+c+'" stroke="#796237" stroke-width=".15"/><path d="M46 76V91H41M54 76V91" stroke="#a77937" opacity=".4" stroke-width=".15" fill="none"/><path d="M48.85 72.6L50 71.1L51.15 72.6Z" fill="#166357"/>'
+ out+='<g transform="rotate('+w*90+' 50 50)"><circle cx="33.7" cy="89.6" r="5.95" stroke="url(#rim)" stroke-width=".52" fill="#18534d"/><rect x="47.55" y="73.35" width="4.9" height="17" rx="2.45" fill="'+c+'" stroke="#796237" stroke-width=".15"/><path d="M46 76V91H41M54 76V91" stroke="#a77937" opacity=".4" stroke-width=".15" fill="none"/><path d="M48.85 72.6L50 71.1L51.15 72.6Z" fill="#166357"/>'
  if(!live)out+='<path d="M35 85L36 88.5L39.5 89.6L36 90.7L35 94L34 90.7L30.5 89.6L34 88.5Z" fill="#f7d999"/>'
- out+='<g transform="translate(18 82) rotate(45)">'+(w%2===0?'<rect x="-10" y="-2.5" width="20" height="5" rx="2" fill="#216158" stroke="url(#rim)" stroke-width=".65"/><path d="M-7 0H-2M2 0H7M0 -1.4L1.4 0L0 1.4L-1.4 0Z" stroke="#ffe2a3" stroke-width=".32" fill="#ffe2a3"/>':'<path d="M-10 0H-3M3 0H10M0 -3L2 0L0 3L-2 0Z" stroke="#957333" stroke-width=".4" fill="#237064"/>')+'</g></g>'
+ out+='<g transform="translate(20 80) rotate(45)">'+(w%2===0?'<rect x="-10" y="-2.5" width="20" height="5" rx="2" fill="#216158" stroke="url(#rim)" stroke-width=".65"/><path d="M-7 0H-2M2 0H7M0 -1.4L1.4 0L0 1.4L-1.4 0Z" stroke="#ffe2a3" stroke-width=".32" fill="#ffe2a3"/>':'<path d="M-10 0H-3M3 0H10M0 -3L2 0L0 3L-2 0Z" stroke="#957333" stroke-width=".4" fill="#237064"/>')+'</g></g>'
  for(let j=1;j<=18;j++){
  let [x,y]=road(j)
  if(j<=4)x+=3.45
- else if(j<=10){x+=2.3;y-=2.3}
- else if(j<=15){[x,y]=quarter(1,54.5,76+(j-11)*4)}
+ else if(j<=10){x-=2.4;y+=2.4}
+ else if(j<=14){[x,y]=quarter(1,54.5,76+(j-11)*4)}
  else x-=3.4
  ;[x,y]=quarter(w,x,y)
  out+='<text x="'+x+'" y="'+(y+.62)+'" text-anchor="middle" fill="#74512d" font-size="1.8" font-weight="700">'+j+'</text>'
