@@ -301,7 +301,7 @@ header>strong{font-weight:900;letter-spacing:-.06em}
 .side .card{border-radius:10px;box-shadow:inset 0 0 0 2px white,inset 0 0 0 3px #cfad65,0 3px 0 #c1a474,0 6px 9px #0b514420}
 .side .card.selected{outline:2px solid #13987e}
 .side .turnTitle strong{font-size:17px}
-.tableWrap{--oct:polygon(30.6% 0,69.4% 0,100% 30.6%,100% 69.4%,69.4% 100%,30.6% 100%,0 69.4%,0 30.6%);filter:drop-shadow(0 14px 10px #01142788);transform:perspective(1450px) rotateX(9deg);transform-origin:center;isolation:isolate}
+.tableWrap{--oct:polygon(30.6% 0,69.4% 0,100% 30.6%,100% 69.4%,69.4% 100%,30.6% 100%,0 69.4%,0 30.6%);isolation:isolate}
 .plinth,.tableWrap:before,.tableWrap:after{content:'';position:absolute;inset:0;clip-path:var(--oct);pointer-events:none}
 .tableWrap:before{transform:translateY(3.1cqw);background:linear-gradient(90deg,#071827,#183637 27%,#122c32 31% 69%,#091b27 70%,#1a3545)}
 .tableWrap:after{transform:translateY(2.55cqw);background:linear-gradient(90deg,#a26d37,#ffe9ae 30%,#aa6f32 31%,#fcd89c 55%,#a46d36 69%,#ffe2a0 70%,#976432);z-index:-1}
@@ -328,10 +328,18 @@ dialog::backdrop{background:#031f35a3;backdrop-filter:blur(4px)}
 .face.f4{background-position:0 0}.face.f5{background-position:33.333% 0}.face.f6{background-position:66.666% 0}.face.f7{background-position:100% 0}
 .face.f8{background-position:0 100%}.face.f9{background-position:33.333% 100%}.face.f10{background-position:66.666% 100%}.face.f11{background-position:100% 100%}
 @media(min-width:951px){.play{grid-template-columns:min(52vw,calc(100dvh - 132px),800px) minmax(370px,472px);padding:0 2.4vw 32px}}
-@media(max-width:950px){.tableWrap{transform:perspective(1200px) rotateX(6deg)}.side.panel{padding:12px;gap:7px}.side .turnTitle strong{font-size:15px}.play{gap:20px}.reactionGrid{gap:6px}.game header button{padding:6px 8px}.side .reactions{justify-content:center}}
+@media(max-width:950px){.side.panel{padding:12px;gap:7px}.side .turnTitle strong{font-size:15px}.play{gap:20px}.reactionGrid{gap:6px}.game header button{padding:6px 8px}.side .reactions{justify-content:center}}
 
 
 #explainMode:empty,#status:empty{display:none}.side .tools:has(#status:empty){justify-content:flex-end}.enter .sep:empty{height:1px;background:#cce2df;margin:5px 0}
+
+.tableWrap{transform:none;filter:none}
+.tableWrap:before{filter:drop-shadow(0 12px 9px #01142788)}
+.board .seal b{text-shadow:none;color:color-mix(in srgb,var(--seat),white 40%);font-weight:900;line-height:1.16;max-height:9cqw}
+.seal small,.seal span{font-weight:700;text-shadow:none}
+.seal small{font-size:clamp(10px,2.4cqw,18px)}
+.seal span{font-size:clamp(11px,2.55cqw,19px)}
+.reactionGrid button{padding:7px;aspect-ratio:1}
 </style><header><strong>♧ 송카루</strong><div><button id=account onclick="records()">내 기록</button> <button onclick="help()">규칙 보기</button> <button onclick="settings()">⚙ 설정</button></div></header><main id="app"></main><dialog id="modal"></dialog><div id="note" role=status></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>const tiers=['실버','골드','프리즘']
 const gifts=[
@@ -1585,7 +1593,7 @@ function emotes(){
 }
 function showFaces(){
  if(!g?.p)return
- popup('<h2 id="reactionTitle">감정표현</h2><div class="reactionGrid">'+feelings.map((name,i)=>'<button type=button aria-label="'+name+' 보내기" onclick="sendFace('+i+')"><i class="face f'+i+'"></i>'+name+'</button>').join('')+'</div>')
+ popup('<h2 id="reactionTitle">감정표현</h2><div class="reactionGrid">'+feelings.map((name,i)=>'<button type=button aria-label="'+name+' 보내기" onclick="sendFace('+i+')"><i class="face f'+i+'"></i></button>').join('')+'</div>')
 }
 function sendFace(n){
  if(Date.now()<emoteUntil){notice('잠시 후 다시 보내세요');return}
@@ -1614,7 +1622,7 @@ function paintFace(){
  if(!emoteNow||!$('board'))return
  const {i,n}=emoteNow
  $('expression')?.remove()
- $('board').parentElement.insertAdjacentHTML('beforeend','<div id=expression data-seat="'+i+'" role=status style="--c:'+colors[i]+'"><div class="face f'+n+'"></div><span>'+marks[i]+' '+esc(g.names[i])+' · '+feelings[n]+'</span></div>')
+ $('board').parentElement.insertAdjacentHTML('beforeend','<div id=expression data-seat="'+i+'" role=status style="--c:'+colors[i]+'"><div class="face f'+n+'"></div><span>'+marks[i]+' '+esc(g.names[i])+'</span></div>')
 }
 const facesFor={hit:1,lose:1,catch:2,swap:2,split:2,win:3,safe:3}
 function quarter(w,x,y){
