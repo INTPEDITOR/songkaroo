@@ -745,6 +745,15 @@ body .lobby.enter .sprite{top:6px;bottom:auto;left:50%;translate:-50% 0;width:mi
 body .lobby.enter .panel h1{width:min(53%,205px)}
 }
 
+
+body.game .side .cards button.card{
+ box-sizing:border-box;aspect-ratio:5/7;width:clamp(100px,13.5dvh,130px);height:auto;min-height:0;max-height:none;align-self:center;flex:none;container-type:inline-size
+}
+body.game .side .cards button.card b{font-size:clamp(14px,19cqi,21px)}
+body.game .side .cards button.card span:last-child{font-size:clamp(13px,17cqi,19px)}
+body.game .side .cards button.card:is([aria-label*="10칸"],[aria-label*="새 공"]) span:last-child{font-size:clamp(11px,14cqi,15px);letter-spacing:-.035em!important}
+@media(max-width:900px){body.game .side .cards button.card{width:min(22vw,100px,16dvh)}}
+
 </style><header><div><button onclick="settings()">⚙ 설정</button></div></header><main id="app"></main><dialog id="modal"></dialog><div id="note" role=status></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>const tiers=['실버','골드','프리즘']
 const gifts=[
