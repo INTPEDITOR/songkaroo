@@ -89,6 +89,8 @@ page=page.replace(/function guide\(\)[\s\S]*?function choose\(k\)/,()=>fs.readFi
 .replace("perkChoice=g.opts[k][0].perk??-1;sel=k;trail=[];redraw()", "if(sel===k)return cancelPick();perkChoice=g.opts[k][0].perk??-1;sel=k;trail=[];if(!careful&&stage().final&&!stage().final.steps.length)return confirmMove();redraw()")
 .replace("테두리가 빛나는 선택지를 눌러 주세요","빛나는 구슬이나 도착 칸을 눌러 주세요")
 .replace("송카루 게임 방법</h2>","송카루 게임 방법</h2><p>카드를 고르고 빛나는 구슬을 누르세요. 갈 수 있는 칸이 하나면 바로 이동합니다. 여러 칸이 빛나면 도착할 칸을 누르세요. 교환은 구슬 두 개를, 7칸 나누기는 첫 구슬과 이동할 칸을 누른 뒤 두 번째 구슬을 고르세요. 카드를 다시 누르면 선택이 취소됩니다. 이동 전 확인은 설정에서 켤 수 있습니다.</p>")
+page=page.replace(/^const lines=.*$/m,'').replace(/^let speech=.*$/m,'').replace('speech=lines[k][g.v%lines[k].length];','').replace('if(!x.last)speech="첫 수는 출발 카드로!";','')
+.replace('let paths=[...steps,...(ball?[]:items.map(x=>x.a))].map','let paths=steps.map')
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
 

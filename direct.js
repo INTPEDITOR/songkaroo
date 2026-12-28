@@ -19,9 +19,12 @@ function backStep(){
  if(trail.length%2&&!stage().swap&&stage().items.length===1)trail.pop()
  redraw()
 }
+let movingFocus=false
 function redraw(){
+ movingFocus=true
  render()
  document.querySelector('.guide .on,.point,.card.selected,.card')?.focus({preventScroll:true})
+ movingFocus=false
 }
 function selectStep(v){
  if(busy||sel<0||g.me!==g.t||!stage().items.some(x=>x.v===v))return
@@ -55,10 +58,21 @@ function boardControls(){
      let points=[g.p[a.i],...a.path].map(v=>coord(a.i,v).join(',')).join(' ')
      board.insertAdjacentHTML('beforeend','<svg class="hoverPath" viewBox="0 0 100 100"><polyline points="'+points+'" fill="none" stroke="#ffdd82" stroke-dasharray="1 .65" stroke-width=".7"/><circle cx="'+coord(a.i,a.path.at(-1))[0]+'" cy="'+coord(a.i,a.path.at(-1))[1]+'" r="1.85" stroke="#fff" stroke-width=".35" fill="#ffae32"/></svg>')
     }
-    el.onmouseenter=el.onfocus=preview
+    el.onpointermove=e=>{if(e.pointerType!=='touch'&&!board.querySelector('.hoverPath'))preview()}
+    el.onfocus=()=>{if(!movingFocus&&el.matches(':focus-visible'))preview()}
     el.onmouseleave=el.onblur=()=>board.querySelector('.hoverPath')?.remove()
    }
-  }else el.textContent=item.a.stay?'●':item.a.d===0?'★':item.a.d
+   }else {
+   el.textContent=item.a.stay?'●':item.a.d===0?'★':item.a.d
+   const showRoute=()=>{
+    board.querySelector('.hoverPath')?.remove()
+    let points=[g.p[item.i],...item.a.path].map(v=>coord(item.i,v).join(',')).join(' ')
+    board.insertAdjacentHTML('beforeend','<svg class="hoverPath" viewBox="0 0 100 100"><polyline points="'+points+'" fill="none" stroke="#ffdd82" stroke-dasharray="1 .65" stroke-width=".7"/></svg>')
+   }
+   el.onpointermove=e=>{if(e.pointerType!=='touch'&&!board.querySelector('.hoverPath'))showRoute()}
+   el.onfocus=()=>{if(!movingFocus&&el.matches(':focus-visible'))showRoute()}
+   el.onmouseleave=el.onblur=()=>board.querySelector('.hoverPath')?.remove()
+  }
  })
  // Resolve enlarged touch areas by distance, including adjacent marbles and split endpoints.
  board.addEventListener('click',e=>{
