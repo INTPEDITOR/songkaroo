@@ -281,7 +281,7 @@ body:not(.low) .enter .cards .card{animation:dealIn .36s backwards}
 /* 송카루 | 별빛 살롱 */
 body.game,body:has(.room){background:radial-gradient(ellipse at 32% 42%,#318d89 0,#175c66 43%,#112e47 86%);isolation:isolate}
 body.game:before,body:has(.lobby.room):before{
- background:url('sd.png') 0 0/208px 208px repeat,url('sd.png') 104px 104px/208px 208px repeat;
+ background:url('sd.png') 0 0/172px 172px repeat;
  inset:-24%;transform:rotate(-12deg);opacity:.067;filter:grayscale(.75);pointer-events:none}
 body.game:after,body:has(.room):after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 10% 20%,#ffecb8 0 1px,transparent 2px) 0 0/173px 167px,radial-gradient(circle at 75% 60%,#bffce6 0 1px,transparent 2px) 0 0/237px 141px;opacity:.4}
 header>strong{font-weight:900;letter-spacing:-.06em}
@@ -340,6 +340,12 @@ dialog::backdrop{background:#031f35a3;backdrop-filter:blur(4px)}
 .seal small{font-size:clamp(10px,2.4cqw,18px)}
 .seal span{font-size:clamp(11px,2.55cqw,19px)}
 .reactionGrid button{padding:7px;aspect-ratio:1}
+
+.roomCode{display:inline-block;width:6ch;text-align:center;font:700 14px monospace}
+@media(hover:hover) and (pointer:fine){
+button:hover .roomCode span:first-child{display:none}
+button:hover .roomCode span[hidden]{display:inline}
+}
 </style><header><strong>♧ 송카루</strong><div><button id=account onclick="records()">내 기록</button> <button onclick="help()">규칙 보기</button> <button onclick="settings()">⚙ 설정</button></div></header><main id="app"></main><dialog id="modal"></dialog><div id="note" role=status></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>const tiers=['실버','골드','프리즘']
 const gifts=[
@@ -1582,7 +1588,7 @@ function team(i){return g.n===2?names[i]:(i%2?'B팀':'A팀')}
 function people(){return lounge()}
 function invite(){if(failed){failed=false;location.reload();return}let u=location.origin+location.pathname+'?room='+g.code;if(!navigator.clipboard)return prompt('초대 주소',u);navigator.clipboard.writeText(u).then(()=>notice('초대 주소 복사 완료'),()=>prompt('초대 주소',u))}
 function leave(){if(confirm(g.me?'나가면 진행 중인 경기가 종료됩니다. 나갈까요?':'방을 닫을까요?'))send('leave')}
-function bar(){return '<div id=status>'+(!g.me?(failed?'연결 실패 · AI 전용':g.p?'':'방장이 탭을 닫으면 게임이 중단됩니다'):'')+'</div><div class=row><button class=mini onclick="invite()">'+(failed?'다시 연결':'방 '+g.code+' · 초대')+'</button><button class=mini onclick="leave()">나가기</button></div>'}
+function bar(){return '<div id=status>'+(!g.me?(failed?'연결 실패 · AI 전용':''):'')+'</div><div class=row><button class=mini onclick="invite()">'+(failed?'다시 연결':'방 <span class=roomCode><span>******</span><span hidden>'+esc(g.code)+'</span></span> · 초대')+'</button><button class=mini onclick="leave()">나가기</button></div>'}
 function lobby(){document.body.classList.remove('game');app.innerHTML='<div class="lobby room"><section class="panel stack">'+bar()+'<div class=tag><div class="dealer face f0"></div>SONG MINT　✦　LOBBY</div><h2>'+(g.aug?'증강 모드':'일반 모드')+' · '+(g.n===2?'1 대 1':'2 대 2')+'</h2>'+people()+'<button class=primary onclick="send(\''+(g.me?'ready':'start')+'\')">'+(!g.me?'게임 시작':g.ready[g.me]?'준비 취소':'준비 완료')+'</button></section></div>'}
 const angle=(i,r)=>[50-Math.sin(i*Math.PI/32)*r,50+Math.cos(i*Math.PI/32)*r],xy=([x,y])=>'left:'+x+'%;top:'+y+'%;'
 

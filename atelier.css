@@ -2,7 +2,7 @@
 /* 송카루 | 별빛 살롱 */
 body.game,body:has(.room){background:radial-gradient(ellipse at 32% 42%,#318d89 0,#175c66 43%,#112e47 86%);isolation:isolate}
 body.game:before,body:has(.lobby.room):before{
- background:url('sd.png') 0 0/208px 208px repeat,url('sd.png') 104px 104px/208px 208px repeat;
+ background:url('sd.png') 0 0/172px 172px repeat;
  inset:-24%;transform:rotate(-12deg);opacity:.067;filter:grayscale(.75);pointer-events:none}
 body.game:after,body:has(.room):after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 10% 20%,#ffecb8 0 1px,transparent 2px) 0 0/173px 167px,radial-gradient(circle at 75% 60%,#bffce6 0 1px,transparent 2px) 0 0/237px 141px;opacity:.4}
 header>strong{font-weight:900;letter-spacing:-.06em}
@@ -61,3 +61,9 @@ dialog::backdrop{background:#031f35a3;backdrop-filter:blur(4px)}
 .seal small{font-size:clamp(10px,2.4cqw,18px)}
 .seal span{font-size:clamp(11px,2.55cqw,19px)}
 .reactionGrid button{padding:7px;aspect-ratio:1}
+
+.roomCode{display:inline-block;width:6ch;text-align:center;font:700 14px monospace}
+@media(hover:hover) and (pointer:fine){
+button:hover .roomCode span:first-child{display:none}
+button:hover .roomCode span[hidden]{display:inline}
+}
