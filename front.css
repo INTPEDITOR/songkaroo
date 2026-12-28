@@ -278,7 +278,7 @@ body .lobby.enter{padding-block:calc(var(--sign) + 12px)}
 
 
 /* Match the cheek marks to half of their original 15px diameter. */
-body .lobby.enter .sprite::before,body .lobby.enter .sprite::after{content:"";position:absolute;width:.598%;aspect-ratio:1;border-radius:50%;background:#09070c;translate:-50% -50%}
-body .lobby.enter .sprite::before{left:59.77%;top:35.94%}
-body .lobby.enter .sprite::after{left:61.93%;top:35.45%}
+body .lobby.enter .sprite:has(img[src^="http"])::before,body .lobby.enter .sprite:has(img[src^="http"])::after{content:"";position:absolute;width:.598%;aspect-ratio:1;border-radius:50%;background:#09070c;translate:-50% -50%}
+body .lobby.enter .sprite:has(img[src^="http"])::before{left:59.77%;top:35.94%}
+body .lobby.enter .sprite:has(img[src^="http"])::after{left:61.93%;top:35.45%}
 

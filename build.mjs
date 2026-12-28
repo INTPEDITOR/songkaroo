@@ -127,6 +127,7 @@ if(!page.includes('index=0;return send('))throw Error('missing direct discard')
 page=page.replace(':hand(pass)+guideHtml)',':guideHtml.includes("guide ten")?discardHand(hand(pass),guideHtml):hand(pass)+guideHtml)')
 page=page.replace('actionBar()+(pass?discardHand(hand(pass),discarding?guideHtml:', '(pass?discardHand(hand(pass),discarding?guideHtml:').replace(':guideHtml.includes("guide ten")?discardHand(hand(pass),guideHtml):hand(pass)+guideHtml)',':discardHand(hand(pass),handActions(actionBar()+guideHtml)))')
 if(!page.includes('handActions(actionBar()+guideHtml)'))throw Error('Missing hand actions')
+page=page.replace('__MINT_PREVIEW__','data:image/png;base64,'+fs.readFileSync('dealer-preview.png').toString('base64')).replaceAll('mint-fine.png','mint-fine.png?v=2')
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
 

@@ -12,11 +12,21 @@ document.addEventListener('change',e=>{
 
 
 
+const mintFull=new Image()
+mintFull.src='mint-fine.png'
+const mintReady=mintFull.decode().then(()=>true,()=>false)
 function fitScreen(){
  const scene=document.querySelector('.lobby.enter,.lobby.room,.game .play')
  if(!scene)return
  const target=scene.querySelector(':scope > .panel')||scene
  const home=scene.matches('.lobby.enter')
+ if(home){
+  const hero=scene.querySelector('.sprite img')
+  if(hero&&!hero.dataset.loading){
+   hero.dataset.loading='1'
+   mintReady.then(ok=>{if(ok&&hero.isConnected)hero.src=mintFull.src})
+  }
+ }
  const room=scene.classList.contains('room')
  const narrow=home&&matchMedia('(max-width:820px),(max-aspect-ratio:1/1)').matches
  const available=innerHeight-(home?2*scene.querySelector('.mintSign').offsetHeight:0)-(home?(narrow?Math.min(innerHeight*.335,innerWidth*.68):32):room?30:5)
