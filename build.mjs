@@ -131,6 +131,7 @@ page=page.replace('__MINT_PREVIEW__','data:image/png;base64,'+fs.readFileSync('d
 page=page.replace(' paintFace()\n boardControls()', ' paintFace()\n dockTurnNotice()\n boardControls()')
 if(!page.includes('dockTurnNotice()\n boardControls()'))throw Error('Missing notice dock')
 page=page.replace(/<button class=mini onclick="invite\(\)">.*?<\/button>/,button=>"' + (g.p ? '' : '"+button+"') + '")
+page=page.replace("g.flags.length||g.events.length","g.flags.length").replace("<small>'+esc(g.events[0]||'')+'</small></div>","</div>")
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
 

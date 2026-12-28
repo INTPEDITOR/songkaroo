@@ -1982,7 +1982,7 @@ function setAug(v,e){
 function powerBadge(id){
  return '<span class="tier t'+Math.floor(id/20)+'">'+icon(id)+['S','G','P'][Math.floor(id/20)]+String(id%20+1).padStart(2,'0')+' '+gifts[id][0]+'</span>'
 }
-function giftRow(){if(!g.aug)return "";return ((g.flags.length||g.events.length)?'<div class="buffline" role=status>'+g.flags.map(x=>'<span>'+esc(x)+'</span>').join('')+'<small>'+esc(g.events[0]||'')+'</small></div>':'')
+function giftRow(){if(!g.aug)return "";return ((g.flags.length)?'<div class="buffline" role=status>'+g.flags.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'')
 }
 function draft(){
  if(g.offer.i!==g.me)return '<div class=waiting>'+esc(g.names[g.offer.i])+' 님이 '+tiers[g.offer.tier]+' 증강을 선택하고 있어요.</div>'
