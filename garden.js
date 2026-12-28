@@ -75,6 +75,7 @@ function settings(){
  '<label>효과음 음량<input type=range min=0 max=1 step=.01 value="'+levelFx('fxVol')+'" oninput="localStorage.fxVol=this.value" onchange="fx(\'pick\')"></label>'+
  '<label>배경음악 · 민트 정원<input type=checkbox '+(garden.enabled?'checked':'')+' onchange="garden.enabled=this.checked;localStorage.gardenMusic=this.checked?\'on\':\'off\';gardenSync()"></label>'+
  '<label>음악 음량<input type=range min=0 max=1 step=.01 value="'+garden.volume+'" oninput="gardenVolume(this.value)"></label>'+
+ '<label>이동 전 확인<input type=checkbox '+(careful?'checked':'')+' onchange="careful=this.checked;localStorage.confirmMoves=careful?\'yes\':\'no\'"></label>'+
  '<label>움직임 줄이기<input type=checkbox '+(low?'checked':'')+' onchange="low=this.checked;localStorage.low=low?\'yes\':\'no\';document.body.classList.toggle(\'low\',low)"></label></div>')
 }
 let ctx

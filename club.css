@@ -38,3 +38,13 @@ body:not(.low) .enter .cards .card{animation:dealIn .36s backwards}
 @media(prefers-reduced-motion:reduce){body:after{animation:none!important}}
 
 .mix label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #d6ebe6;color:#154c4a;font-weight:700}.mix input{accent-color:#00866f;padding:0;box-shadow:none;border:0}.mix input[type=checkbox]{width:22px;height:22px}.mix input[type=range]{width:52%;height:28px}
+.board .point.piece{background:transparent;color:transparent;outline:.36cqw solid #ffdf70;box-shadow:0 0 0 .12cqw white,0 0 1.4cqw .42cqw #ffda49;animation:none;text-shadow:none}
+.board .point:after{inset:0;width:100%;height:100%;translate:none}
+.board .point.piece:focus-visible,.board .point:focus-visible{outline:.48cqw solid white!important;outline-offset:2px}
+.board .point:not(.piece){font-size:clamp(10px,2.35cqw,18px);background:#ffe39d;color:#453307;animation:none;font-weight:900}
+.ball.available{filter:brightness(1.13);scale:1.06}
+.hoverPath{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.side .tapguide{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px}
+.side .tapguide .row{gap:5px;flex:0 0 auto}.tapguide .row button{padding:7px 12px}
+@media(max-width:950px){.side.picking .tapguide{order:-1}.side .tapguide .row button{padding:6px 10px}.tapguide b{font-size:13px}}
+
