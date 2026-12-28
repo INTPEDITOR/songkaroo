@@ -1,0 +1,16 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>송카루 · 한글 폰트 비교</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:24px;background:linear-gradient(120deg,#dbfaf4,#e6edff);font:15px system-ui;color:#193f51;min-height:100vh}main{margin:auto;max-width:1040px}header,section{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:23px;margin:0}input{font:inherit;padding:10px 15px;border:1px solid #aacbc9;border-radius:12px;width:170px}article{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}section{background:#ffffffeb;border-radius:22px;box-shadow:0 5px 0 #26567413;padding:17px 21px;display:block}label{font:600 14px system-ui;color:#345867}label span{float:right;color:#087567;font-size:12px}div{display:flex;align-items:center;gap:14px;margin:14px 0 4px;justify-content:space-between}b{font-weight:inherit;color:#09675f;font-size:48px;text-shadow:0 3px #b6f2df;letter-spacing:-.035em;line-height:1.35;overflow-wrap:anywhere}i{font-style:normal;background:linear-gradient(135deg,#0b7c79,#11aa90);border-radius:15px;padding:10px 18px;font-size:21px;color:white;white-space:nowrap;box-shadow:0 4px #09645e}p{margin:12px 0 0;font-size:19px}em{font-style:normal;border-radius:10px;padding:4px 10px;background:#d6f8ef;margin-right:10px;display:inline-block}@media(max-width:780px){article{grid-template-columns:1fr}body{padding:12px}b{font-size:42px}input{width:120px}}</style>
+<main><header><h1>송카루 · 글꼴 비교</h1><input aria-label="미리 볼 글자" maxlength="10" placeholder="송카루"></header><article></article></main>
+<script>
+let fonts=[['Jua',400,'주아','현재 적용'],['Do Hyeon',400,'도현','추천'],['Black Han Sans',400,'검은고딕','강한 제목'],['Gowun Dodum',400,'고운돋움','가벼운 인상'],['Noto Sans KR',800,'노토 산스 KR','단정한 고딕'],['Gaegu',700,'개구','손글씨']]
+fonts.forEach(([font,w,title,hint],i)=>{
+let sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='https://fonts.googleapis.com/css2?family='+font.replaceAll(' ','+')+':wght@'+w+'&display=swap'
+let sec=document.createElement('section');sec.style.fontFamily='"'+font+'",sans-serif';sec.style.fontWeight=w
+sec.innerHTML='<label>0'+(i+1)+'　'+title+'<span>불러오는 중</span></label><div><b>송카루</b><i>방 만들기</i></div><p><em>↑ 앞으로 5칸</em>내 차례 · 말 선택</p>'
+let status=sec.querySelector('span')
+sheet.onload=async()=>{try{let a=await document.fonts.load(w+' 48px "'+font+'"','송카루 방 만들기 앞으로 칸 내 차례 말 선택');status.textContent=a.length?hint:'로드 실패'}catch{status.textContent='로드 실패'}}
+sheet.onerror=()=>status.textContent='로드 실패'
+document.head.append(sheet);document.querySelector('article').append(sec)
+})
+document.querySelector('input').oninput=e=>document.querySelectorAll('b').forEach(b=>b.textContent=e.target.value||'송카루')
+</script></html>
