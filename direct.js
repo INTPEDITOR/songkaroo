@@ -17,7 +17,7 @@ function guide(){
  let s=stage()
  const target=g.opts[sel]?.find(m=>m.burn!=null)?.burn
  if(target!=null&&!trail.length){
- return '<div class="guide ten"><b>'+(s.items.length?'전진하려면 빛나는 구슬을 누르세요':'현재 전진할 수 없어요')+'</b><div class=row><button class=on onclick="burnTen()">'+esc(g.names[target])+' 카드 1장 버리게 하기</button><button onclick="cancelPick()">취소</button></div><small>다음 사람이 직접 한 장을 버리고 차례를 마쳐요.</small></div>'
+ return '<div class="guide ten">'+(s.items.length?'':'<b>현재 전진할 수 없어요</b>')+'<div class=row><button class=on onclick="burnTen()">'+esc(g.names[target])+' 카드 1장 버리게 하기</button><button onclick="cancelPick()">취소</button></div><small>다음 사람이 직접 한 장을 버리고 차례를 마쳐요.</small></div>'
  }
  if(!s.f)return ''
  return '<div class="guide tapguide"><div aria-live=polite><b>'+quickHint(s)+'</b></div><div class=row>'+(s.z?'<button onclick="backStep()">이전</button>':'')+'<button onclick="cancelPick()">취소</button>'+(s.final?'<button class=on onclick="confirmMove()">'+(s.final.steps.length?'확정':'버리기')+'</button>':'')+'</div></div>'
