@@ -32,7 +32,7 @@ let movingFocus=false
 function redraw(){
  movingFocus=true
  render()
- document.querySelector('.guide .on,.point,.card.selected,.card')?.focus({preventScroll:true})
+ document.querySelector('.discard.guide button,.guide .on,.point,.card.selected,.card')?.focus({preventScroll:true})
  movingFocus=false
 }
 function selectStep(v){

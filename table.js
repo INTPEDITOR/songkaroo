@@ -49,7 +49,7 @@ function road(x){
 function coord(i,v){
  let w=i>>2
  if(v<0)return quarter(w,31.6+4.2*(i%2),87.5+4.2*(i%4>>1))
- if(v>=76)return quarter(w,50,88-4*(v-76))
+ if(v>=76)return quarter(w,50,86.45-4*(v-76))
  return road((w*19+v)%76)
 }
 function ornaments(){
@@ -59,7 +59,7 @@ function ornaments(){
  out+='<circle cx="50" cy="50" r="19.1" fill="#ffdf68" stroke="#12192c" stroke-width=".7"/><circle cx="50" cy="50" r="18.4" fill="none" stroke="#fbdea0" stroke-width=".2"/>'
  for(let w=0;w<4;w++){
  let live=ids(g.n).includes(w),c=live?colors[w]:'#e6cc96'
- out+='<g opacity="'+(live?1:.24)+'" transform="rotate('+w*90+' 50 50)"><circle cx="33.7" cy="89.6" r="5.95" stroke="#111a32" stroke-width=".6" fill="#244263"/><rect x="47.55" y="73.35" width="4.9" height="17" rx="2.45" fill="'+c+'" stroke="#796237" stroke-width=".15"/><path d="M48.85 72.6L50 71.1L51.15 72.6Z" fill="#166357"/>'
+ out+='<g opacity="'+(live?1:.24)+'" transform="rotate('+w*90+' 50 50)"><circle cx="33.7" cy="89.6" r="5.95" stroke="#111a32" stroke-width=".6" fill="#244263"/><rect x="47.55" y="72.1" width="4.9" height="16.7" rx="2.45" fill="'+c+'" stroke="#796237" stroke-width=".15"/><path d="M49 71.55L50 70.35L51 71.55Z" fill="#166357"/>'
  if(!live)out+='<path d="M35 85L36 88.5L39.5 89.6L36 90.7L35 94L34 90.7L30.5 89.6L34 88.5Z" fill="#f7d999"/>'
  out+='</g>'
  }
@@ -115,8 +115,10 @@ function render(){
  document.body.classList.add('game')
  let my=!g.request&&!g.offer&&g.t===g.me,win=g.win!=null,m=stage().final,pass=my&&g.opts.some(a=>a.length)&&g.opts.every(a=>!a.some(b=>b.steps.length||b.burn!=null))
  let title=g.burnTo===g.t?(my?'방해받음 · 버릴 카드 1장 선택':esc(g.names[g.t])+' · 버릴 카드 선택 중'):g.request?gifts[g.request.id][0]:g.offer?(g.offer.i===g.me?tiers[g.offer.tier]+' 증강 하나 선택':'증강 선택 중'):win?team(g.win)+' 승리!':my&&pass?'버릴 카드를 누르세요':''
- const guideHtml=sel>=0?powers()+guide():''
- app.innerHTML='<div class="play '+(first?'enter':'')+'"><div class=arena>'+roster()+'<div class=tableWrap><div class=plinth aria-hidden=true></div><div class=board id=board>'+board(g.p,m)+overlay()+'</div></div></div><section class="side '+(g.request||g.offer||win?'special ':'')+''+(sel>=0?'picking':'')+'"><div class=tools>'+bar()+'</div>'+giftRow()+'<div class=turnTitle><strong>'+title+'</strong><small>'+(g.request?'효과 선택':g.offer?(g.picks[g.offer.i].length+1)+'/3':win?'경기 종료':'')+'</small></div>'+(g.request?requestPanel():g.offer?draft():win?'<div class=result>' + (team(g.win)===team(g.me)?'<div class=champ role=img aria-label="우승 트로피를 든 송민트"></div>':'<div class="dealer face f1"></div>')+''+scoreboard()+ (g.me?'호스트가 다시 시작할 수 있어요.':'<button class=primary onclick="send(\'start\')">다시 시작</button>')+'</div>':actionBar()+hand(pass)+guideHtml)+emotes()+'</section></div>'
+ const discarding=pass&&sel>=0&&m&&!m.steps.length
+ if(discarding)title=''
+ const guideHtml=discarding?'<div class="guide discard" role=status><b>'+esc(desc[g.hand[sel]][1])+'</b><button onclick="cancelPick()">취소</button><button class=on onclick="confirmMove()">버리기</button></div>':sel>=0?powers()+guide():''
+ app.innerHTML='<div class="play '+(first?'enter':'')+'"><div class=arena>'+roster()+'<div class=tableWrap><div class=plinth aria-hidden=true></div><div class=board id=board>'+board(g.p,m)+overlay()+'</div></div></div><section class="side '+(g.request||g.offer||win?'special ':'')+''+(sel>=0?'picking':'')+'"><div class=tools>'+bar()+'</div>'+giftRow()+'<div class="turnTitle '+(pass?'discard':'')+'"><strong>'+title+'</strong><small>'+(g.request?'효과 선택':g.offer?(g.picks[g.offer.i].length+1)+'/3':win?'경기 종료':'')+'</small></div>'+(g.request?requestPanel():g.offer?draft():win?'<div class=result>' + (team(g.win)===team(g.me)?'<div class=champ role=img aria-label="우승 트로피를 든 송민트"></div>':'<div class="dealer face f1"></div>')+''+scoreboard()+ (g.me?'호스트가 다시 시작할 수 있어요.':'<button class=primary onclick="send(\'start\')">다시 시작</button>')+'</div>':actionBar()+hand(pass)+guideHtml)+emotes()+'</section></div>'
  paintFace()
  boardControls()
  document.querySelectorAll(".turnTitle").forEach(el=>{if(!el.textContent.trim())el.remove()})

@@ -86,7 +86,7 @@ page=page.replace('</style>',()=>fs.readFileSync('club.css','utf8')+'</style>')
 page=page.replace(/function settings\(\)[\s\S]*?let augMode=/,()=>fs.readFileSync('garden.js','utf8')+'\nlet augMode=')
 if(!page.includes('function loadSong')||page.includes('function voice('))throw Error('Invalid sound UI')
 page=page.replace(/function guide\(\)[\s\S]*?function choose\(k\)/,()=>fs.readFileSync('direct.js','utf8')+'\nfunction choose(k)')
-.replace("perkChoice=g.opts[k][0].perk??-1;sel=k;trail=[];redraw()", "if(sel===k)return cancelPick();perkChoice=g.opts[k][0].perk??-1;sel=k;trail=[];if(!careful&&stage().final&&!stage().final.steps.length)return confirmMove();redraw()")
+.replace("perkChoice=g.opts[k][0].perk??-1;sel=k;trail=[];redraw()", "if(sel===k)return cancelPick();perkChoice=g.opts[k][0].perk??-1;sel=k;trail=[];redraw()")
 .replace("테두리가 빛나는 선택지를 눌러 주세요","빛나는 구슬이나 도착 칸을 눌러 주세요")
 .replace("송카루 게임 방법</h2>","송카루 게임 방법</h2><p>카드를 고르고 빛나는 구슬을 누르세요. 갈 수 있는 칸이 하나면 바로 이동합니다. 여러 칸이 빛나면 도착할 칸을 누르세요. 교환은 구슬 두 개를, 7칸 나누기는 첫 구슬과 이동할 칸을 누른 뒤 두 번째 구슬을 고르세요. 카드를 다시 누르면 선택이 취소됩니다. 이동 전 확인은 설정에서 켤 수 있습니다.</p>")
 page=page.replace(/^const lines=.*$/m,'').replace(/^let speech=.*$/m,'').replace('speech=lines[k][g.v%lines[k].length];','').replace('if(!x.last)speech="첫 수는 출발 카드로!";','')
@@ -102,6 +102,21 @@ page=page.replace(/^ let paths=steps\.map.*polyline.*$/m," let paths=swap?'':ste
 page=page.replace('</style>',()=>fs.readFileSync('salon.css','utf8')+'</style>').replace('burst(i,l.old[i])','burst(i,l.old[i]);shock(i,l.old[i])').replace('for(let a of l.steps)burst(a.i)','for(let a of l.steps){burst(a.i);if(g.p[a.i]>=76)shock(a.i,g.p[a.i],true)}')
 page=page.replace('family=Noto+Sans+KR','family=Bangers&family=Jua&family=Noto+Sans+KR').replace(/--art:url\(data:image[^)]+\)/,"--art:url('pigtails.jpg')")
 page=page.replace(/<header>[\s\S]*?<button onclick="settings\(\)">/, '<header><div><button onclick="settings()">').replace('SONG MINT　✦　MARBLE CLUB','SONG MINT　✦　MARBLE CLUB')
+page=page.replace(" if(['pick','card','pass','deal'].includes(k)){",` if(k==='tapPop'||k==='goPop'){
+ ping(530,910,.075,0,.14);ping(335,200,.058,.005,.07,'triangle')
+ if(k==='goPop')ping(835,1260,.109,.056,.105)
+ return
+ }
+ if(['pick','card','pass','deal'].includes(k)){`)
+page=page.replace('function home(){',()=>fs.readFileSync('front.js','utf8')+'\nfunction home(){').replace('<div class="lobby enter">','<div class="lobby enter">'+fs.readFileSync('scene.html','utf8').trim().replace(/\r?\n/g,'') ).replace('<h1>송카루</h1>','<h1><img alt="송카루" src="title.png"></h1>').replace('</style>',()=>fs.readFileSync('front.css','utf8')+'</style>')
+page=page.replace(/^function help\(\).*$/m,'').replace(/^function records\(\)\{[\s\S]*?^\}/m,'')
+page=page.replaceAll("url('pigtails.jpg')",'none').replaceAll("url('sd.png')","url('chibi.png')").replace(/url\('(?:mint|dealer|emo)\.jpg'\)/g,"url('bubbles.jpg')").replace(/ if\(result.win!=null&&result.summary\)\{[\s\S]*?(?= return Response.json\(result\))/,'')
+const swingFile='music-64s-4dd4c31f8590.wav'
+if(fs.existsSync('docs/'+swingFile)){
+ const wav=fs.readFileSync('docs/'+swingFile)
+ if(wav.length!==12288044||wav.toString('ascii',0,4)!=='RIFF'||wav.toString('ascii',8,12)!=='WAVE')throw Error('Invalid swing WAV')
+ page=page.replace("const defaultMusic=''","const defaultMusic='"+swingFile+"'")
+}
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
 

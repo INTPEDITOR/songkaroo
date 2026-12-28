@@ -1,3 +1,4 @@
+const defaultMusic=''
 let gardenStarted=false
 const garden={enabled:localStorage.gardenMusic!=='off',volume:Math.max(0,Math.min(1,Number(localStorage.musicVol??.32)||0)),track:null}
 function gardenVolume(v){
@@ -5,6 +6,12 @@ function gardenVolume(v){
  if(garden.track)garden.track.volume=garden.volume
 }
 function gardenSync(){
+ if(!garden.track&&defaultMusic&&gardenStarted&&sound&&garden.enabled&&!document.hidden){
+  const music=new Audio(defaultMusic)
+  music.loop=true
+  music.volume=garden.volume
+  garden.track=music
+ }
  const t=garden.track
  if(!t)return
  if(!gardenStarted||!sound||!garden.enabled||document.hidden){t.pause();return}
@@ -12,7 +19,7 @@ function gardenSync(){
 }
 function loadSong(file){
  if(!file)return
- if(garden.track){garden.track.pause();URL.revokeObjectURL(garden.track.src)}
+ if(garden.track){garden.track.pause();if(garden.track.src.startsWith('blob:'))URL.revokeObjectURL(garden.track.src)}
  let t=garden.track=new Audio(URL.createObjectURL(file))
  t.loop=true;t.volume=garden.volume
  gardenStarted=true;garden.enabled=true;localStorage.gardenMusic='on'
@@ -32,7 +39,7 @@ function settings(){
  '<button type=button onclick="document.getElementById(&quot;bgmFile&quot;).click()">'+(garden.track?'음원 교체':'음원 선택')+'</button><input hidden id=bgmFile type=file accept="audio/*" onchange="loadSong(this.files[0])">'+
  '<label>음악 음량<input type=range min=0 max=1 step=.01 value="'+garden.volume+'" oninput="gardenVolume(this.value)"></label>'+
  '<label>이동 전 확인<input type=checkbox '+(careful?'checked':'')+' onchange="careful=this.checked;localStorage.confirmMoves=careful?\'yes\':\'no\'"></label>'+
- '<label>움직임 줄이기<input type=checkbox '+(low?'checked':'')+' onchange="low=this.checked;localStorage.low=low?\'yes\':\'no\';document.body.classList.toggle(\'low\',low)"></label><div class=extraMenu><button onclick="help()">규칙 보기</button><button onclick="records()">내 기록</button></div></div>')
+ '<label>움직임 줄이기<input type=checkbox '+(low?'checked':'')+' onchange="low=this.checked;localStorage.low=low?\'yes\':\'no\';document.body.classList.toggle(\'low\',low)"></label></div>')
 }
 let ctx
 function say(k){fx(k)}

@@ -2,7 +2,7 @@
 
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Jua&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"><style>
-*{box-sizing:border-box}:root{--art:url('pigtails.jpg')}body{margin:0;color:#184456;background:linear-gradient(130deg,#d6fff4,#e0f2ff 60%,#efe7ff);font:600 16px/1.55 "Malgun Gothic",sans-serif;min-height:100dvh}body:before{content:"";position:fixed;inset:0;z-index:-1;background:var(--art) 32% center/cover;transition:opacity .6s}body.game:before{opacity:.09}
+*{box-sizing:border-box}:root{--art:none}body{margin:0;color:#184456;background:linear-gradient(130deg,#d6fff4,#e0f2ff 60%,#efe7ff);font:600 16px/1.55 "Malgun Gothic",sans-serif;min-height:100dvh}body:before{content:"";position:fixed;inset:0;z-index:-1;background:var(--art) 32% center/cover;transition:opacity .6s}body.game:before{opacity:.09}
 header,footer,.row{display:flex;align-items:center;gap:9px;justify-content:space-between}header{padding:16px 4%;height:78px}strong,h1{font-weight:1000;letter-spacing:-.06em;color:#09635f}strong{font-size:25px;background:#fffffff0;padding:4px 17px;border-radius:22px}button,input{font:inherit;border:none;border-radius:16px;padding:12px 16px;color:inherit;background:#ffffffea;min-width:0;transition:transform .27s cubic-bezier(.2,.85,.2,1.3),box-shadow .3s,background .3s}button{touch-action:manipulation;cursor:pointer;box-shadow:0 3px 0 #19557b16}button:hover{transform:translateY(-3px);box-shadow:0 6px 16px #12668127}button:active{transform:scale(.97)}button:disabled{opacity:.55;cursor:default}input{width:100%;background:#f0f8fa;border:1px solid #cfe3eb}button.on,.primary{background:linear-gradient(120deg,#087c78,#0c9989);color:white;box-shadow:0 4px #076961}header button{padding:8px 13px;font-size:14px}
 .panel,dialog{background:#ffffffed;border:1px solid white;border-radius:32px;padding:clamp(22px,3vw,42px);box-shadow:0 22px 80px #23578626,0 6px 0 #ffffff60;backdrop-filter:blur(15px);color:inherit;width:min(424px,94vw)}.lobby{min-height:calc(100dvh - 95px);display:grid;align-items:center;justify-items:end;padding:0 8% 3%}.stack{display:grid;gap:15px}.row>*{flex:1}.row button{white-space:nowrap}.mode button:not(.on){background:#e9effb}h1{font-size:56px;line-height:1.12;margin:0;text-align:center}small,label{font-size:14px;color:#49667a}label{display:grid;gap:6px}.tag{letter-spacing:3px;text-align:center;font-size:12px;color:#157f7a}.primary{font-size:19px;padding:15px}.sep{text-align:center;color:#648191;font-size:13px}.join{background:#dbf6ee;color:#076459}dialog{max-height:85dvh;width:min(510px,94vw)}dialog::backdrop{background:#102e4990}dialog[open],.enter{animation:in .45s ease-out}h2,p{margin:6px 0 12px}#note{position:fixed;bottom:6%;left:50%;transform:translateX(-50%);background:#143e52;color:white;border-radius:20px;padding:11px 20px;z-index:10;width:max-content;max-width:95%}#note:empty{display:none}
 .play{display:grid;grid-template-columns:min(68vw,calc(100dvh - 110px),790px) minmax(305px,375px);gap:3vw;justify-content:center;align-items:center;padding:0 2% 24px}.board{aspect-ratio:1;position:relative;background:radial-gradient(circle,#fcffff 0 26%,#ddf8f0 46%,#faffff 47% 61%,#e2f4ff 62%);border-radius:50%;box-shadow:0 14px 0 #badadf,0 20px 55px #254b7333,inset 0 0 0 6px white,inset 0 0 0 9px #82c9c5}.spot,.ball,.spark{position:absolute;translate:-50% -50%;width:3.55%;aspect-ratio:1;border-radius:50%;background:#cce0ec;box-shadow:inset 0 2px 3px #204e702e;display:grid;place-items:center;font-size:clamp(9px,1vw,15px)}.ball{width:4.1%;background:radial-gradient(circle at 30% 20%,white 2%,var(--c) 37%,color-mix(in srgb,var(--c),#2a5075 34%));box-shadow:0 2px 3px #1a306d59,inset 0 0 0 1px white;z-index:2;color:#193d56}.target{outline:3px solid #fcaf27;box-shadow:0 0 17px 6px #ffe882;animation:pulse .85s infinite alternate}.center{position:absolute;inset:34%;text-align:center;display:grid;align-content:center;justify-items:center;font-size:clamp(11px,1.35vw,19px)}.portrait{width:45%;aspect-ratio:1;border-radius:50%;background:var(--art) 22% 22%/330%;box-shadow:0 0 0 4px white}.side{padding:20px;width:100%;gap:12px}.players,.cards{display:grid;grid-template-columns:1fr 1fr;gap:9px}.person{border-radius:14px;padding:7px;background:var(--c);font-size:14px;overflow-wrap:anywhere}.turn{outline:3px solid #137776}.card{position:relative;background:linear-gradient(145deg,white,var(--t));border:3px solid white;box-shadow:0 4px #cbdae4,inset 0 0 0 1px #467c8c40;display:grid;justify-items:center;padding:10px 2px;font-size:15px}.card b{font-size:29px;color:#205870}.card:before,.card:after{content:'✦';position:absolute;top:6px;left:10px;color:#699dae}.card:after{inset:auto 10px 6px auto}.selected{border-color:#17b697;transform:translateY(-5px)}.choices{display:flex;gap:7px;overflow:auto;padding:5px 2px}.choices button{white-space:nowrap;background:#e1f8f3;font-size:14px}.spark{background:#ffd65b;width:1.6%;z-index:5;pointer-events:none}.mini{padding:5px 10px;font-size:14px}.speak{font-size:14px;color:#086e69;background:#e2faf5;padding:9px;border-radius:12px;text-align:center}
@@ -34,7 +34,7 @@ body.game:before{opacity:.16;filter:blur(4px)}
 .spot.safe{width:3.8%;background:color-mix(in srgb,var(--c),#123d44 38%);color:#fff9d1}
 .spot.nest{width:4%;background:#073b3d;box-shadow:inset 0 2px 4px #002827,0 1px #fcdb89}
 .ball{width:4.18%;font-size:2.35cqw;line-height:1;background:radial-gradient(ellipse at 32% 17%,#fff 1%,#fffc 6%,transparent 19%),radial-gradient(ellipse at 55% 70%,#ffffffb3 0%,transparent 46%),radial-gradient(circle at 48% 40%,var(--c) 40%,color-mix(in srgb,var(--c),#08223e 54%) 90%);color:#153648;text-shadow:0 1px #ffffff9c;box-shadow:inset 0 0 0 .16cqw #fff9,inset 0 -.25cqw .25cqw #18365745,0 .35cqw .54cqw #031b2db0}
-.face{background-image:url('mint.jpg');background-size:202% 202%;background-position:0 0;border-radius:50%;aspect-ratio:1;display:block}
+.face{background-image:url('bubbles.jpg');background-size:202% 202%;background-position:0 0;border-radius:50%;aspect-ratio:1;display:block}
 .face.f1{background-position:100% 0}.face.f2{background-position:0 100%}.face.f3{background-position:100% 100%}
 .center{inset:31.5%;pointer-events:none;display:grid;align-content:center;justify-items:center}
 .portrait{width:32cqw;box-shadow:0 0 0 .35cqw #fff4c8,0 0 0 .8cqw #bd8d47,0 0 0 1.15cqw #ffeeb6;position:relative}
@@ -161,7 +161,7 @@ header strong{font-size:17px;padding:5px 9px}header button{font-size:12px;paddin
 
 body.game:before,body:has(.lobby .dealer):before{background:radial-gradient(ellipse at 22% 20%,#fffbe5,transparent 48%),radial-gradient(ellipse at 80% 90%,#cbc5fb,transparent 60%),linear-gradient(135deg,#d4ffe8,#a8e0e2);opacity:.82;filter:none}
 .lobby:has(.dealer){justify-items:center;padding:0 3% 2%}
-.face.dealer{background-image:url('dealer.jpg');margin:0 auto 8px;width:100px;box-shadow:0 0 0 3px white,0 0 0 5px #dcb878,0 9px 20px #15486733}
+.face.dealer{background-image:url('bubbles.jpg');margin:0 auto 8px;width:100px;box-shadow:0 0 0 3px white,0 0 0 5px #dcb878,0 9px 20px #15486733}
 .result .dealer{width:104px;margin:10px auto 16px}
 .board .center.seal{position:absolute;inset:33%;border-radius:100%;background:radial-gradient(circle at 48% 22%,#17776f,#073f41 68%,#052f39);border:.4cqw solid #ffe9ad;box-shadow:0 0 0 .45cqw #846433,0 0 0 .65cqw #ffda86,inset 0 0 0 .7cqw #083f44,inset 0 0 0 .85cqw #dfbd76;gap:1cqw;color:white;text-align:center;line-height:1.35;transform:none;width:auto;height:auto;overflow:hidden}
 .seal small{letter-spacing:.1cqw;color:#ffe7b0;font-size:2.15cqw}
@@ -281,7 +281,7 @@ body:not(.low) .enter .cards .card{animation:dealIn .36s backwards}
 /* 송카루 | 별빛 살롱 */
 body.game,body:has(.room){background:radial-gradient(ellipse at 32% 42%,#318d89 0,#175c66 43%,#112e47 86%);isolation:isolate}
 body.game:before,body:has(.lobby.room):before{
- background:url('sd.png') 0 0/172px 172px repeat;
+ background:url('chibi.png') 0 0/172px 172px repeat;
  inset:-24%;transform:rotate(-12deg);opacity:.067;filter:grayscale(.75);pointer-events:none}
 body.game:after,body:has(.room):after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 10% 20%,#ffecb8 0 1px,transparent 2px) 0 0/173px 167px,radial-gradient(circle at 75% 60%,#bffce6 0 1px,transparent 2px) 0 0/237px 141px;opacity:.4}
 header>strong{font-weight:900;letter-spacing:-.06em}
@@ -290,7 +290,7 @@ header>strong{font-weight:900;letter-spacing:-.06em}
 :is(.game,body:has(.room)) header button{color:#f2fffe;background:#0f364ccb;border:1px solid #8de2d859;box-shadow:inset 0 1px #fff2;border-radius:12px}
 .lobby:not(.room) .panel,.room .panel,.side.panel,dialog{border-radius:24px 8px 24px 8px;border:2px solid #f9e4ad;background:linear-gradient(145deg,#fffffe,#effbf7 74%,#dbf4ee);box-shadow:0 15px 42px #06213740,inset 0 0 0 4px #fff,inset 0 0 0 5px #c2a35b65}
 .lobby:not(.room) .panel{position:relative;overflow:hidden;isolation:isolate}
-.lobby:not(.room) .panel:before{content:'';position:absolute;inset:-60%;background:url('sd.png') center/135px repeat;opacity:.047;transform:rotate(-15deg);pointer-events:none;z-index:-1}
+.lobby:not(.room) .panel:before{content:'';position:absolute;inset:-60%;background:url('chibi.png') center/135px repeat;opacity:.047;transform:rotate(-15deg);pointer-events:none;z-index:-1}
 .lobby .primary,.room .primary{background:linear-gradient(#24b69c,#047370);text-shadow:0 1px 3px #015142;border-radius:15px 6px;box-shadow:inset 0 0 0 2px #a7f3d991,0 4px 0 #044f54,0 8px 17px #14887930}
 .side.panel{padding:18px 20px;gap:10px}
 .side .turnStrip{min-height:46px;border-radius:14px 4px;background:linear-gradient(110deg,#173549,#244e67);border:1px solid #ddbc79}
@@ -324,7 +324,7 @@ dialog::backdrop{background:#031f35a3;backdrop-filter:blur(4px)}
 .reactionGrid button{display:grid;gap:4px;place-items:center;padding:6px 3px;border-radius:14px;font-size:13px;background:#e2f4ef;border:1px solid #baddd8}
 .reactionGrid button:hover{background:#fff1c2;transform:translateY(-2px)}
 .reactionGrid .face{width:94%;box-shadow:0 0 0 2px white,0 2px 5px #12343b40}
-.face:is(.f4,.f5,.f6,.f7,.f8,.f9,.f10,.f11){background-image:url('emo.jpg');background-size:404% 202%}
+.face:is(.f4,.f5,.f6,.f7,.f8,.f9,.f10,.f11){background-image:url('bubbles.jpg');background-size:404% 202%}
 .face.f4{background-position:0 0}.face.f5{background-position:33.333% 0}.face.f6{background-position:66.666% 0}.face.f7{background-position:100% 0}
 .face.f8{background-position:0 100%}.face.f9{background-position:33.333% 100%}.face.f10{background-position:66.666% 100%}.face.f11{background-position:100% 100%}
 @media(min-width:951px){.play{grid-template-columns:min(52vw,calc(100dvh - 132px),800px) minmax(370px,472px);padding:0 2.4vw 32px}}
@@ -396,7 +396,7 @@ body:not(.low) .enter .arena .ball{animation:land .36s ease-out}
 @keyframes land{from{translate:0 -16px;opacity:0}75%{translate:0 2px}}
 
 
-:root{--art:url('pigtails.jpg')}
+:root{--art:none}
 .game .seat .portrait{box-shadow:none;border:2px solid #11162a}
 .game .arena .seat,.game .side .card,.game .side .emoteLaunch,.lobby .panel,.lobby button,dialog,.reactionGrid button{border:2px solid #11162a;box-shadow:0 4px #11162a}
 .game .arena .lit{border-color:var(--c);box-shadow:0 0 0 2px #101833,0 0 0 5px var(--c),0 6px 16px #0b243daa}
@@ -577,6 +577,66 @@ dialog .mix>button{width:100%;margin:8px 0;background:#b1f7e4}
 .game .side .turnTitle strong,.game .side .guide b{font:400 17px Jua,sans-serif}
 .game .side .cards .card b{font-size:19px}
 @media(max-width:600px){.lobby.enter .panel{padding:19px 16px;gap:10px}.lobby.enter .panel .tag{font-size:16px}.lobby.enter .panel h1{font-size:51px}.lobby.enter label,.lobby.enter input,.lobby.enter button,dialog .mix label{font-size:17px}dialog:has(.mix){padding:18px}.game .side .cards .card b{font-size:16px}.game .arena .board .seal span{font-size:11px}}
+
+
+body:has(.lobby.enter),body:has(.lobby.room){background:#71efd6;isolation:isolate}
+body:has(.lobby.enter)::before,body:has(.lobby.enter)::after,body:has(.lobby.room)::before,body:has(.lobby.room)::after,.lobby.enter .panel::before,.lobby.enter .panel h1::after{content:none!important;animation:none!important}
+body:has(.lobby.room){background:radial-gradient(circle,#1023482e 1.4px,transparent 1.6px) 0 0/12px 12px,linear-gradient(125deg,#9ff8db 0 18%,#72e2ce 18% 80%,#51c2ca 80%)}
+body .lobby.enter{animation:none;position:relative;min-height:calc(100dvh - 68px);padding:0 6vw 3vh;isolation:isolate}
+.poster{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:radial-gradient(#16758038 1.6px,transparent 1.9px) 0 0/11px 11px,linear-gradient(120deg,#aafae0,#52e0cd)}
+.rays{position:absolute;width:280vmax;height:280vmax;left:29%;top:48%;margin:-140vmax;background:repeating-conic-gradient(#fff4 0deg 8deg,transparent 8deg 23deg);mask-image:radial-gradient(circle,#000 0%,transparent 24%)}
+.sprite{position:absolute;left:0;bottom:-2%;width:min(60vw,calc(93vw - 446px),100dvh);transform-origin:50% 90%;animation:breathePop 4.5s ease-in-out infinite}
+.sprite svg{display:block;width:100%;overflow:visible}
+.sprite .orb,.sprite .tw,.sprite .blink,.sprite .pips{transform-box:fill-box;transform-origin:center}
+.sprite .orb{animation:tossPop 3.3s cubic-bezier(.44,0,.46,1) infinite}
+.sprite .blink{opacity:0;animation:blinkPop 5.7s steps(1) infinite}
+.sprite .tw{animation:starPop 3s ease-in-out infinite}
+.sprite .second{animation-delay:-1.4s}
+.sprite .pips{transform-origin:70% 95%;animation:fanPop 5.4s ease-in-out infinite}
+@keyframes fanPop{0%,58%,100%{transform:translate(20px,12px) rotate(6deg);opacity:0}63%,87%{opacity:1;transform:translate(-23px,-39px) rotate(-15deg)}92%{opacity:0;transform:translate(20px,12px)}}
+@keyframes breathePop{0%,100%{transform:rotate(-.7deg)}50%{transform:translateY(-.8%) rotate(.8deg)}}
+@keyframes blinkPop{0%,33%,72%,77%{opacity:0}30%,69%,75%{opacity:1}}
+@keyframes starPop{0%,100%{transform:rotate(-9deg) scale(.8)}50%{transform:rotate(12deg) scale(1.14)}}
+@keyframes tossPop{0%,100%{transform:translateY(10px)}45%{transform:translateY(-75px) rotate(23deg)}}
+body .lobby.enter .panel h1{transform:none;font-size:0;line-height:0;margin:0 auto;display:block;width:min(90%,310px)}
+.lobby.enter h1 img{width:100%;display:block;height:auto}
+.lobby.enter .panel{margin:0;max-width:100%;box-shadow:6px 7px #10162b}
+body .lobby.room .panel{width:min(95vw,940px);border-radius:20px;background:#fffdf5;padding:clamp(16px,2.5vw,36px);gap:19px}
+.lobby.room .seats{gap:18px 84px}
+.lobby.room .seats:after{box-sizing:border-box;display:grid;place-items:center;width:48px;height:48px;border:3px solid #10162b;background:#ffdc54;color:#10162b;font:27px/1 Bangers,sans-serif;padding:0;box-shadow:0 3px #10162b}
+.lobby.room .chair{padding:17px 14px;border:2px dashed #8b9bb3;background:#eef2ff;color:#131c37;line-height:1.42;gap:10px}
+.lobby.room .chair.lit{background:color-mix(in srgb,var(--c) 33%,white);border:2px solid #11182b;box-shadow:0 4px #11182b}
+.lobby.room .chair b{color:#10182c;font:400 22px/1.4 Jua,sans-serif}
+.lobby.room .chair :is(span,small){color:#31435c;font:400 16px/1.4 Jua,sans-serif}
+.lobby.room .chair.lit span{color:#075343}
+.lobby.room .chair .mini{font-size:16px;padding:8px}
+.lobby.room .panel .tag{font:19px Bangers,sans-serif;letter-spacing:.09em;color:#133851}
+.lobby.room h2{font:26px Jua,sans-serif}
+.lobby.room .primary{font-size:22px}
+.lobby.room .panel *:after,.lobby.room .panel *:before,.lobby.room .panel *{animation:none!important}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+body .lobby.enter{padding:clamp(186px,32vh,330px) 10px 28px;justify-items:center;align-items:start}
+.lobby.enter .poster{position:absolute;top:-68px;bottom:0}
+.sprite{width:min(96vw,54vh);top:10px;left:50%;translate:-50% 0;bottom:auto}
+.rays{left:50%;top:25%}
+.lobby.room .chair{display:grid;justify-items:center;text-align:center;align-content:center;padding:12px 4px;gap:5px}
+.lobby.room .chair .mini{margin:auto;font-size:15px}
+.lobby.room .seats{gap:14px 52px}
+.lobby.room .seats:after{height:34px;width:34px;font-size:19px;border-width:2px}
+.lobby.room .chair b{font-size:18px}
+.lobby.room .chair :is(span,small){font-size:14px}
+}
+body.low .sprite,body.low .sprite *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.sprite,.sprite *{animation:none!important}}
+
+
+.game .play:has(.discard){--size:min(calc(100vw - 388px),max(340px,calc(96dvh - 285px)),760px)}
+.game .play .side:not(.special) .discard:is(.guide,.turnTitle){display:flex;align-items:center;justify-content:center;position:static;order:0;flex-wrap:wrap;gap:9px;width:fit-content;max-width:95vw;max-height:none;margin:3px auto 7px;color:#fff;background:#162340;border:2px solid #ffdb61;border-radius:16px;padding:7px 15px;box-shadow:0 3px #10152a}
+.game .side .discard button{padding:6px 13px;font:17px Jua,sans-serif}
+.game .side .discard button.on{background:#ffda67;color:#18192a}
+.game .side .discard strong:before{content:'!';color:#ffda67;margin-right:9px}
+.game .side .discard~.cards .selected{outline:3px solid #ffda67}
+@media(max-width:900px){.game .play:has(.discard){--size:min(96vw,max(304px,calc(100dvh - 420px)),585px)}}
 
 </style><header><div><button onclick="settings()">⚙ 설정</button></div></header><main id="app"></main><dialog id="modal"></dialog><div id="note" role=status></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>const tiers=['실버','골드','프리즘']
@@ -1526,14 +1586,6 @@ async function gameRequest(url,opts){
  if(x.act==='create'){sessionStorage['pid_'+result.code]=x.id}
  if(x.act==='join')localStorage['resume_'+x.code]=x.id
  if(x.act==='leave'){delete sessionStorage.host;delete localStorage['resume_'+x.code];stopPeer()}
- if(result.win!=null&&result.summary){
- const key='guestHistory',rows=JSON.parse(localStorage[key]||'[]')
- if(!rows.some(r=>r.game===result.matchId)){
- const [taken,lost,safe,turns]=result.summary
- rows.unshift({nickname:result.names[result.me],game:result.matchId,n:result.n,won:+(result.n===2?result.me===result.win:result.me%2===result.win%2),ai:+result.bots.some(Boolean),taken,lost,safe,turns,stamp:Date.now()})
- localStorage[key]=JSON.stringify(rows)
- }
- }
  return Response.json(result)
 }
 window.addEventListener('beforeunload',e=>{if(ownerCode&&g?.p&&g.win==null&&g.names.some((n,i)=>n&&i&&!g.bots[i])){e.preventDefault();e.returnValue=''}})
@@ -1545,7 +1597,7 @@ let id=sessionStorage.player||(sessionStorage.player=(crypto.randomUUID?.()||Arr
 function notice(x){clearTimeout(timer);$('note').textContent=x;timer=setTimeout(()=>$('note').textContent='',3000)}
 function popup(x){modal.innerHTML='<button style="float:right" onclick="modal.close()">닫기</button>'+x;modal.showModal()}
 const desc=[0,['✦','출발 또는 1·11칸'],['↑ 2','앞으로 2칸'],['↑ 3','앞으로 3칸'],['↶ 4','뒤로 4칸'],['◎ 5','아무 말 5칸 전진'],['↑ 6','앞으로 6칸'],['⑦','7칸 이동·분배'],['↑ 8','앞으로 8칸'],['↑ 9','앞으로 9칸'],['↑ 10','10칸 전진 또는 다음 사람 카드 버리기'],['⇄','다른 색과 교환'],['↑ 12','앞으로 12칸'],['♛','출발 또는 13칸 쓸기']]
-function help(){popup('<p>방장이 게임을 진행합니다. 호스트 탭을 닫으면 연결이 중단됩니다. 참가자는 같은 브라우저에서 원래 코드로 다시 입장할 수 있습니다. 직접 연결이 제한된 네트워크에서는 연결이 실패할 수 있습니다.</p><h2>송카루 게임 방법</h2><p>카드를 고르고 빛나는 구슬을 누르세요. 갈 수 있는 칸이 하나면 바로 이동합니다. 여러 칸이 빛나면 도착할 칸을 누르세요. 교환은 구슬 두 개를, 7칸 나누기는 첫 구슬과 이동할 칸을 누른 뒤 두 번째 구슬을 고르세요. 카드를 다시 누르면 선택이 취소됩니다. 이동 전 확인은 설정에서 켤 수 있습니다.</p><p>맞은편이 같은 팀이에요. 1대1은 내 말 4개, 팀전은 두 사람의 말 8개를 모두 안전지대에 넣으면 승리해요. 내 말을 모두 넣으면 팀원의 말을 움직여요.</p><p>4장씩 받아 한 장씩 냅니다. 출발 카드로 별도 대기 중인 말을 같은 문양의 출발점에 놓고 각 구역의 1~18번을 따라 이동합니다. 자기 구역으로 돌아오면 17번에서 안쪽으로 꺾어 안전지대 네 칸에 정확히 들어가세요. 후진으로 지름길도 가능해요.</p><p>도착한 칸의 다른 색 말은 집으로 돌아갑니다. 자기 말은 넘을 수 없고 자기 출발점에 선 말과 연속한 두 말 중 앞말은 보호되어 잡거나 넘거나 옮길 수 없어요. 안전지대에서는 추월·후진할 수 없어요.</p><p>10카드는 10칸 전진하거나 다음 사람이 직접 카드 한 장을 버리고 차례를 마치게 합니다. 다음 사람의 손패가 비면 방해할 수 없습니다.</p><p>교환은 트랙의 보호되지 않은 말끼리만 가능해요. 쓸기는 경로의 다른 색 말도 잡아요. 쓸 수 있는 카드가 없다면 한 장을 버려요.</p>'+desc.slice(1).map(d=>d.join('　')).join('<br>'))}
+
 
 const labels=['카드 사용','출발','잡혔을 때','잡았을 때','안전지대','교환','분배','버리기','승리','패배']
 function activeSeat(){return g.win!=null?-1:g.offer?.i??g.request?.i??g.t}
@@ -1639,6 +1691,11 @@ function fx(k,d=0){
  a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(gain*levelFx('fxVol'),t+.004);a.gain.exponentialRampToValueAtTime(.0001,t+len)
  o.connect(a).connect(ctx.destination);o.start(t);o.stop(t+len+.01)
  }
+ if(k==='tapPop'||k==='goPop'){
+ ping(530,910,.075,0,.14);ping(335,200,.058,.005,.07,'triangle')
+ if(k==='goPop')ping(835,1260,.109,.056,.105)
+ return
+ }
  if(['pick','card','pass','deal'].includes(k)){
  let n=Math.floor(ctx.sampleRate*(k==='pick'?.055:.14)),buf=ctx.createBuffer(1,n,ctx.sampleRate),ar=buf.getChannelData(0)
  for(let i=0;i<n;i++)ar[i]=(Math.random()-.5)*Math.sin(Math.PI*i/n)**2
@@ -1675,6 +1732,7 @@ function impact(l){
 }
 
 
+const defaultMusic=''
 let gardenStarted=false
 const garden={enabled:localStorage.gardenMusic!=='off',volume:Math.max(0,Math.min(1,Number(localStorage.musicVol??.32)||0)),track:null}
 function gardenVolume(v){
@@ -1682,6 +1740,12 @@ function gardenVolume(v){
  if(garden.track)garden.track.volume=garden.volume
 }
 function gardenSync(){
+ if(!garden.track&&defaultMusic&&gardenStarted&&sound&&garden.enabled&&!document.hidden){
+  const music=new Audio(defaultMusic)
+  music.loop=true
+  music.volume=garden.volume
+  garden.track=music
+ }
  const t=garden.track
  if(!t)return
  if(!gardenStarted||!sound||!garden.enabled||document.hidden){t.pause();return}
@@ -1689,7 +1753,7 @@ function gardenSync(){
 }
 function loadSong(file){
  if(!file)return
- if(garden.track){garden.track.pause();URL.revokeObjectURL(garden.track.src)}
+ if(garden.track){garden.track.pause();if(garden.track.src.startsWith('blob:'))URL.revokeObjectURL(garden.track.src)}
  let t=garden.track=new Audio(URL.createObjectURL(file))
  t.loop=true;t.volume=garden.volume
  gardenStarted=true;garden.enabled=true;localStorage.gardenMusic='on'
@@ -1709,7 +1773,7 @@ function settings(){
  '<button type=button onclick="document.getElementById(&quot;bgmFile&quot;).click()">'+(garden.track?'음원 교체':'음원 선택')+'</button><input hidden id=bgmFile type=file accept="audio/*" onchange="loadSong(this.files[0])">'+
  '<label>음악 음량<input type=range min=0 max=1 step=.01 value="'+garden.volume+'" oninput="gardenVolume(this.value)"></label>'+
  '<label>이동 전 확인<input type=checkbox '+(careful?'checked':'')+' onchange="careful=this.checked;localStorage.confirmMoves=careful?\'yes\':\'no\'"></label>'+
- '<label>움직임 줄이기<input type=checkbox '+(low?'checked':'')+' onchange="low=this.checked;localStorage.low=low?\'yes\':\'no\';document.body.classList.toggle(\'low\',low)"></label><div class=extraMenu><button onclick="help()">규칙 보기</button><button onclick="records()">내 기록</button></div></div>')
+ '<label>움직임 줄이기<input type=checkbox '+(low?'checked':'')+' onchange="low=this.checked;localStorage.low=low?\'yes\':\'no\';document.body.classList.toggle(\'low\',low)"></label></div>')
 }
 let ctx
 function say(k){fx(k)}
@@ -1768,7 +1832,20 @@ function cardEffect(){return g.hand[sel]}
 function powerTitle(){return perkChoice>=0&&perkChoice!==null?gifts[perkChoice][0]:desc[g.hand[sel]][1]}
 
 
-function home(){g=null;augMode=false;document.body.classList.remove('game');app.innerHTML='<div class="lobby enter"><section class="panel stack"><div class=tag>SONG MINT　✦　MARBLE CLUB</div><h1>송카루</h1><label>닉네임<input id=nick maxlength=10 required autocomplete="nickname" placeholder="1~10자"></label><div class="row mode"><button class=on onclick="pick(2,this)">1 대 1</button><button onclick="pick(4,this)">2 대 2 팀전</button></div><div class="row mode variants"><button class=on onclick="setAug(false,this)">일반 모드</button><button onclick="setAug(true,this)">✦ 증강 모드</button></div><small id=explainMode></small><button class=primary onclick="send(\'create\')">방 만들기</button><div class=sep></div><div class=row><input id=code maxlength=6 placeholder="6자리 방 코드" style="text-transform:uppercase"><button class=join onclick="send(\'join\')">입장하기</button></div></section></div>';mode=2;$('nick').value=sessionStorage.nick||'';$('code').value=new URLSearchParams(location.search).get('room')||'';if(location.search)history.replaceState(null,'',location.pathname)}
+function comicClick(e){
+ const button=e.target.closest?.('button,input[type=checkbox]')
+ if(!button||button.disabled||button.matches('.card,.point,.reactionGrid button,[aria-disabled=true]'))return
+ if(button.type==='checkbox'&&!button.checked&&button.getAttribute('onchange')?.startsWith('sound='))return
+ unlockFx()
+ fx(button.matches('.primary,.join')?'goPop':'tapPop')
+}
+document.addEventListener('click',comicClick,true)
+document.addEventListener('change',e=>{
+ if(e.target.matches?.('input[type=checkbox]')&&e.target.getAttribute('onchange')?.startsWith('sound=')&&sound){unlockFx();fx('tapPop')}
+})
+
+
+function home(){g=null;augMode=false;document.body.classList.remove('game');app.innerHTML='<div class="lobby enter"><div class="poster" aria-hidden="true"><div class="rays"></div><div class="sprite"><svg viewBox="0 0 800 800"><image href="dealer-pop.png" width="800" height="800"/><g class="blink"><path fill="#ffe8e6" d="M212 276L349 247L364 299L278 324ZM408 239L519 207L511 267L441 284Z"/><path fill="none" stroke="#090716" stroke-width="10" d="M247 289Q302 318 355 267M429 253Q473 271 512 224"/></g><g class="pips" stroke="#0e0d1f" stroke-width="5" stroke-linejoin="round"><path transform="rotate(-24 101 408)" fill="#97d7ff" d="M81 425V371Q82 362 90 362H123Q130 362 130 371V424Z"/><path fill="#ff95bb" d="M121 396L106 377Q101 360 119 365Q133 350 139 369Z"/><path fill="#ffe075" d="M175 387L158 364L174 341L192 365Z"/></g><g class="orb"><circle cx="688" cy="289" r="39" fill="#bd99ff" stroke="#151027" stroke-width="7"/><circle cx="674" cy="276" r="10" fill="white"/><path fill="#6039a8" d="M654 299Q692 327 723 283Q717 328 678 322Q660 317 654 299"/></g><g stroke="#11182a" stroke-width="5" fill="#ffdb51"><path class="tw" d="M65 160L74 194L101 205L74 215L65 250L55 215L28 205L55 194Z"/><path class="tw second" d="M714 95L723 129L750 140L723 150L714 185L704 150L677 140L704 129Z"/></g></svg></div></div><section class="panel stack"><div class=tag>SONG MINT　✦　MARBLE CLUB</div><h1><img alt="송카루" src="title.png"></h1><label>닉네임<input id=nick maxlength=10 required autocomplete="nickname" placeholder="1~10자"></label><div class="row mode"><button class=on onclick="pick(2,this)">1 대 1</button><button onclick="pick(4,this)">2 대 2 팀전</button></div><div class="row mode variants"><button class=on onclick="setAug(false,this)">일반 모드</button><button onclick="setAug(true,this)">✦ 증강 모드</button></div><small id=explainMode></small><button class=primary onclick="send(\'create\')">방 만들기</button><div class=sep></div><div class=row><input id=code maxlength=6 placeholder="6자리 방 코드" style="text-transform:uppercase"><button class=join onclick="send(\'join\')">입장하기</button></div></section></div>';mode=2;$('nick').value=sessionStorage.nick||'';$('code').value=new URLSearchParams(location.search).get('room')||'';if(location.search)history.replaceState(null,'',location.pathname)}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&['nick','code'].includes(e.target.id)&&!e.isComposing&&!modal.open){e.preventDefault();send($('code').value.trim()?'join':'create')}})
 function pick(n,e){mode=n;for(let b of e.parentNode.children)b.classList.toggle('on',b===e)}
 
@@ -1831,7 +1908,7 @@ function road(x){
 function coord(i,v){
  let w=i>>2
  if(v<0)return quarter(w,31.6+4.2*(i%2),87.5+4.2*(i%4>>1))
- if(v>=76)return quarter(w,50,88-4*(v-76))
+ if(v>=76)return quarter(w,50,86.45-4*(v-76))
  return road((w*19+v)%76)
 }
 function ornaments(){
@@ -1841,7 +1918,7 @@ function ornaments(){
  out+='<circle cx="50" cy="50" r="19.1" fill="#ffdf68" stroke="#12192c" stroke-width=".7"/><circle cx="50" cy="50" r="18.4" fill="none" stroke="#fbdea0" stroke-width=".2"/>'
  for(let w=0;w<4;w++){
  let live=ids(g.n).includes(w),c=live?colors[w]:'#e6cc96'
- out+='<g opacity="'+(live?1:.24)+'" transform="rotate('+w*90+' 50 50)"><circle cx="33.7" cy="89.6" r="5.95" stroke="#111a32" stroke-width=".6" fill="#244263"/><rect x="47.55" y="73.35" width="4.9" height="17" rx="2.45" fill="'+c+'" stroke="#796237" stroke-width=".15"/><path d="M48.85 72.6L50 71.1L51.15 72.6Z" fill="#166357"/>'
+ out+='<g opacity="'+(live?1:.24)+'" transform="rotate('+w*90+' 50 50)"><circle cx="33.7" cy="89.6" r="5.95" stroke="#111a32" stroke-width=".6" fill="#244263"/><rect x="47.55" y="72.1" width="4.9" height="16.7" rx="2.45" fill="'+c+'" stroke="#796237" stroke-width=".15"/><path d="M49 71.55L50 70.35L51 71.55Z" fill="#166357"/>'
  if(!live)out+='<path d="M35 85L36 88.5L39.5 89.6L36 90.7L35 94L34 90.7L30.5 89.6L34 88.5Z" fill="#f7d999"/>'
  out+='</g>'
  }
@@ -1897,8 +1974,10 @@ function render(){
  document.body.classList.add('game')
  let my=!g.request&&!g.offer&&g.t===g.me,win=g.win!=null,m=stage().final,pass=my&&g.opts.some(a=>a.length)&&g.opts.every(a=>!a.some(b=>b.steps.length||b.burn!=null))
  let title=g.burnTo===g.t?(my?'방해받음 · 버릴 카드 1장 선택':esc(g.names[g.t])+' · 버릴 카드 선택 중'):g.request?gifts[g.request.id][0]:g.offer?(g.offer.i===g.me?tiers[g.offer.tier]+' 증강 하나 선택':'증강 선택 중'):win?team(g.win)+' 승리!':my&&pass?'버릴 카드를 누르세요':''
- const guideHtml=sel>=0?powers()+guide():''
- app.innerHTML='<div class="play '+(first?'enter':'')+'"><div class=arena>'+roster()+'<div class=tableWrap><div class=plinth aria-hidden=true></div><div class=board id=board>'+board(g.p,m)+overlay()+'</div></div></div><section class="side '+(g.request||g.offer||win?'special ':'')+''+(sel>=0?'picking':'')+'"><div class=tools>'+bar()+'</div>'+giftRow()+'<div class=turnTitle><strong>'+title+'</strong><small>'+(g.request?'효과 선택':g.offer?(g.picks[g.offer.i].length+1)+'/3':win?'경기 종료':'')+'</small></div>'+(g.request?requestPanel():g.offer?draft():win?'<div class=result>' + (team(g.win)===team(g.me)?'<div class=champ role=img aria-label="우승 트로피를 든 송민트"></div>':'<div class="dealer face f1"></div>')+''+scoreboard()+ (g.me?'호스트가 다시 시작할 수 있어요.':'<button class=primary onclick="send(\'start\')">다시 시작</button>')+'</div>':actionBar()+hand(pass)+guideHtml)+emotes()+'</section></div>'
+ const discarding=pass&&sel>=0&&m&&!m.steps.length
+ if(discarding)title=''
+ const guideHtml=discarding?'<div class="guide discard" role=status><b>'+esc(desc[g.hand[sel]][1])+'</b><button onclick="cancelPick()">취소</button><button class=on onclick="confirmMove()">버리기</button></div>':sel>=0?powers()+guide():''
+ app.innerHTML='<div class="play '+(first?'enter':'')+'"><div class=arena>'+roster()+'<div class=tableWrap><div class=plinth aria-hidden=true></div><div class=board id=board>'+board(g.p,m)+overlay()+'</div></div></div><section class="side '+(g.request||g.offer||win?'special ':'')+''+(sel>=0?'picking':'')+'"><div class=tools>'+bar()+'</div>'+giftRow()+'<div class="turnTitle '+(pass?'discard':'')+'"><strong>'+title+'</strong><small>'+(g.request?'효과 선택':g.offer?(g.picks[g.offer.i].length+1)+'/3':win?'경기 종료':'')+'</small></div>'+(g.request?requestPanel():g.offer?draft():win?'<div class=result>' + (team(g.win)===team(g.me)?'<div class=champ role=img aria-label="우승 트로피를 든 송민트"></div>':'<div class="dealer face f1"></div>')+''+scoreboard()+ (g.me?'호스트가 다시 시작할 수 있어요.':'<button class=primary onclick="send(\'start\')">다시 시작</button>')+'</div>':actionBar()+hand(pass)+guideHtml)+emotes()+'</section></div>'
  paintFace()
  boardControls()
  document.querySelectorAll(".turnTitle").forEach(el=>{if(!el.textContent.trim())el.remove()})
@@ -1982,7 +2061,7 @@ let movingFocus=false
 function redraw(){
  movingFocus=true
  render()
- document.querySelector('.guide .on,.point,.card.selected,.card')?.focus({preventScroll:true})
+ document.querySelector('.discard.guide button,.guide .on,.point,.card.selected,.card')?.focus({preventScroll:true})
  movingFocus=false
 }
 function selectStep(v){
@@ -2054,7 +2133,7 @@ function choose(k){if(busy)return;fx('pick');if(g.request)return notice('먼저 
  if(busy)return notice('이동 중이에요');if(g.me!==g.t)return notice('내 차례에 선택할 수 있어요')
  let c=g.hand[k]
  if(!g.opts[k]?.length)return notice(c===11?'교환 가능한 두 말이 없어요':c===4?'후진할 말이 없거나 길이 막혔어요':g.p.slice(g.me*4,g.me*4+4).every(v=>v<0)?'먼저 출발 카드가 필요해요':'보호된 말이나 내 말에 막히거나 남은 칸이 부족해요')
- if(sel===k)return cancelPick();perkChoice=g.opts[k].find(m=>m.burn==null)?.perk??-1;sel=k;trail=[];if(!careful&&stage().final&&!stage().final.steps.length)return confirmMove();redraw()
+ if(sel===k)return cancelPick();perkChoice=g.opts[k].find(m=>m.burn==null)?.perk??-1;sel=k;trail=[];redraw()
 }
 document.addEventListener('keydown',e=>{if(!g?.p||modal.open||g.win!=null)return;if(e.key==='Escape'&&sel>=0)cancelPick();if(/^[1-4]$/.test(e.key)&&g.hand[e.key-1])choose(e.key-1)})
 document.addEventListener('click',e=>{if(e.target.matches('.ball,.spot'))notice(sel<0?'먼저 카드를 선택하세요':'빛나는 구슬이나 도착 칸을 눌러 주세요')})
@@ -2090,10 +2169,7 @@ async function send(act,slot){
  sel=-1;index=0;if(!animate){trail=[];if(!x.last){mood=0;emoteNow=null}render()}
  }catch(e){notice('연결 확인 중 · 자동 재시도합니다')}finally{if(act==='get')polling=false;if(act!=='get'||original!==g)busy=false}
 }
-function records(){
- let all=JSON.parse(localStorage.guestHistory||'[]'),sum=(r,k)=>r.reduce((n,x)=>n+x[k],0),line=r=>r.length+'전 '+sum(r,'won')+'승 '+(r.length-sum(r,'won'))+'패 · '+(r.length?(100*sum(r,'won')/r.length).toFixed(1)+'%':'—')
- popup('<h2>내 기록</h2><p>'+line(all)+'</p>'+['1 대 1','2 대 2','AI 포함','사람끼리'].map((t,i)=>'<p>'+t+'　'+line(all.filter(x=>[x.n===2,x.n===4,x.ai,!x.ai][i]))+'</p>').join('')+'<hr>잡은 말 '+sum(all,'taken')+' · 잡힌 말 '+sum(all,'lost')+'<br>안전지대 진입 '+sum(all,'safe')+' · 사용 카드 '+sum(all,'turns')+'<h3>최근 경기</h3>'+(all.slice(0,10).map(x=>esc(x.nickname||'손님')+' · '+new Date(x.stamp).toLocaleDateString()+'　'+(x.n===2?'1:1':'2:2')+(x.ai?' AI':'')+'　'+(x.won?'승':'패')).join('<br>')||'완료한 경기가 없습니다.')+'<p>이 브라우저에서 완료한 모든 닉네임의 경기입니다.</p>')
-}
+
 home();if(sessionStorage.room&&!$('code').value)send('get')
 function sync(){if(!busy&&!polling&&(g||sessionStorage.room&&!$('code')?.value))return send('get')}
 let wake
