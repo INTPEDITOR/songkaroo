@@ -15,7 +15,7 @@ function relayFace(i,n){
  displayFace(i,n)
  for(let c of clients)if(c.open&&c.bound)c.send({reaction:[i,n]})
 }
-function displayFace(i,n){
+function displayFace(i,n){fx("emote");
  if(!g?.p||!Number.isInteger(i)||!g.names[i]||!Number.isInteger(n)||!feelings[n])return
  let token=++faceCounter
  emoteNow={i,n,token}
@@ -57,7 +57,7 @@ function board(p,m){
  let i=w*4+j,active=m?.steps.some(a=>a.i===i)
  h+='<div id="b'+i+'" class="ball '+(active?'target':'')+'" style="'+xy(coord(i,p[i]))+'--c:'+colors[w]+'" title="'+names[w]+' '+(j+1)+'번">'+marks[w]+'</div>'
  }
- return h+boardTokens()+'<div class=center><div class="portrait face f'+mood+'"></div><div class="ribbon">'+(g.win!=null?team(g.win)+' 승리':g.offer?'증강 선택':g.request?'효과 선택':g.t===g.me?'내 차례':esc(g.names[g.t])+' 차례')+'</div></div>'
+ return h+boardTokens()+medallion()
 }
 function roster(){
  return '<div class="players count'+g.n+'">'+ids(g.n).map(i=>{
@@ -85,7 +85,7 @@ function render(){
  let my=!g.request&&!g.offer&&g.t===g.me,win=g.win!=null,m=stage().final,pass=my&&g.opts.some(a=>a.length)&&g.opts.every(a=>!a.some(b=>b.steps.length))
  let title=g.request?gifts[g.request.id][0]:g.offer?(g.offer.i===g.me?tiers[g.offer.tier]+' 증강 하나 선택':'증강 선택 중'):win?team(g.win)+' 승리!':my?(pass?'버릴 카드 한 장을 골라 주세요':sel<0?'카드를 선택하세요':'선택한 카드'):esc(g.names[g.t])+' 님의 차례'
  const guideHtml=sel>=0?powers()+guide():''
- app.innerHTML='<div class="play '+(first?'enter':'')+'"><div class=tableWrap><div class=board id=board>'+board(g.p,m)+overlay()+'</div></div><section class="panel stack side '+(sel>=0?'picking':'')+'"><div class=tools>'+bar()+'</div>'+roster()+giftRow()+'<div class=speak><b>송민트</b> '+speech+'</div><div class=turnTitle><strong>'+title+'</strong><small>'+(g.request?'효과 선택':g.offer?(g.picks[g.offer.i].length+1)+'/3':win?'경기 종료':my?'내 차례':team(g.t))+'</small></div>'+(g.request?requestPanel():g.offer?draft():win?'<div class=result>'+ (g.me?'호스트가 다시 시작할 수 있어요.':'<button class=primary onclick="send(\'start\')">다시 시작</button>')+'</div>':actionBar()+hand(pass)+guideHtml)+emotes()+'</section></div>'
+ app.innerHTML='<div class="play '+(first?'enter':'')+'"><div class=tableWrap><div class=board id=board>'+board(g.p,m)+overlay()+'</div></div><section class="panel stack side '+(sel>=0?'picking':'')+'"><div class=tools>'+bar()+'</div>'+roster()+giftRow()+'<div class=speak><b>송민트</b> '+speech+'</div><div class=turnTitle><strong>'+title+'</strong><small>'+(g.request?'효과 선택':g.offer?(g.picks[g.offer.i].length+1)+'/3':win?'경기 종료':my?'내 차례':team(g.t))+'</small></div>'+(g.request?requestPanel():g.offer?draft():win?'<div class=result><div class="dealer face f'+(team(g.win)===team(g.me)?3:1)+'"></div>'+ (g.me?'호스트가 다시 시작할 수 있어요.':'<button class=primary onclick="send(\'start\')">다시 시작</button>')+'</div>':actionBar()+hand(pass)+guideHtml)+emotes()+'</section></div>'
  paintFace()
 }
 

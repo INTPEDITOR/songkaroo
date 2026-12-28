@@ -18,7 +18,7 @@ function giftRow(){
 }
 function draft(){
  if(g.offer.i!==g.me)return '<div class=waiting>'+esc(g.names[g.offer.i])+' 님이 '+tiers[g.offer.tier]+' 증강을 선택하고 있어요.</div>'
- return '<div class=draft>'+g.offer.choices.map(id=>'<button class="tier t'+g.offer.tier+'" onclick="send(\'augment\','+id+')"><i>✦</i><b>'+gifts[id][0]+'</b><span>'+gifts[id][1]+'</span></button>').join('')+'</div>'
+ return '<div class=draft><div class="dealer face f2"></div>'+g.offer.choices.map(id=>'<button class="tier t'+g.offer.tier+'" onclick="send(\'augment\','+id+')"><i>✦</i><b>'+gifts[id][0]+'</b><span>'+gifts[id][1]+'</span></button>').join('')+'</div>'
 }
 function requestPanel(){
  let r=g.request

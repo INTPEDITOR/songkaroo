@@ -146,3 +146,36 @@ header strong{font-size:17px;padding:5px 9px}header button{font-size:12px;paddin
 .card.blocked{opacity:.72}
 @media(max-width:950px){.cards:has(.card:nth-child(5)){max-height:244px}.side.picking .buffline{display:none}.side .abilities{order:1}.pending{order:1}.reactions{order:2}.buffline small{font-size:12px}.tier{word-break:keep-all}}
 
+
+body.game:before,body:has(.lobby .dealer):before{background:radial-gradient(ellipse at 22% 20%,#fffbe5,transparent 48%),radial-gradient(ellipse at 80% 90%,#cbc5fb,transparent 60%),linear-gradient(135deg,#d4ffe8,#a8e0e2);opacity:.82;filter:none}
+.lobby:has(.dealer){justify-items:center;padding:0 3% 2%}
+.face.dealer{background-image:url('dealer.jpg');margin:0 auto 8px;width:100px;box-shadow:0 0 0 3px white,0 0 0 5px #dcb878,0 9px 20px #15486733}
+.result .dealer{width:104px;margin:10px auto 16px}
+.board .center.seal{position:absolute;inset:33%;border-radius:100%;background:radial-gradient(circle at 48% 22%,#17776f,#073f41 68%,#052f39);border:.4cqw solid #ffe9ad;box-shadow:0 0 0 .45cqw #846433,0 0 0 .65cqw #ffda86,inset 0 0 0 .7cqw #083f44,inset 0 0 0 .85cqw #dfbd76;gap:1cqw;color:white;text-align:center;line-height:1.35;transform:none;width:auto;height:auto;overflow:hidden}
+.seal small{letter-spacing:.1cqw;color:#ffe7b0;font-size:2.15cqw}
+.seal b{font-size:3.35cqw;max-width:28cqw;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;color:var(--seat);text-shadow:0 2px 4px #001f26}
+.seal span{font-size:2.22cqw;max-width:26cqw;word-break:keep-all;color:white}
+.seal:after{content:'◆';font-size:1.7cqw;line-height:1;color:#ffda86}
+.ball{border:.15cqw solid #fffd;box-shadow:inset .1cqw .18cqw .28cqw #ffffffe6,inset -.1cqw -.47cqw .45cqw #10345375,0 .4cqw .55cqw #001824ae,0 0 .55cqw var(--c)}
+.card.blocked{opacity:.91;filter:grayscale(.82);color:#435256}
+.card .sigil{filter:drop-shadow(0 3px 2px #77511e29)}
+.card:not(.blocked){background:linear-gradient(125deg,#fff 6%,transparent 30% 48%,#ffffffab 49%,transparent 66%),linear-gradient(155deg,#fffdf4 36%,var(--pale))}
+.card:not(.blocked):hover .sigil{transform:scale(1.07)}.sigil{transition:transform .2s}
+.draft .dealer{width:64px;margin:4px auto}
+.draft button.tier{position:relative;border:1px solid #94abbf;box-shadow:inset 0 0 0 3px #ffffff9e,0 3px 6px #122e4c1a;overflow:hidden;white-space:normal}
+.draft button.t1{border-color:#d29932;background:linear-gradient(120deg,#fff1bd,#fffbe6,#ffe091)}
+.draft button.t2{border-color:#ac78de;background:linear-gradient(115deg,#bcf9ff,#f5ebff,#ffdaf4,#fff6bd);color:#492467}
+.draft button i{font-size:25px;text-shadow:0 1px white}
+body:not(.low) .draft button,body:not(.low) .enter .card,body:not(.low) .result .dealer{animation:reveal .35s both}
+.draft button:nth-of-type(2),.enter .card:nth-child(2){animation-delay:.06s!important}
+.draft button:nth-of-type(3),.enter .card:nth-child(3){animation-delay:.12s!important}
+body:not(.low) .draft button:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 36%,#fffd,transparent 60%);animation:shine 1.4s both;pointer-events:none}
+@keyframes shine{from{translate:-110%}to{translate:110%}}
+@keyframes reveal{from{opacity:0;translate:0 12px;rotate:-2deg}to{opacity:1;translate:0;rotate:0deg}}
+.side.picking .cards{display:grid;gap:5px;order:0;max-height:102px;overflow-y:auto;padding:4px}
+.side.picking .card{min-height:44px;height:auto;font-size:11px;padding:6px 1px;display:flex;flex-direction:column;justify-content:center;line-height:1.3}
+.side.picking .card b{font-size:12px}.picking .card .sigil,.picking .card .corner,.picking .card:after,.picking .card:before{display:none}
+.side.picking .card.selected{transform:none;background:#c8ffed}
+.guide .choices button,.guide .row button{min-height:44px}
+@media(max-width:950px){.side .person b{max-width:none}.side .person{gap:3px}.side .count4 .person i{display:none}.side .count4 .person b{white-space:normal;overflow-wrap:anywhere;line-height:1.2}.side.picking .guide{order:1}.seal span{font-size:2.65cqw}.seal small{font-size:2.6cqw}.seal b{font-size:3.65cqw}.side.picking{gap:6px}.lobby:has(.dealer){padding-top:8px}}
+

@@ -158,6 +158,39 @@ header strong{font-size:17px;padding:5px 9px}header button{font-size:12px;paddin
 .card.blocked{opacity:.72}
 @media(max-width:950px){.cards:has(.card:nth-child(5)){max-height:244px}.side.picking .buffline{display:none}.side .abilities{order:1}.pending{order:1}.reactions{order:2}.buffline small{font-size:12px}.tier{word-break:keep-all}}
 
+
+body.game:before,body:has(.lobby .dealer):before{background:radial-gradient(ellipse at 22% 20%,#fffbe5,transparent 48%),radial-gradient(ellipse at 80% 90%,#cbc5fb,transparent 60%),linear-gradient(135deg,#d4ffe8,#a8e0e2);opacity:.82;filter:none}
+.lobby:has(.dealer){justify-items:center;padding:0 3% 2%}
+.face.dealer{background-image:url('dealer.jpg');margin:0 auto 8px;width:100px;box-shadow:0 0 0 3px white,0 0 0 5px #dcb878,0 9px 20px #15486733}
+.result .dealer{width:104px;margin:10px auto 16px}
+.board .center.seal{position:absolute;inset:33%;border-radius:100%;background:radial-gradient(circle at 48% 22%,#17776f,#073f41 68%,#052f39);border:.4cqw solid #ffe9ad;box-shadow:0 0 0 .45cqw #846433,0 0 0 .65cqw #ffda86,inset 0 0 0 .7cqw #083f44,inset 0 0 0 .85cqw #dfbd76;gap:1cqw;color:white;text-align:center;line-height:1.35;transform:none;width:auto;height:auto;overflow:hidden}
+.seal small{letter-spacing:.1cqw;color:#ffe7b0;font-size:2.15cqw}
+.seal b{font-size:3.35cqw;max-width:28cqw;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;color:var(--seat);text-shadow:0 2px 4px #001f26}
+.seal span{font-size:2.22cqw;max-width:26cqw;word-break:keep-all;color:white}
+.seal:after{content:'◆';font-size:1.7cqw;line-height:1;color:#ffda86}
+.ball{border:.15cqw solid #fffd;box-shadow:inset .1cqw .18cqw .28cqw #ffffffe6,inset -.1cqw -.47cqw .45cqw #10345375,0 .4cqw .55cqw #001824ae,0 0 .55cqw var(--c)}
+.card.blocked{opacity:.91;filter:grayscale(.82);color:#435256}
+.card .sigil{filter:drop-shadow(0 3px 2px #77511e29)}
+.card:not(.blocked){background:linear-gradient(125deg,#fff 6%,transparent 30% 48%,#ffffffab 49%,transparent 66%),linear-gradient(155deg,#fffdf4 36%,var(--pale))}
+.card:not(.blocked):hover .sigil{transform:scale(1.07)}.sigil{transition:transform .2s}
+.draft .dealer{width:64px;margin:4px auto}
+.draft button.tier{position:relative;border:1px solid #94abbf;box-shadow:inset 0 0 0 3px #ffffff9e,0 3px 6px #122e4c1a;overflow:hidden;white-space:normal}
+.draft button.t1{border-color:#d29932;background:linear-gradient(120deg,#fff1bd,#fffbe6,#ffe091)}
+.draft button.t2{border-color:#ac78de;background:linear-gradient(115deg,#bcf9ff,#f5ebff,#ffdaf4,#fff6bd);color:#492467}
+.draft button i{font-size:25px;text-shadow:0 1px white}
+body:not(.low) .draft button,body:not(.low) .enter .card,body:not(.low) .result .dealer{animation:reveal .35s both}
+.draft button:nth-of-type(2),.enter .card:nth-child(2){animation-delay:.06s!important}
+.draft button:nth-of-type(3),.enter .card:nth-child(3){animation-delay:.12s!important}
+body:not(.low) .draft button:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 36%,#fffd,transparent 60%);animation:shine 1.4s both;pointer-events:none}
+@keyframes shine{from{translate:-110%}to{translate:110%}}
+@keyframes reveal{from{opacity:0;translate:0 12px;rotate:-2deg}to{opacity:1;translate:0;rotate:0deg}}
+.side.picking .cards{display:grid;gap:5px;order:0;max-height:102px;overflow-y:auto;padding:4px}
+.side.picking .card{min-height:44px;height:auto;font-size:11px;padding:6px 1px;display:flex;flex-direction:column;justify-content:center;line-height:1.3}
+.side.picking .card b{font-size:12px}.picking .card .sigil,.picking .card .corner,.picking .card:after,.picking .card:before{display:none}
+.side.picking .card.selected{transform:none;background:#c8ffed}
+.guide .choices button,.guide .row button{min-height:44px}
+@media(max-width:950px){.side .person b{max-width:none}.side .person{gap:3px}.side .count4 .person i{display:none}.side .count4 .person b{white-space:normal;overflow-wrap:anywhere;line-height:1.2}.side.picking .guide{order:1}.seal span{font-size:2.65cqw}.seal small{font-size:2.6cqw}.seal b{font-size:3.65cqw}.side.picking{gap:6px}.lobby:has(.dealer){padding-top:8px}}
+
 </style><header><strong>♧ 송카루</strong><div><button id=account onclick="records()">내 기록</button> <button onclick="help()">규칙 보기</button> <button onclick="settings()">⚙ 설정</button></div></header><main id="app"></main><dialog id="modal"></dialog><div id="note" role=status></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>const tiers=['실버','골드','프리즘']
 const gifts=[
@@ -1111,11 +1144,69 @@ const desc=[0,['✦','출발 또는 1·11칸'],['↑ 2','앞으로 2칸'],['↑ 
 function help(){popup('<p>방장이 게임을 진행합니다. 호스트 탭을 닫으면 연결이 중단됩니다. 참가자는 같은 브라우저에서 원래 코드로 다시 입장할 수 있습니다. 직접 연결이 제한된 네트워크에서는 연결이 실패할 수 있습니다.</p><h2>송카루 게임 방법</h2><p>맞은편이 같은 팀이에요. 1대1은 내 말 4개, 팀전은 두 사람의 말 8개를 모두 안전지대에 넣으면 승리해요. 내 말을 모두 넣으면 팀원의 말을 움직여요.</p><p>4장씩 받아 한 장씩 냅니다. 출발 카드로 별도 대기 중인 말을 같은 문양의 출발점에 놓고 시계 방향으로 한 바퀴 돌아 안쪽 네 칸에 정확히 들어가세요. 후진으로 지름길도 가능해요.</p><p>도착한 칸의 다른 색 말은 집으로 돌아갑니다. 자기 말은 넘을 수 없고 자기 출발점에 선 말과 연속한 두 말 중 앞말은 보호되어 잡거나 넘거나 옮길 수 없어요. 안전지대에서는 추월·후진할 수 없어요.</p><p>교환은 트랙의 보호되지 않은 말끼리만 가능해요. 쓸기는 경로의 다른 색 말도 잡아요. 쓸 수 있는 카드가 없다면 한 장을 버려요.</p>'+desc.slice(1).map(d=>d.join('　')).join('<br>'))}
 const lines={card:['자, 이 카드 어때?','내 차례지? 간다!'],out:['민트 출동!','드디어 나왔다!'],hit:['야! 나 방금 나왔잖아!','아 진짜! 내 말 돌려줘!'],catch:['딱 걸렸어!','미안~ 집에 잘 가!'],safe:['쏙 들어갔다! 봤지?','야호! 여긴 못 잡지!'],swap:['우리 자리 좀 바꿀까?'],split:['한 번에 두 개!'],pass:['아… 한 장만 더 주라.'],win:['우리가 해냈다!'],lose:['한 판 더! 이번엔 진짜야.']}
 const labels=['카드 사용','출발','잡혔을 때','잡았을 때','안전지대','교환','분배','버리기','승리','패배']
-function settings(){popup('<h2>환경 설정</h2><p><input style="width:auto" type=checkbox '+(sound?'checked':'')+' onchange="sound=this.checked;localStorage.sound=sound?\'on\':\'off\'"> 소리 켜기　<input style="width:auto" type=checkbox '+(low?'checked':'')+' onchange="low=this.checked;localStorage.low=low?\'yes\':\'no\';document.body.classList.toggle(\'low\',low)"> 움직임 줄이기</p><h3>송민트 음성</h3>이 기기에서 재생할 짧은 녹음 파일을 선택하세요. 새 파일로 교체할 수 있어요.'+Object.keys(lines).map((k,i)=>'<p>'+labels[i]+' · '+lines[k][0]+'<input type=file accept="audio/*" onchange="voice(this,\''+k+'\')"><button class=mini onclick="say(\''+k+'\')">미리 듣기</button> <button class=mini onclick="delete localStorage.v'+k+';this.textContent=\'초기화됨\'">초기화</button></p>').join(''))}
+function medallion(){
+ let i=g.win??g.request?.i??g.offer?.i??g.t
+ let c=sel>=0?g.hand[sel]:g.last?.c
+ let headline=g.win!=null?team(i)+' 승리':g.offer?'증강 선택':g.request?'효과 선택':i===g.me?'내 차례':esc(g.names[i])+' 차례'
+ return '<div class="center seal" style="--seat:'+colors[i]+'"><small>✦ '+team(i)+(g.level?' · '+g.level+'R':'')+' ✦</small><b>'+headline+'</b><span>'+(g.win!=null?'경기 종료':c?(sel>=0?'선택 · ':'직전 · ')+desc[c][1]:'SONG KARU')+'</span></div>'
+}
+function levelFx(kind){return Math.min(1,Math.max(0,Number(localStorage[kind]??.65)))}
+function volumeUI(){
+ return ['fxVol','voiceVol'].map((k,i)=>'<label style="display:flex;align-items:center;gap:12px">'+(i?'음성':'효과음')+'<input style="width:65%" type=range min=0 max=1 step=.05 value="'+levelFx(k)+'" oninput="localStorage.'+k+'=this.value" onchange="say(\'card\')"></label>').join('')
+}
+function unlockFx(){
+ if(!sound||!window.AudioContext)return
+ try{ctx??=new AudioContext();if(ctx.state==='suspended')ctx.resume().catch(()=>{})}catch{}
+}
+for(let key of ['pointerdown','keydown'])document.addEventListener(key,unlockFx,true)
+function fx(k,d=0){
+ if(!sound||!ctx||!levelFx('fxVol'))return
+ const ping=(from,to,len,delay=0,gain=.095,type='sine')=>{
+ let t=ctx.currentTime+d+delay,o=ctx.createOscillator(),a=ctx.createGain()
+ o.type=type;o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(to,t+len)
+ a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(gain*levelFx('fxVol'),t+.004);a.gain.exponentialRampToValueAtTime(.0001,t+len)
+ o.connect(a).connect(ctx.destination);o.start(t);o.stop(t+len+.01)
+ }
+ if(['pick','card','pass','deal'].includes(k)){
+ let n=Math.floor(ctx.sampleRate*(k==='pick'?.055:.14)),buf=ctx.createBuffer(1,n,ctx.sampleRate),ar=buf.getChannelData(0)
+ for(let i=0;i<n;i++)ar[i]=(Math.random()-.5)*Math.sin(Math.PI*i/n)**2
+ let src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),a=ctx.createGain();src.buffer=buf;f.type='bandpass';f.frequency.value=k==='pass'?900:3300;a.gain.value=.22*levelFx('fxVol');src.connect(f).connect(a).connect(ctx.destination);src.start(ctx.currentTime+d)
+ if(k==='pick')ping(760,560,.06)
+ return
+ }
+ if(k==='step'){ping(1250,950,.073,0,.043);ping(2600,2400,.06,0,.019);return}
+ if(k==='hit'||k==='catch'){ping(210,48,.32,0,.24,'triangle');ping(1500,470,.12);ping(2160,1300,.15,.04,.045);if(k==='hit')ping(460,135,.42,.06);return}
+ if(k==='swap'){ping(320,1100,.29);ping(1100,320,.29,.06);return}
+ let pitches=({out:[400,800],split:[610,920],safe:[880,1320,1760],win:[523,784,1046,1568],lose:[490,330,245],silver:[1450,2180],gold:[740,1110,1480],prism:[660,990,1320,1650,1980],emote:[680,870]})[k]
+ pitches?.forEach((p,j)=>{ping(p,p,.47,j*.072);ping(p*2,p*2,.24,j*.072,.015)})
+}
+function sceneChange(old,x){
+ if(!x.p)return
+ if(!old?.p||old.win!=null&&x.win==null||old.level!==x.level)for(let i=0;i<4;i++)fx('deal',i*.07)
+ if(x.offer&&x.offer.i===x.me&&old?.offer?.choices?.join()!==x.offer.choices?.join())fx(['silver','gold','prism'][x.offer.tier],.28)
+ if(x.aug&&old?.picks)for(let i of ids(x.n)){
+ let id=x.picks[i].at(-1)
+ if(x.picks[i].length>old.picks[i].length){
+ fx(['silver','gold','prism'][Math.floor(id/20)])
+ notice(x.names[i]+' · '+gifts[id][0]+' 획득')
+ }}
+}
+function impact(l){
+ for(let i of l.hits){
+ let el=$('b'+i);if(!el)continue
+ burst(i,l.old[i])
+ let [x,y]=coord(i,-1)
+ el.animate([{scale:1.45,filter:'brightness(2)'},{left:x+'%',top:y+'%',scale:.7,opacity:.25}],{duration:260,easing:'ease-out',fill:'forwards'})
+ }
+ if(l.hits.length)$('board').animate([{translate:'0'},{translate:'3px -2px'},{translate:'-3px 1px'},{translate:'0'}],{duration:155})
+}
+
+
+function settings(){popup('<h2>환경 설정</h2><p><input style="width:auto" type=checkbox '+(sound?'checked':'')+' onchange="sound=this.checked;if(!sound)audio?.pause();else unlockFx();localStorage.sound=sound?\'on\':\'off\'"> 소리 켜기　<input style="width:auto" type=checkbox '+(low?'checked':'')+' onchange="low=this.checked;localStorage.low=low?\'yes\':\'no\';document.body.classList.toggle(\'low\',low)"> 움직임 줄이기</p>'+volumeUI()+'<h3>송민트 음성</h3>이 기기에서 재생할 짧은 녹음 파일을 선택하세요. 새 파일로 교체할 수 있어요.'+Object.keys(lines).map((k,i)=>'<p>'+labels[i]+' · '+lines[k][0]+'<input type=file accept="audio/*" onchange="voice(this,\''+k+'\')"><button class=mini onclick="say(\''+k+'\')">미리 듣기</button> <button class=mini onclick="delete localStorage.v'+k+';this.textContent=\'초기화됨\'">초기화</button></p>').join(''))}
 function voice(el,k){let f=el.files[0];if(!f)return;let r=new FileReader;r.onload=()=>{try{localStorage['v'+k]=r.result;say(k)}catch{alert('저장 공간이 부족해요. 짧은 MP3로 바꿔 주세요.')}};r.readAsDataURL(f)}
 let audio,ctx
-function say(k){audio?.pause();if(!sound)return;if(localStorage['v'+k]){audio=new Audio(localStorage['v'+k]);audio.play().catch(()=>notice('음성 파일을 확인해 주세요'));return}
-ctx??=new AudioContext();let o=ctx.createOscillator(),a=ctx.createGain(),t=ctx.currentTime;o.frequency.value=k==='hit'?280:580;o.frequency.exponentialRampToValueAtTime(k==='hit'?90:910,t+.17);a.gain.setValueAtTime(.08,t);a.gain.exponentialRampToValueAtTime(.001,t+.28);o.connect(a).connect(ctx.destination);o.start();o.stop(t+.3)}
+function say(k){audio?.pause();if(!sound)return;if(localStorage['v'+k]){audio=new Audio(localStorage['v'+k]);audio.volume=levelFx('voiceVol');audio.play().catch(()=>notice('음성 파일을 확인해 주세요'));return}
+fx(k)}
 let augMode=false,perkChoice=null
 function setAug(v,e){
  augMode=v
@@ -1136,7 +1227,7 @@ function giftRow(){
 }
 function draft(){
  if(g.offer.i!==g.me)return '<div class=waiting>'+esc(g.names[g.offer.i])+' 님이 '+tiers[g.offer.tier]+' 증강을 선택하고 있어요.</div>'
- return '<div class=draft>'+g.offer.choices.map(id=>'<button class="tier t'+g.offer.tier+'" onclick="send(\'augment\','+id+')"><i>✦</i><b>'+gifts[id][0]+'</b><span>'+gifts[id][1]+'</span></button>').join('')+'</div>'
+ return '<div class=draft><div class="dealer face f2"></div>'+g.offer.choices.map(id=>'<button class="tier t'+g.offer.tier+'" onclick="send(\'augment\','+id+')"><i>✦</i><b>'+gifts[id][0]+'</b><span>'+gifts[id][1]+'</span></button>').join('')+'</div>'
 }
 function requestPanel(){
  let r=g.request
@@ -1178,7 +1269,7 @@ function people(){return '<div class=players>'+ids(g.n).map(i=>'<div class="pers
 function invite(){if(failed){failed=false;location.reload();return}let u=location.origin+location.pathname+'?room='+g.code;if(!navigator.clipboard)return prompt('초대 주소',u);navigator.clipboard.writeText(u).then(()=>notice('초대 주소 복사 완료'),()=>prompt('초대 주소',u))}
 function leave(){if(confirm(g.me?'나가면 진행 중인 경기가 종료됩니다. 나갈까요?':'방을 닫을까요?'))send('leave')}
 function bar(){return '<div id=status>'+(!g.me?(failed?'연결 실패 · AI 전용':'내가 방장 · 탭을 열어 두세요'):'방장과 연결됨')+'</div><div class=row><button class=mini onclick="invite()">'+(failed?'다시 연결':'방 '+g.code+' · 초대')+'</button><button class=mini onclick="leave()">나가기</button></div>'}
-function lobby(){document.body.classList.remove('game');app.innerHTML='<div class="lobby enter"><section class="panel stack">'+bar()+'<div class=tag>SONG MINT　✦　LOBBY</div><h2>'+(g.aug?'증강 모드':'일반 모드')+' · '+(g.n===2?'1 대 1':'2 대 2')+'</h2>'+people()+'<button class=primary onclick="send(\''+(g.me?'ready':'start')+'\')">'+(!g.me?'게임 시작':g.ready[g.me]?'준비 취소':'준비 완료')+'</button></section></div>'}
+function lobby(){document.body.classList.remove('game');app.innerHTML='<div class="lobby enter"><section class="panel stack">'+bar()+'<div class=tag><div class="dealer face f0"></div>SONG MINT　✦　LOBBY</div><h2>'+(g.aug?'증강 모드':'일반 모드')+' · '+(g.n===2?'1 대 1':'2 대 2')+'</h2>'+people()+'<button class=primary onclick="send(\''+(g.me?'ready':'start')+'\')">'+(!g.me?'게임 시작':g.ready[g.me]?'준비 취소':'준비 완료')+'</button></section></div>'}
 const angle=(i,r)=>[50-Math.sin(i*Math.PI/32)*r,50+Math.cos(i*Math.PI/32)*r],xy=([x,y])=>'left:'+x+'%;top:'+y+'%;'
 function coord(i,v){let w=i>>2;return v<0?angle(w*16+7+(i%2)*1.7,29+(i%4>>1)*5):v<64?angle(w*16+v,45):angle(w*16,39-(v-64)*5)}
 const feelings=['미소','분노','윙크','환호']
@@ -1198,7 +1289,7 @@ function relayFace(i,n){
  displayFace(i,n)
  for(let c of clients)if(c.open&&c.bound)c.send({reaction:[i,n]})
 }
-function displayFace(i,n){
+function displayFace(i,n){fx("emote");
  if(!g?.p||!Number.isInteger(i)||!g.names[i]||!Number.isInteger(n)||!feelings[n])return
  let token=++faceCounter
  emoteNow={i,n,token}
@@ -1240,7 +1331,7 @@ function board(p,m){
  let i=w*4+j,active=m?.steps.some(a=>a.i===i)
  h+='<div id="b'+i+'" class="ball '+(active?'target':'')+'" style="'+xy(coord(i,p[i]))+'--c:'+colors[w]+'" title="'+names[w]+' '+(j+1)+'번">'+marks[w]+'</div>'
  }
- return h+boardTokens()+'<div class=center><div class="portrait face f'+mood+'"></div><div class="ribbon">'+(g.win!=null?team(g.win)+' 승리':g.offer?'증강 선택':g.request?'효과 선택':g.t===g.me?'내 차례':esc(g.names[g.t])+' 차례')+'</div></div>'
+ return h+boardTokens()+medallion()
 }
 function roster(){
  return '<div class="players count'+g.n+'">'+ids(g.n).map(i=>{
@@ -1268,7 +1359,7 @@ function render(){
  let my=!g.request&&!g.offer&&g.t===g.me,win=g.win!=null,m=stage().final,pass=my&&g.opts.some(a=>a.length)&&g.opts.every(a=>!a.some(b=>b.steps.length))
  let title=g.request?gifts[g.request.id][0]:g.offer?(g.offer.i===g.me?tiers[g.offer.tier]+' 증강 하나 선택':'증강 선택 중'):win?team(g.win)+' 승리!':my?(pass?'버릴 카드 한 장을 골라 주세요':sel<0?'카드를 선택하세요':'선택한 카드'):esc(g.names[g.t])+' 님의 차례'
  const guideHtml=sel>=0?powers()+guide():''
- app.innerHTML='<div class="play '+(first?'enter':'')+'"><div class=tableWrap><div class=board id=board>'+board(g.p,m)+overlay()+'</div></div><section class="panel stack side '+(sel>=0?'picking':'')+'"><div class=tools>'+bar()+'</div>'+roster()+giftRow()+'<div class=speak><b>송민트</b> '+speech+'</div><div class=turnTitle><strong>'+title+'</strong><small>'+(g.request?'효과 선택':g.offer?(g.picks[g.offer.i].length+1)+'/3':win?'경기 종료':my?'내 차례':team(g.t))+'</small></div>'+(g.request?requestPanel():g.offer?draft():win?'<div class=result>'+ (g.me?'호스트가 다시 시작할 수 있어요.':'<button class=primary onclick="send(\'start\')">다시 시작</button>')+'</div>':actionBar()+hand(pass)+guideHtml)+emotes()+'</section></div>'
+ app.innerHTML='<div class="play '+(first?'enter':'')+'"><div class=tableWrap><div class=board id=board>'+board(g.p,m)+overlay()+'</div></div><section class="panel stack side '+(sel>=0?'picking':'')+'"><div class=tools>'+bar()+'</div>'+roster()+giftRow()+'<div class=speak><b>송민트</b> '+speech+'</div><div class=turnTitle><strong>'+title+'</strong><small>'+(g.request?'효과 선택':g.offer?(g.picks[g.offer.i].length+1)+'/3':win?'경기 종료':my?'내 차례':team(g.t))+'</small></div>'+(g.request?requestPanel():g.offer?draft():win?'<div class=result><div class="dealer face f'+(team(g.win)===team(g.me)?3:1)+'"></div>'+ (g.me?'호스트가 다시 시작할 수 있어요.':'<button class=primary onclick="send(\'start\')">다시 시작</button>')+'</div>':actionBar()+hand(pass)+guideHtml)+emotes()+'</section></div>'
  paintFace()
 }
 
@@ -1307,7 +1398,7 @@ function confirmMove(){let s=stage();if(s.final){index=s.f.b;send('play')}}
 function redraw(){render();document.querySelector('.guide .choices button,.guide .on,.card')?.focus({preventScroll:true})}
 function cancelPick(){if(busy)return;sel=-1;trail=[];redraw()}
 function selectStep(v){if(busy)return;if(stage().items.some(x=>x.v===v)){trail.push(v);redraw()}}
-function choose(k){if(g.request)return notice('먼저 증강 효과를 선택하세요');if(g.offer)return notice('증강 선택 후 진행됩니다');
+function choose(k){if(busy)return;fx('pick');if(g.request)return notice('먼저 증강 효과를 선택하세요');if(g.offer)return notice('증강 선택 후 진행됩니다');
  if(busy)return notice('이동 중이에요');if(g.me!==g.t)return notice('내 차례에 선택할 수 있어요')
  let c=g.hand[k]
  if(!g.opts[k]?.length)return notice(c===11?'교환 가능한 두 말이 없어요':c===4?'후진할 말이 없거나 길이 막혔어요':g.p.slice(g.me*4,g.me*4+4).every(v=>v<0)?'먼저 출발 카드가 필요해요':'보호된 말이나 내 말에 막히거나 남은 칸이 부족해요')
@@ -1315,20 +1406,20 @@ function choose(k){if(g.request)return notice('먼저 증강 효과를 선택하
 }
 document.addEventListener('keydown',e=>{if(!g?.p||modal.open||g.win!=null)return;if(e.key==='Escape'&&sel>=0)cancelPick();if(/^[1-4]$/.test(e.key)&&g.hand[e.key-1])choose(e.key-1)})
 document.addEventListener('click',e=>{if(e.target.matches('.ball,.spot'))notice(sel<0?'먼저 카드를 선택하세요':'테두리가 빛나는 선택지를 눌러 주세요')})
-function burst(i){if(low)return;let b=$('b'+i);if(!b)return;for(let j=0;j<20;j++){let el=document.createElement('i');el.className='spark';el.style.cssText=xy(coord(i,g.p[i]))+'background:'+[...colors,'#ffbf33'][j%5];$('board').append(el);el.animate([{opacity:1},{transform:'translate('+Math.sin(j)*65+'px,'+Math.cos(j)*65+'px) scale(.1)',opacity:0}],{duration:660,easing:'ease-out'}).onfinish=()=>el.remove()}}
+function burst(i,pos=g.p[i]){if(low)return;let b=$('b'+i);if(!b)return;for(let j=0;j<20;j++){let el=document.createElement('i');el.className='spark';el.style.cssText=xy(coord(i,pos))+'background:'+[...colors,'#ffbf33'][j%5];$('board').append(el);el.animate([{opacity:1},{transform:'translate('+Math.sin(j)*65+'px,'+Math.cos(j)*65+'px) scale(.1)',opacity:0}],{duration:660,easing:'ease-out'}).onfinish=()=>el.remove()}}
 async function motion(){
  let l=g.last,k=g.win!=null?(team(g.win)===team(g.me)?'win':'lose'):l.hits.some(i=>i>>2===g.me)?'hit':l.hits.length?'catch':!l.steps.length?'pass':l.steps.some(a=>g.p[a.i]>=64&&l.old[a.i]<64)?'safe':l.c===11?'swap':l.steps.length>1?'split':l.steps[0].d===0?'out':'card'
- mood=facesFor[k]||0;speech=lines[k][g.v%lines[k].length];say(k)
+ mood=facesFor[k]||0;speech=lines[k][g.v%lines[k].length];if(!low&&l.hits.length){fx('card');setTimeout(()=>say(k),($('c'+sel)?210:0)+280+Math.max(0,...l.steps.map(a=>a.path.length))*42)}else say(k)
  if(low){trail=[];sel=-1;return render()}
- let card=$('c'+sel)||document.querySelector('.speak')
+ document.querySelectorAll('.guide button,.cards button').forEach(b=>b.disabled=true);let card=$('c'+sel)
  if(card&&card.offsetWidth)await card.animate([{},{transform:'translateY(-30px) rotate(-9deg) scale(1.14)',filter:'brightness(1.35)'},{opacity:0,transform:'translateY(-55px) scale(.75)'}],{duration:210,easing:'ease-in-out'}).finished
  $('board').innerHTML=board(l.old)
- await Promise.all(l.steps.map(async a=>{
+ let steps=Math.max(0,...l.steps.map(a=>a.path.length));for(let j=0;j<steps;j++)fx('step',j*(.042+.28/steps));await Promise.all(l.steps.map(async a=>{
  let el=$('b'+a.i);el.style.zIndex=4
  let frames=[l.old[a.i],...a.path].map((v,j)=>{let [x,y]=coord(a.i,v);return {left:x+'%',top:y+'%',filter:'drop-shadow(0 0 9px '+colors[a.i>>2]+')',scale:j?'1.3':'1'}})
  await el.animate(frames,{duration:280+a.path.length*42,easing:'cubic-bezier(.28,.05,.2,1)',fill:'forwards'}).finished
  }))
- trail=[];sel=-1;render();for(let a of l.steps)burst(a.i)
+ if(l.hits.length){impact(l);await new Promise(done=>setTimeout(done,220))}trail=[];sel=-1;render();for(let a of l.steps)burst(a.i)
 }
 async function send(act,slot){
  if(act==='get'&&polling)return;if(busy){if(act!=='get')notice('잠시만 기다려 주세요');return}
@@ -1342,7 +1433,7 @@ async function send(act,slot){
  if(act==='leave'){delete sessionStorage.room;home();return}
  if(g&&g.v===x.v&&act==='get')return
  let animate=g?.p&&x.last&&x.last.turn!==g.last?.turn
- g=x;sessionStorage.room=x.code;sessionStorage.nick=name
+ g=x;sceneChange(original,x);sessionStorage.room=x.code;sessionStorage.nick=name
  schedule();if(animate){busy=true;await motion()}
  sel=-1;index=0;if(!animate){trail=[];if(!x.last){mood=0;emoteNow=null}if(!x.last)speech="첫 수는 출발 카드로!";render()}
  }catch(e){notice('연결 확인 중 · 자동 재시도합니다')}finally{if(act==='get')polling=false;if(act!=='get'||original!==g)busy=false}
