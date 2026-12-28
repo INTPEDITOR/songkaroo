@@ -98,6 +98,7 @@ page=page.replace('앞으로 10칸','10칸 전진 또는 다음 사람 카드 �
 .replace('perkChoice=g.opts[k][0].perk??-1','perkChoice=g.opts[k].find(m=>m.burn==null)?.perk??-1')
 .replace('if(!careful&&stage().final','if(!careful&&stage().final')
 page=page.replace('</style>',()=>fs.readFileSync('atelier.css','utf8')+'</style>')
+page=page.replace(/^ let paths=steps\.map.*polyline.*$/m," let paths=swap?'':steps.map(a=>roadLines(a,g.p[a.i])).join('')").replace('<svg viewBox="0 0 100 100" style="position:absolute;inset:0;pointer-events:none;z-index:3">','<svg class="chosenRoute" viewBox="0 0 100 100" style="position:absolute;inset:0;pointer-events:none;z-index:3">')
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
 

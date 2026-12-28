@@ -346,6 +346,8 @@ dialog::backdrop{background:#031f35a3;backdrop-filter:blur(4px)}
 button:hover .roomCode span:first-child{display:none}
 button:hover .roomCode span[hidden]{display:inline}
 }
+
+.board :is(.hoverPath,.chosenRoute) line{stroke:#087969;stroke-width:.68;stroke-dasharray:1 .65;animation:flow 1s linear infinite}.board .chosenRoute{width:100%;height:100%}
 </style><header><strong>♧ 송카루</strong><div><button id=account onclick="records()">내 기록</button> <button onclick="help()">규칙 보기</button> <button onclick="settings()">⚙ 설정</button></div></header><main id="app"></main><dialog id="modal"></dialog><div id="note" role=status></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>const tiers=['실버','골드','프리즘']
 const gifts=[
@@ -1703,6 +1705,18 @@ function render(){
  boardControls()
 }
 
+function roadLines(a,start){
+ if(!a.d||a.stay||start<0)return ''
+ let v=start,lines=''
+ for(let t of a.path){
+  let linked=v<76&&t<76&&(Math.abs(v-t)===1||Math.abs(v-t)===75)
+  if(!linked&&!(v===74&&t===76)&&!(v>=76&&t===v+1&&t<=79))return ''
+  let [x,y]=coord(a.i,v),[u,w]=coord(a.i,t)
+  lines+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+w+'" stroke-linecap="round"/>'
+  v=t
+ }
+ return lines
+}
 
 
 let trail=[]
@@ -1721,9 +1735,9 @@ function overlay(){
  let {items,ball,final,f,z,swap}=stage()
  if(!f)return ''
  let steps=final?final.steps:swap?[]:f.m.steps.slice(0,z>>1)
- let paths=steps.map(a=>'<polyline points="'+[g.p[a.i],...a.path].map(v=>coord(a.i,v).join(',')).join(' ')+'" fill="none" stroke="#087e76" stroke-width=".85" stroke-dasharray="1.4 .6" stroke-linecap="round"/>').join('')
+ let paths=swap?'':steps.map(a=>roadLines(a,g.p[a.i])).join('')
  let ghosts=steps.map(a=>'<span class=ghost style="'+xy(coord(a.i,a.path.at(-1)))+'background:'+colors[a.i>>2]+'">'+marks[a.i>>2]+'</span>').join('')
- return '<svg viewBox="0 0 100 100" style="position:absolute;inset:0;pointer-events:none;z-index:3">'+paths+'</svg>'+ghosts+items.map((x,j)=>'<button tabindex="-1" aria-label="'+x.label+'" class="point '+(ball?'piece':'')+'" style="'+xy(x.pt)+'" onclick="selectStep('+x.v+')">'+(ball?marks[x.i>>2]:j+1)+'</button>').join('')+(z&&!final?'<span class=chosen style="'+xy(coord(trail[z>2?2:0],g.p[trail[z>2?2:0]]))+'"></span>':'')
+ return '<svg class="chosenRoute" viewBox="0 0 100 100" style="position:absolute;inset:0;pointer-events:none;z-index:3">'+paths+'</svg>'+ghosts+items.map((x,j)=>'<button tabindex="-1" aria-label="'+x.label+'" class="point '+(ball?'piece':'')+'" style="'+xy(x.pt)+'" onclick="selectStep('+x.v+')">'+(ball?marks[x.i>>2]:j+1)+'</button>').join('')+(z&&!final?'<span class=chosen style="'+xy(coord(trail[z>2?2:0],g.p[trail[z>2?2:0]]))+'"></span>':'')
 }
 let careful=localStorage.confirmMoves==='yes'
 function quickHint(s){
@@ -1791,8 +1805,8 @@ function boardControls(){
     el.setAttribute('aria-label',item.label+' · '+(a.stay?'정지':!a.d?'출발':a.d+'칸'))
     const preview=()=>{
      board.querySelector('.hoverPath')?.remove()
-     let points=[g.p[a.i],...a.path].map(v=>coord(a.i,v).join(',')).join(' ')
-     board.insertAdjacentHTML('beforeend','<svg class="hoverPath" viewBox="0 0 100 100"><polyline points="'+points+'" fill="none" stroke="#ffdd82" stroke-dasharray="1 .65" stroke-width=".7"/><circle cx="'+coord(a.i,a.path.at(-1))[0]+'" cy="'+coord(a.i,a.path.at(-1))[1]+'" r="1.85" stroke="#fff" stroke-width=".35" fill="#ffae32"/></svg>')
+     let points=roadLines(a,g.p[a.i])
+     board.insertAdjacentHTML('beforeend','<svg class="hoverPath" viewBox="0 0 100 100">'+points+'<circle cx="'+coord(a.i,a.path.at(-1))[0]+'" cy="'+coord(a.i,a.path.at(-1))[1]+'" r="1.85" stroke="#fff" stroke-width=".35" fill="#ffae32"/></svg>')
     }
     el.onpointermove=e=>{if(e.pointerType!=='touch'&&!board.querySelector('.hoverPath'))preview()}
     el.onfocus=()=>{if(!movingFocus&&el.matches(':focus-visible'))preview()}
@@ -1802,8 +1816,8 @@ function boardControls(){
    el.textContent=item.a.stay?'●':item.a.d===0?'★':item.a.d
    const showRoute=()=>{
     board.querySelector('.hoverPath')?.remove()
-    let points=[g.p[item.i],...item.a.path].map(v=>coord(item.i,v).join(',')).join(' ')
-    board.insertAdjacentHTML('beforeend','<svg class="hoverPath" viewBox="0 0 100 100"><polyline points="'+points+'" fill="none" stroke="#ffdd82" stroke-dasharray="1 .65" stroke-width=".7"/></svg>')
+    let points=roadLines(item.a,g.p[item.i])
+    board.insertAdjacentHTML('beforeend','<svg class="hoverPath" viewBox="0 0 100 100">'+points+'</svg>')
    }
    el.onpointermove=e=>{if(e.pointerType!=='touch'&&!board.querySelector('.hoverPath'))showRoute()}
    el.onfocus=()=>{if(!movingFocus&&el.matches(':focus-visible'))showRoute()}

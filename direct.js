@@ -64,8 +64,8 @@ function boardControls(){
     el.setAttribute('aria-label',item.label+' · '+(a.stay?'정지':!a.d?'출발':a.d+'칸'))
     const preview=()=>{
      board.querySelector('.hoverPath')?.remove()
-     let points=[g.p[a.i],...a.path].map(v=>coord(a.i,v).join(',')).join(' ')
-     board.insertAdjacentHTML('beforeend','<svg class="hoverPath" viewBox="0 0 100 100"><polyline points="'+points+'" fill="none" stroke="#ffdd82" stroke-dasharray="1 .65" stroke-width=".7"/><circle cx="'+coord(a.i,a.path.at(-1))[0]+'" cy="'+coord(a.i,a.path.at(-1))[1]+'" r="1.85" stroke="#fff" stroke-width=".35" fill="#ffae32"/></svg>')
+     let points=roadLines(a,g.p[a.i])
+     board.insertAdjacentHTML('beforeend','<svg class="hoverPath" viewBox="0 0 100 100">'+points+'<circle cx="'+coord(a.i,a.path.at(-1))[0]+'" cy="'+coord(a.i,a.path.at(-1))[1]+'" r="1.85" stroke="#fff" stroke-width=".35" fill="#ffae32"/></svg>')
     }
     el.onpointermove=e=>{if(e.pointerType!=='touch'&&!board.querySelector('.hoverPath'))preview()}
     el.onfocus=()=>{if(!movingFocus&&el.matches(':focus-visible'))preview()}
@@ -75,8 +75,8 @@ function boardControls(){
    el.textContent=item.a.stay?'●':item.a.d===0?'★':item.a.d
    const showRoute=()=>{
     board.querySelector('.hoverPath')?.remove()
-    let points=[g.p[item.i],...item.a.path].map(v=>coord(item.i,v).join(',')).join(' ')
-    board.insertAdjacentHTML('beforeend','<svg class="hoverPath" viewBox="0 0 100 100"><polyline points="'+points+'" fill="none" stroke="#ffdd82" stroke-dasharray="1 .65" stroke-width=".7"/></svg>')
+    let points=roadLines(item.a,g.p[item.i])
+    board.insertAdjacentHTML('beforeend','<svg class="hoverPath" viewBox="0 0 100 100">'+points+'</svg>')
    }
    el.onpointermove=e=>{if(e.pointerType!=='touch'&&!board.querySelector('.hoverPath'))showRoute()}
    el.onfocus=()=>{if(!movingFocus&&el.matches(':focus-visible'))showRoute()}

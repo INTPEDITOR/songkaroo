@@ -67,3 +67,5 @@ dialog::backdrop{background:#031f35a3;backdrop-filter:blur(4px)}
 button:hover .roomCode span:first-child{display:none}
 button:hover .roomCode span[hidden]{display:inline}
 }
+
+.board :is(.hoverPath,.chosenRoute) line{stroke:#087969;stroke-width:.68;stroke-dasharray:1 .65;animation:flow 1s linear infinite}.board .chosenRoute{width:100%;height:100%}

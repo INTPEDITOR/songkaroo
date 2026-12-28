@@ -109,3 +109,15 @@ function render(){
  boardControls()
 }
 
+function roadLines(a,start){
+ if(!a.d||a.stay||start<0)return ''
+ let v=start,lines=''
+ for(let t of a.path){
+  let linked=v<76&&t<76&&(Math.abs(v-t)===1||Math.abs(v-t)===75)
+  if(!linked&&!(v===74&&t===76)&&!(v>=76&&t===v+1&&t<=79))return ''
+  let [x,y]=coord(a.i,v),[u,w]=coord(a.i,t)
+  lines+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+w+'" stroke-linecap="round"/>'
+  v=t
+ }
+ return lines
+}
