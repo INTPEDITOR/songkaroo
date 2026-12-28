@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><link rel="preload" as="image" href="title.png"><meta name=viewport content="width=device-width,initial-scale=1"><title>송카루</title>
+<!doctype html><html lang=ko><meta charset=utf-8><link rel="preload" as="image" href="mint-dealer.png"><link rel="preload" as="image" href="title.png"><meta name=viewport content="width=device-width,initial-scale=1"><title>송카루</title>
 
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"><style>
@@ -586,14 +586,6 @@ body .lobby.enter{animation:none;position:relative;min-height:calc(100dvh - 68px
 .poster{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 29% 44%,#fffff7 0%,#e4faf1 32%,transparent 68%),linear-gradient(140deg,#a4e7d7,#c6eee9 60%,#d6dff5)}
 .rays{position:absolute;left:29%;top:49%;width:92vmax;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#ffffff52 0deg 9deg,transparent 9deg 30deg);mask-image:radial-gradient(circle,#000 12%,transparent 67%)}
 .sprite{position:absolute;left:-1vw;bottom:-12%;width:min(66vw,calc(100vw - 408px),111dvh);transform-origin:50% 90%;animation:breathePop 4.5s ease-in-out infinite}
-.sprite svg{display:block;width:100%;overflow:visible}
-.sprite .orb,.sprite .tw{transform-box:fill-box;transform-origin:center}
-.sprite .orb{animation:tossPop 3.3s cubic-bezier(.44,0,.46,1) infinite}
-.sprite .tw{animation:starPop 3s ease-in-out infinite}
-.sprite .second{animation-delay:-1.4s}
-@keyframes breathePop{0%,100%{transform:rotate(-.7deg)}50%{transform:translateY(-.8%) rotate(.8deg)}}
-@keyframes starPop{0%,100%{transform:rotate(-9deg) scale(.8)}50%{transform:rotate(12deg) scale(1.14)}}
-@keyframes tossPop{0%,100%{transform:translateY(10px)}45%{transform:translateY(-75px) rotate(23deg)}}
 body .lobby.enter .panel h1{transform:none;font-size:0;line-height:0;margin:0 auto;display:block;width:min(90%,310px)}
 .lobby.enter h1 img{width:100%;display:block;height:auto}
 .lobby.enter .panel{margin:0;max-width:100%;box-shadow:6px 7px #10162b}
@@ -676,19 +668,6 @@ body :is(button,h1,h2,h3,.chair b,.turnTitle strong),body.game .side .cards butt
 @media(min-width:821px) and (aspect-ratio>1/1){.sprite{bottom:clamp(-12dvh,calc(94dvh - 66vw),0px)}}
 
 
-.poster .sprite{animation:none}
-.poster .sprite svg{visibility:hidden}
-.poster.artReady .sprite svg{visibility:visible;animation:dealIn .42s ease-out both}
-@keyframes dealIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.sprite .orb{animation:floatGlass 4s ease-in-out infinite}
-.sprite .cast{transform-box:fill-box;transform-origin:center;animation:palmShade 4s ease-in-out infinite}
-.sprite .suitSpin{transform-box:fill-box;transform-origin:center;animation:turnSuit 8s ease-in-out infinite}
-@keyframes floatGlass{0%,100%{transform:translate(-3px,31px)}50%{transform:translate(3px,-42px)}}
-@keyframes palmShade{0%,100%{opacity:.27;scale:1}50%{opacity:.07;scale:.54}}
-@keyframes turnSuit{0%,28%,70%,100%{transform:scaleX(1)}49%,86%{transform:scaleX(.08)}}
-.sprite .tw{animation:gleam 4s ease-in-out infinite}
-.sprite .tw.second{animation-delay:-2s}
-@keyframes gleam{0%,100%{opacity:.35;transform:scale(.6)}48%{opacity:1;transform:scale(1.08)}}
 body .lobby.enter .panel{background:#fffefa;border:3px solid #152338;border-radius:25px;box-shadow:0 7px 0 #142136,0 22px 40px #15334924}
 body .lobby.enter .panel .tag{display:none}
 body .lobby.enter .panel button{filter:none;text-shadow:none;transition:background-color .16s,box-shadow .16s,translate .16s;transform:none;border-radius:13px}
@@ -746,6 +725,25 @@ body.game .play .side .cards .discard button.on{background:#ffda67}
 body.game .play .side .cards .discard b{font-size:clamp(12px,3.6vw,16px);color:white}
 body.game .play .side .cards:has(.discard) .card.selected{transform:none}
 @media(min-width:901px){body.game .play .arena{margin-bottom:calc(var(--size)*.035 + 61px)}}
+
+
+html:has(.lobby,.game .play),body:has(.lobby),body.game{margin:0;overflow:hidden;overscroll-behavior:none;height:100dvh}
+body:has(.lobby.enter) header{position:fixed;inset:0 0 auto;height:56px;z-index:10}
+body .lobby.enter,body .lobby.room{height:100dvh;min-height:0;box-sizing:border-box;align-items:center;padding-block:14px}
+body .lobby.enter .poster{position:fixed;inset:0}
+body .lobby.enter .sprite{animation:none;width:min(62vw,calc(99vw - 415px),104dvh);bottom:-6dvh;left:0}
+body .sprite img{display:block;width:100%;height:auto}
+body .lobby.enter .panel{margin-top:32px}
+body .lobby.enter .panel h1 img{aspect-ratio:3/1;object-fit:contain}
+body.game #app{height:100dvh;display:grid;align-items:center;grid-template-rows:minmax(0,1fr);padding:0;margin:0}
+body.game .play{padding-block:clamp(14px,2.5dvh,32px) 10px;box-sizing:border-box;height:auto;min-height:0;scale:var(--stageScale,1);transform-origin:center}
+@media(min-width:901px){body.game .play{--size:min(calc(100vw - 388px),max(320px,calc(96dvh - 250px)),780px)}body.game .play .side .tools{top:clamp(14px,2.5dvh,32px)}}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+body .lobby.enter{padding:0 8px 12px;align-items:end;justify-items:center}
+body .lobby.enter .panel{margin:0;gap:7px;padding:14px 18px}
+body .lobby.enter .sprite{top:6px;bottom:auto;left:50%;translate:-50% 0;width:min(100vw,61dvh)}
+body .lobby.enter .panel h1{width:min(53%,205px)}
+}
 
 </style><header><div><button onclick="settings()">⚙ 설정</button></div></header><main id="app"></main><dialog id="modal"></dialog><div id="note" role=status></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>const tiers=['실버','골드','프리즘']
@@ -1949,39 +1947,23 @@ document.addEventListener('change',e=>{
 
 
 
-function revealDealer(){
- const stage=document.querySelector('.poster:not(.artReady)')
- if(!stage)return
- stage.classList.add('artReady')
- const parts=Object.fromEntries([...stage.querySelectorAll('[data-part]')].map(el=>[el.dataset.part,el]))
- const set=(key,value)=>parts[key].setAttribute('transform',value)
- let prev=-1,start=performance.now()
- function tick(now){
-  if(!stage.isConnected)return
-  const low=document.body.classList.contains('low')||matchMedia('(prefers-reduced-motion: reduce)').matches
-  const frame=low?0:Math.floor((now-start)*24/1000)%96
-  if(frame!==prev){
-   prev=frame
-   const t=Math.max(0,Math.min(1,(frame-21)/30)),arc=4*t*(1-t),wave=Math.sin(frame*Math.PI/48)
-   const pulse=(n,w)=>Math.exp(-(((frame-n)/w)**2))
-   const lift=6*pulse(17,3)-6*pulse(24,4)+6*pulse(53,3)
-   const angle=lift*Math.PI/180
-   set('arm','rotate('+lift+' 541 597)')
-   set('ball','translate('+(541+99*Math.cos(angle)+250*Math.sin(angle)+14*Math.sin(2*Math.PI*t))+' '+(597+99*Math.sin(angle)-250*Math.cos(angle)-206*arc)+')')
-   parts.shadow.setAttribute('opacity',.28*(1-arc))
-   set('head','rotate('+(wave-4*arc)+' 386 395)')
-   set('fan','rotate('+(-3*arc+wave*1.3)+' 193 588)')
-   set('left','rotate('+(3*wave+8*pulse(43,10))+' 0 0)')
-   set('right','rotate('+(-2*wave+7*pulse(42,10))+' 0 0)')
-   const close=Math.max(0,Math.min(1,(6-Math.abs(frame-36))/3))
-   set('eyes','translate(0 '+(211*close)+') scale(1 '+(1-close)+')')
-   parts.lashes.setAttribute('opacity',close===1?1:0)
-   parts.smile.setAttribute('d','M346 306Q368 '+(326-17*arc)+' 391 304Q370 '+(324+39*arc)+' 346 306Z')
-  }
-  requestAnimationFrame(tick)
- }
- tick(start)
+function fitScreen(){
+ const scene=document.querySelector('.lobby.enter,.lobby.room,.game .play')
+ if(!scene)return
+ const target=scene.querySelector(':scope > .panel')||scene
+ const home=scene.classList.contains('enter')
+ const room=scene.classList.contains('room')
+ const narrow=home&&matchMedia('(max-width:820px),(max-aspect-ratio:1/1)').matches
+ const available=innerHeight-(home?(narrow?Math.min(innerHeight*.335,innerWidth*.68):66):room?30:5)
+ const ratio=Math.min(1,available/Math.max(1,target.offsetHeight),innerWidth/Math.max(1,target.offsetWidth))
+ const zoom=String(Math.max(.25,Math.floor(ratio*1000)/1000))
+ if(!room&&!home){target.style.setProperty('--stageScale',zoom);return} if(target.style.zoom!==zoom)target.style.zoom=zoom
 }
+let fitFrame
+function scheduleFit(){cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitScreen)}
+window.addEventListener('resize',scheduleFit)
+document.addEventListener('load',scheduleFit,true)
+document.fonts.addEventListener('loadingdone',scheduleFit)
 function earnedCards(i){
  if(!g.aug||!g.picks?.[i]?.length)return ''
  return '<aside class="earned">'+[...new Set([...g.picks[i],...g.effects[i]])].map(id=>{
@@ -2009,15 +1991,15 @@ document.addEventListener('pointerdown',e=>{if(!tipOwner?.contains(e.target))hid
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideEarned()})
 window.addEventListener('resize',hideEarned)
 window.addEventListener('scroll',hideEarned,true)
-new MutationObserver(()=>{if(tipOwner&&!tipOwner.isConnected)hideEarned();revealDealer()}).observe(document.body,{childList:true,subtree:true})
-revealDealer()
+new MutationObserver(()=>{if(tipOwner&&!tipOwner.isConnected)hideEarned();scheduleFit()}).observe(document.body,{childList:true,subtree:true})
+scheduleFit()
 
 function discardHand(markup,hint){
  const end=markup.lastIndexOf('</div>')
  return end<0?markup:markup.slice(0,end)+hint+markup.slice(end)
 }
 
-function home(){g=null;augMode=false;document.body.classList.remove('game');app.innerHTML='<div class="lobby enter"><div class="poster" aria-hidden="true"><div class="rays"></div><div class="sprite"><svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="silk" x2="0" y2="1"><stop stop-color="#fffaff"/><stop offset=".64" stop-color="#efe5fe"/><stop offset="1" stop-color="#83ffda"/></linearGradient><radialGradient id="gem" cx=".32" cy=".22" r=".82"><stop stop-color="#ffeaff"/><stop offset=".3" stop-color="#d387fb"/><stop offset=".8" stop-color="#6729a5"/><stop offset="1" stop-color="#381466"/></radialGradient><g id="lock"><path fill="url(#silk)" d="M0 0Q-46 39 -74 130C-116 248 -279 304 -193 470L-184 415Q-170 523 -58 536L-91 486Q46 511 91 410Q-5 439 12 355C35 245 119 115 35 1Z"/><path fill="#c9b5ef" stroke="none" d="M29 19Q90 101 42 201Q48 109 0 75Z"/><path fill="#6bf2cf" stroke="none" d="M-179 401Q-163 464 -91 505L-123 459L-54 478Q-115 439 -137 382L-141 429Z"/><path fill="#48ebbd" d="M-16 16Q3 -7 46 14L52 -10Q22 -33 -12 -12Z"/></g><g id="card"><rect x="-40" y="-121" width="80" height="130" rx="8" fill="white"/><path fill="#ede5fa" stroke="none" d="M-36 -51L36 -76V-2H-36Z"/></g><g id="eye"><path fill="#fff" d="M-12 0H127L111 53H22Z"/><path fill="currentColor" d="M54 0H109L102 52H65Q45 33 54 0Z"/><path stroke="none" fill="#fff" d="M79 10Q90 8 90 31Q77 36 79 10"/><path d="M4 6L-24 -15H137L128 6Z" fill="#0c0915" stroke="none"/></g></defs><g fill="#ffe6e5" stroke="#100c1b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(249 321) scale(.88 .76)"><use data-part="left" href="#lock"/></g><g transform="translate(485 310) scale(-.86 .76)"><use data-part="right" href="#lock"/></g><path fill="#211e32" d="M232 819L319 623L460 630L552 821"/><path fill="#464061" stroke="none" d="M263 798L324 669L343 679L317 798ZM445 690L464 679L516 799H490Z"/><path d="M358 330L348 410L431 443L405 327Z" fill="#ecabbc"/><path fill="white" d="M301 416L203 446L178 527L285 561L326 509L430 524L514 569L561 481L463 419L415 399L374 423L340 394Z"/><path fill="#231f32" d="M301 415L338 405L424 512L423 401L466 422L495 527L459 626L484 684L416 751L384 704L334 755L278 683L310 620L271 526Z"/><path fill="#484360" d="M318 418L343 479L316 485L426 557L339 411ZM440 418L466 466L446 471L425 552Z"/><path stroke="#6affcf" fill="none" d="M323 493L424 560M285 681L332 735L382 684L416 730L474 682"/><path fill="white" d="M340 382L386 406L420 383L439 448L388 421L369 455Z"/><path fill="#66f9ce" d="M378 422L388 410L412 424L407 446L431 488L424 530L389 456L394 441Z"/><g fill="#56facc"><circle cx="421" cy="591" r="11"/><circle cx="406" cy="649" r="11"/></g><path d="M222 534L251 551L227 611L183 622L143 535L182 520L207 557Z"/><path d="M491 546L522 507L545 561L523 633L474 588"/><g data-part="head"><g transform="rotate(-10 365 224)"><path d="M154 209Q120 49 331 27Q543 20 549 211L502 328L402 378L268 345Z"/><path fill="#efb5c1" stroke="none" d="M212 276L264 303L283 344L239 312ZM453 301L504 272L493 319Z"/><g data-part="eyes"><use href="#eye" x="225" y="211" color="#b64df6"/><use href="#eye" transform="translate(405 211) scale(.83 1)" color="#02e1cf"/></g><path data-part="lashes" d="M246 241Q301 212 345 240M406 241Q452 211 501 240" stroke-width="12" fill="none" opacity="0"/><g fill="#110d1b" stroke="none"><circle cx="463" cy="283" r="5"/><circle cx="480" cy="283" r="5"/></g><path data-part="smile" d="M346 306Q368 326 391 304Q370 324 346 306Z" fill="#ff89aa" stroke-width="5"/><path fill="#faf4ff" d="M144 275Q95 219 158 117C261 -51 508 -9 553 161L569 245L501 287L511 204L479 204L452 113L463 204H376L367 161L362 204H252L223 115L232 205L199 206L247 299Z"/><path fill="#d8bdf7" stroke="none" d="M150 215Q163 77 322 40L285 63L408 34Q227 81 191 182L194 150ZM511 127L550 233L521 260L532 217Z"/><path fill="none" stroke-width="5" d="M328 201L310 85M413 192L396 105M254 177Q272 161 294 165M410 166Q427 156 447 165"/><path fill="#0e0919" stroke="none" d="M191 193H361L348 217H222ZM394 198L541 188L508 216H401Z"/></g></g><g data-part="fan"><path d="M185 620L126 487L174 467L220 580" stroke-width="7"/><g transform="translate(162 465)" stroke-width="5"><g transform="rotate(-49)"><use href="#card"/><path fill="#81c6ff" d="M0 -99Q-42 -62 -7 -66L-11 -55H11L6 -66Q43 -62 0 -99Z"/></g><g transform="rotate(-24)"><use href="#card"/><path fill="#bf89ff" d="M0 -101L19 -78L0 -53L-19 -78Z"/></g><use href="#card"/><path fill="#ff8db5" d="M0 -61C-53 -96 -14 -112 0 -93C15 -114 48 -92 0 -61Z"/><g transform="rotate(24)"><use href="#card"/><path fill="#6dfbd4" d="M-5 -69C-39 -55 -28 -94 -12 -87C-24 -116 24 -116 12 -87C31 -94 39 -53 5 -69L11 -56H-11Z"/></g></g><path fill="white" d="M116 489L96 455Q91 441 144 416Q176 411 164 432Q198 419 188 447Q208 449 187 466L169 478L187 501L124 522Z"/><path fill="none" stroke-width="5" d="M164 432L130 451M188 447L146 467"/></g><g data-part="arm"><path d="M494 611Q533 660 562 598L613 448L575 433L534 556"/><g data-part="hand"><path fill="white" d="M558 451L578 421Q554 369 580 343Q595 328 599 354L602 379Q637 353 695 346Q721 346 700 362L660 383Q767 358 748 388L681 410Q744 412 729 432L658 428L622 440L614 469Z"/><path fill="#e6d8f6" stroke="none" d="M572 446L584 428L608 438L610 459ZM598 400Q617 417 676 403L620 429Z"/><ellipse data-part="shadow" fill="#884baf" stroke="none" cx="640" cy="385" rx="26" ry="6"/></g></g><g data-part="ball"><circle fill="url(#gem)" r="36" stroke-width="5"/><ellipse fill="white" stroke="none" cx="-13" cy="-15" rx="10" ry="8"/><path fill="#dfa7ff" stroke="none" d="M-22 15Q5 30 27 -3Q19 34 -22 15"/></g></g></svg></div></div><section class="panel stack"><div class=tag>SONG MINT　✦　MARBLE CLUB</div><h1><img alt="송카루" src="title.png"></h1><label>닉네임<input id=nick maxlength=10 required autocomplete="nickname" placeholder="1~10자"></label><div class="row mode"><button class=on onclick="pick(2,this)">1 대 1</button><button onclick="pick(4,this)">2 대 2 팀전</button></div><div class="row mode variants"><button class=on onclick="setAug(false,this)">일반 모드</button><button onclick="setAug(true,this)">✦ 증강 모드</button></div><small id=explainMode></small><button class=primary onclick="send(\'create\')">방 만들기</button><div class=sep></div><div class=row><input id=code maxlength=6 placeholder="6자리 방 코드" style="text-transform:uppercase"><button class=join onclick="send(\'join\')">입장하기</button></div></section></div>';mode=2;$('nick').value=sessionStorage.nick||'';$('code').value=new URLSearchParams(location.search).get('room')||'';if(location.search)history.replaceState(null,'',location.pathname)}
+function home(){g=null;augMode=false;document.body.classList.remove('game');app.innerHTML='<div class="lobby enter"><div class="poster" aria-hidden="true"><div class="rays"></div><div class="sprite"><img width="1254" height="1254" src="mint-dealer.png" fetchpriority="high" alt=""></div></div><section class="panel stack"><div class=tag>SONG MINT　✦　MARBLE CLUB</div><h1><img alt="송카루" src="title.png"></h1><label>닉네임<input id=nick maxlength=10 required autocomplete="nickname" placeholder="1~10자"></label><div class="row mode"><button class=on onclick="pick(2,this)">1 대 1</button><button onclick="pick(4,this)">2 대 2 팀전</button></div><div class="row mode variants"><button class=on onclick="setAug(false,this)">일반 모드</button><button onclick="setAug(true,this)">✦ 증강 모드</button></div><small id=explainMode></small><button class=primary onclick="send(\'create\')">방 만들기</button><div class=sep></div><div class=row><input id=code maxlength=6 placeholder="6자리 방 코드" style="text-transform:uppercase"><button class=join onclick="send(\'join\')">입장하기</button></div></section></div>';mode=2;$('nick').value=sessionStorage.nick||'';$('code').value=new URLSearchParams(location.search).get('room')||'';if(location.search)history.replaceState(null,'',location.pathname)}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&['nick','code'].includes(e.target.id)&&!e.isComposing&&!modal.open){e.preventDefault();send($('code').value.trim()?'join':'create')}})
 function pick(n,e){mode=n;for(let b of e.parentNode.children)b.classList.toggle('on',b===e)}
 

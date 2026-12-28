@@ -12,39 +12,23 @@ document.addEventListener('change',e=>{
 
 
 
-function revealDealer(){
- const stage=document.querySelector('.poster:not(.artReady)')
- if(!stage)return
- stage.classList.add('artReady')
- const parts=Object.fromEntries([...stage.querySelectorAll('[data-part]')].map(el=>[el.dataset.part,el]))
- const set=(key,value)=>parts[key].setAttribute('transform',value)
- let prev=-1,start=performance.now()
- function tick(now){
-  if(!stage.isConnected)return
-  const low=document.body.classList.contains('low')||matchMedia('(prefers-reduced-motion: reduce)').matches
-  const frame=low?0:Math.floor((now-start)*24/1000)%96
-  if(frame!==prev){
-   prev=frame
-   const t=Math.max(0,Math.min(1,(frame-21)/30)),arc=4*t*(1-t),wave=Math.sin(frame*Math.PI/48)
-   const pulse=(n,w)=>Math.exp(-(((frame-n)/w)**2))
-   const lift=6*pulse(17,3)-6*pulse(24,4)+6*pulse(53,3)
-   const angle=lift*Math.PI/180
-   set('arm','rotate('+lift+' 541 597)')
-   set('ball','translate('+(541+99*Math.cos(angle)+250*Math.sin(angle)+14*Math.sin(2*Math.PI*t))+' '+(597+99*Math.sin(angle)-250*Math.cos(angle)-206*arc)+')')
-   parts.shadow.setAttribute('opacity',.28*(1-arc))
-   set('head','rotate('+(wave-4*arc)+' 386 395)')
-   set('fan','rotate('+(-3*arc+wave*1.3)+' 193 588)')
-   set('left','rotate('+(3*wave+8*pulse(43,10))+' 0 0)')
-   set('right','rotate('+(-2*wave+7*pulse(42,10))+' 0 0)')
-   const close=Math.max(0,Math.min(1,(6-Math.abs(frame-36))/3))
-   set('eyes','translate(0 '+(211*close)+') scale(1 '+(1-close)+')')
-   parts.lashes.setAttribute('opacity',close===1?1:0)
-   parts.smile.setAttribute('d','M346 306Q368 '+(326-17*arc)+' 391 304Q370 '+(324+39*arc)+' 346 306Z')
-  }
-  requestAnimationFrame(tick)
- }
- tick(start)
+function fitScreen(){
+ const scene=document.querySelector('.lobby.enter,.lobby.room,.game .play')
+ if(!scene)return
+ const target=scene.querySelector(':scope > .panel')||scene
+ const home=scene.classList.contains('enter')
+ const room=scene.classList.contains('room')
+ const narrow=home&&matchMedia('(max-width:820px),(max-aspect-ratio:1/1)').matches
+ const available=innerHeight-(home?(narrow?Math.min(innerHeight*.335,innerWidth*.68):66):room?30:5)
+ const ratio=Math.min(1,available/Math.max(1,target.offsetHeight),innerWidth/Math.max(1,target.offsetWidth))
+ const zoom=String(Math.max(.25,Math.floor(ratio*1000)/1000))
+ if(!room&&!home){target.style.setProperty('--stageScale',zoom);return} if(target.style.zoom!==zoom)target.style.zoom=zoom
 }
+let fitFrame
+function scheduleFit(){cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitScreen)}
+window.addEventListener('resize',scheduleFit)
+document.addEventListener('load',scheduleFit,true)
+document.fonts.addEventListener('loadingdone',scheduleFit)
 function earnedCards(i){
  if(!g.aug||!g.picks?.[i]?.length)return ''
  return '<aside class="earned">'+[...new Set([...g.picks[i],...g.effects[i]])].map(id=>{
@@ -72,8 +56,8 @@ document.addEventListener('pointerdown',e=>{if(!tipOwner?.contains(e.target))hid
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideEarned()})
 window.addEventListener('resize',hideEarned)
 window.addEventListener('scroll',hideEarned,true)
-new MutationObserver(()=>{if(tipOwner&&!tipOwner.isConnected)hideEarned();revealDealer()}).observe(document.body,{childList:true,subtree:true})
-revealDealer()
+new MutationObserver(()=>{if(tipOwner&&!tipOwner.isConnected)hideEarned();scheduleFit()}).observe(document.body,{childList:true,subtree:true})
+scheduleFit()
 
 function discardHand(markup,hint){
  const end=markup.lastIndexOf('</div>')
