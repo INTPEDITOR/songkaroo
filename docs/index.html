@@ -543,7 +543,42 @@ body:has(.lobby.enter):before{background-position:19% top;background-size:auto 4
 .lobby.enter{padding-top:29vh}
 }
 
-</style><header><strong>♧ 송카루</strong><div><button id=account onclick="records()">내 기록</button> <button onclick="help()">규칙 보기</button> <button onclick="settings()">⚙ 설정</button></div></header><main id="app"></main><dialog id="modal"></dialog><div id="note" role=status></div>
+
+body header,body.game header{justify-content:flex-end;background:none}
+body header button{font:18px Jua,sans-serif;color:white;background:#182540;border:2px solid #10172e;box-shadow:0 3px #10172e;padding:9px 17px}
+body:not(.game,.low):has(.lobby.enter):after{content:none;animation:none}
+.lobby.enter .panel:before{opacity:.026}
+.lobby.enter .panel{gap:13px;padding:26px 30px;width:min(440px,94vw)}
+.lobby.enter .panel h1{font:400 clamp(52px,5vw,72px)/1.15 Jua,sans-serif;letter-spacing:-.055em;margin:0 0 7px;transform:rotate(-3deg);text-shadow:2px 4px #10162b,4px 7px #5decca}
+.lobby.enter h1:after{font-size:.4em;vertical-align:middle;display:inline-block;transform-origin:center;animation:twinkle 3.5s ease-in-out infinite}
+@keyframes twinkle{0%,70%,100%{transform:scale(.95)}85%{transform:scale(1.15) rotate(12deg)}}
+.low .lobby.enter h1:after{animation:none}
+.lobby.enter .panel .tag{font:18px/1.15 Bangers,sans-serif;letter-spacing:.11em;color:#175968}
+.lobby.enter label,.lobby.enter input,.lobby.enter button,.lobby.room button{font:400 19px/1.28 Jua,sans-serif;letter-spacing:0}
+.lobby.enter .panel .primary{font-size:25px}
+.lobby.enter #explainMode{font:16px Jua,sans-serif}
+dialog:has(.mix){padding:24px 28px;width:min(460px,94vw)}
+dialog:has(.mix) h2{margin:0 0 12px;font:29px/1.5 Jua,sans-serif}
+dialog:has(.mix) button{font:18px Jua,sans-serif;border:2px solid #15203a;background:#fff;box-shadow:0 2px #15203a;border-radius:10px;min-height:42px;padding:8px 14px}
+dialog .mix label{font:400 20px/1.25 Jua,sans-serif;letter-spacing:0;color:#142b43;min-height:58px;padding:11px 0}
+dialog .mix input[type=checkbox]{width:26px;height:26px;margin:0;flex:none}
+dialog .mix input[type=range]{width:51%;min-width:0}
+dialog .mix>button{width:100%;margin:8px 0;background:#b1f7e4}
+.extraMenu{display:flex;gap:10px;margin-top:18px}.extraMenu button{flex:1}
+.game .arena .board{background:radial-gradient(#d8ac651f 1px,transparent 1.2px) 0 0/6px 6px,linear-gradient(132deg,#fff6d9 0 24%,#ffedbc 24% 78%,#ffe1a1 78%)}
+.game .arena .board .spot:not(.safe,.base,.nest){background:#ecc179;border:.28cqw solid #172340;box-shadow:inset 0 .57cqw #b37e54,0 .25cqw #fff}
+.game .arena .board .spot:is(.safe,.base,.nest){border:.27cqw solid #172340;box-shadow:inset 0 .42cqw #13254142}
+.game .arena .board .ball{outline:none;border:.3cqw solid #141e38;box-shadow:inset 0 -.56cqw #13234738,0 .31cqw #14213c;background:linear-gradient(155deg,color-mix(in srgb,var(--c),white 37%) 38%,var(--c) 39%);color:#16233c}
+.game .arena .board .ball.target{outline:.42cqw solid #ffb624}
+.game .arena .plinth{background:linear-gradient(90deg,#215577 30%,#37889c 30% 70%,#17445e 70%)}
+.game .arena .tableWrap:after{background:#131a32}
+.game .arena .board .seal b{font-size:clamp(16px,4.3cqw,34px);max-height:10cqw}
+.game .arena .board .seal :is(small,span){font:400 clamp(12px,2.8cqw,22px)/1.18 Jua,sans-serif;letter-spacing:0}
+.game .side .turnTitle strong,.game .side .guide b{font:400 17px Jua,sans-serif}
+.game .side .cards .card b{font-size:19px}
+@media(max-width:600px){.lobby.enter .panel{padding:19px 16px;gap:10px}.lobby.enter .panel .tag{font-size:16px}.lobby.enter .panel h1{font-size:51px}.lobby.enter label,.lobby.enter input,.lobby.enter button,dialog .mix label{font-size:17px}dialog:has(.mix){padding:18px}.game .side .cards .card b{font-size:16px}.game .arena .board .seal span{font-size:11px}}
+
+</style><header><div><button onclick="settings()">⚙ 설정</button></div></header><main id="app"></main><dialog id="modal"></dialog><div id="note" role=status></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>const tiers=['실버','골드','프리즘']
 const gifts=[
 ['보험 들어놨지','처음 잡히면 빈 출발점으로 귀환합니다.'],
@@ -1671,10 +1706,10 @@ function settings(){
  '<label>전체 소리<input type=checkbox '+(sound?'checked':'')+' onchange="sound=this.checked;localStorage.sound=sound?\'on\':\'off\';gardenSync()"></label>'+
  '<label>효과음 음량<input type=range min=0 max=1 step=.01 value="'+levelFx('fxVol')+'" oninput="localStorage.fxVol=this.value" onchange="fx(\'pick\')"></label>'+
  '<label>배경음악<input type=checkbox '+(garden.enabled?'checked':'')+' onchange="garden.enabled=this.checked;localStorage.gardenMusic=this.checked?\'on\':\'off\';gardenSync()"></label>'+
- '<button type=button onclick="document.getElementById(&quot;bgmFile&quot;).click()">'+(garden.track?'음원 교체':'음원 선택')+' · 이 탭에서만</button><input hidden id=bgmFile type=file accept="audio/*" onchange="loadSong(this.files[0])">'+
+ '<button type=button onclick="document.getElementById(&quot;bgmFile&quot;).click()">'+(garden.track?'음원 교체':'음원 선택')+'</button><input hidden id=bgmFile type=file accept="audio/*" onchange="loadSong(this.files[0])">'+
  '<label>음악 음량<input type=range min=0 max=1 step=.01 value="'+garden.volume+'" oninput="gardenVolume(this.value)"></label>'+
  '<label>이동 전 확인<input type=checkbox '+(careful?'checked':'')+' onchange="careful=this.checked;localStorage.confirmMoves=careful?\'yes\':\'no\'"></label>'+
- '<label>움직임 줄이기<input type=checkbox '+(low?'checked':'')+' onchange="low=this.checked;localStorage.low=low?\'yes\':\'no\';document.body.classList.toggle(\'low\',low)"></label></div>')
+ '<label>움직임 줄이기<input type=checkbox '+(low?'checked':'')+' onchange="low=this.checked;localStorage.low=low?\'yes\':\'no\';document.body.classList.toggle(\'low\',low)"></label><div class=extraMenu><button onclick="help()">규칙 보기</button><button onclick="records()">내 기록</button></div></div>')
 }
 let ctx
 function say(k){fx(k)}
@@ -1802,11 +1837,11 @@ function coord(i,v){
 function ornaments(){
  let out='<svg class="engraving" aria-hidden="true" viewBox="0 0 100 100"><defs><linearGradient id="rim" x2=".75" y2="1"><stop stop-color="#a5722c"/><stop offset=".35" stop-color="#fff1b8"/><stop offset=".74" stop-color="#ad7c36"/><stop offset="1" stop-color="#fff1bd"/></linearGradient></defs>'
  const edge='M31 1H69L99 31V69L69 99H31L1 69V31Z'
- out+='<path d="'+edge+'" fill="none" stroke="#11534f" stroke-width="2"/><path d="'+edge+'" fill="none" stroke="url(#rim)" stroke-width=".68"/>'
- out+='<circle cx="50" cy="50" r="19.1" fill="#15574e" stroke="url(#rim)" stroke-width=".7"/><circle cx="50" cy="50" r="18.4" fill="none" stroke="#fbdea0" stroke-width=".2"/>'
+ out+='<path d="'+edge+'" fill="none" stroke="#111b32" stroke-width="2.2"/><path d="'+edge+'" fill="none" stroke="#75edcd" stroke-width=".82"/>'
+ out+='<circle cx="50" cy="50" r="19.1" fill="#ffdf68" stroke="#12192c" stroke-width=".7"/><circle cx="50" cy="50" r="18.4" fill="none" stroke="#fbdea0" stroke-width=".2"/>'
  for(let w=0;w<4;w++){
  let live=ids(g.n).includes(w),c=live?colors[w]:'#e6cc96'
- out+='<g opacity="'+(live?1:.24)+'" transform="rotate('+w*90+' 50 50)"><circle cx="33.7" cy="89.6" r="5.95" stroke="url(#rim)" stroke-width=".52" fill="#18534d"/><rect x="47.55" y="73.35" width="4.9" height="17" rx="2.45" fill="'+c+'" stroke="#796237" stroke-width=".15"/><path d="M48.85 72.6L50 71.1L51.15 72.6Z" fill="#166357"/>'
+ out+='<g opacity="'+(live?1:.24)+'" transform="rotate('+w*90+' 50 50)"><circle cx="33.7" cy="89.6" r="5.95" stroke="#111a32" stroke-width=".6" fill="#244263"/><rect x="47.55" y="73.35" width="4.9" height="17" rx="2.45" fill="'+c+'" stroke="#796237" stroke-width=".15"/><path d="M48.85 72.6L50 71.1L51.15 72.6Z" fill="#166357"/>'
  if(!live)out+='<path d="M35 85L36 88.5L39.5 89.6L36 90.7L35 94L34 90.7L30.5 89.6L34 88.5Z" fill="#f7d999"/>'
  out+='</g>'
  }

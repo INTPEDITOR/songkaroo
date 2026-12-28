@@ -55,11 +55,11 @@ function coord(i,v){
 function ornaments(){
  let out='<svg class="engraving" aria-hidden="true" viewBox="0 0 100 100"><defs><linearGradient id="rim" x2=".75" y2="1"><stop stop-color="#a5722c"/><stop offset=".35" stop-color="#fff1b8"/><stop offset=".74" stop-color="#ad7c36"/><stop offset="1" stop-color="#fff1bd"/></linearGradient></defs>'
  const edge='M31 1H69L99 31V69L69 99H31L1 69V31Z'
- out+='<path d="'+edge+'" fill="none" stroke="#11534f" stroke-width="2"/><path d="'+edge+'" fill="none" stroke="url(#rim)" stroke-width=".68"/>'
- out+='<circle cx="50" cy="50" r="19.1" fill="#15574e" stroke="url(#rim)" stroke-width=".7"/><circle cx="50" cy="50" r="18.4" fill="none" stroke="#fbdea0" stroke-width=".2"/>'
+ out+='<path d="'+edge+'" fill="none" stroke="#111b32" stroke-width="2.2"/><path d="'+edge+'" fill="none" stroke="#75edcd" stroke-width=".82"/>'
+ out+='<circle cx="50" cy="50" r="19.1" fill="#ffdf68" stroke="#12192c" stroke-width=".7"/><circle cx="50" cy="50" r="18.4" fill="none" stroke="#fbdea0" stroke-width=".2"/>'
  for(let w=0;w<4;w++){
  let live=ids(g.n).includes(w),c=live?colors[w]:'#e6cc96'
- out+='<g opacity="'+(live?1:.24)+'" transform="rotate('+w*90+' 50 50)"><circle cx="33.7" cy="89.6" r="5.95" stroke="url(#rim)" stroke-width=".52" fill="#18534d"/><rect x="47.55" y="73.35" width="4.9" height="17" rx="2.45" fill="'+c+'" stroke="#796237" stroke-width=".15"/><path d="M48.85 72.6L50 71.1L51.15 72.6Z" fill="#166357"/>'
+ out+='<g opacity="'+(live?1:.24)+'" transform="rotate('+w*90+' 50 50)"><circle cx="33.7" cy="89.6" r="5.95" stroke="#111a32" stroke-width=".6" fill="#244263"/><rect x="47.55" y="73.35" width="4.9" height="17" rx="2.45" fill="'+c+'" stroke="#796237" stroke-width=".15"/><path d="M48.85 72.6L50 71.1L51.15 72.6Z" fill="#166357"/>'
  if(!live)out+='<path d="M35 85L36 88.5L39.5 89.6L36 90.7L35 94L34 90.7L30.5 89.6L34 88.5Z" fill="#f7d999"/>'
  out+='</g>'
  }

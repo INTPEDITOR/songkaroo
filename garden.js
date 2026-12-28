@@ -29,10 +29,10 @@ function settings(){
  '<label>전체 소리<input type=checkbox '+(sound?'checked':'')+' onchange="sound=this.checked;localStorage.sound=sound?\'on\':\'off\';gardenSync()"></label>'+
  '<label>효과음 음량<input type=range min=0 max=1 step=.01 value="'+levelFx('fxVol')+'" oninput="localStorage.fxVol=this.value" onchange="fx(\'pick\')"></label>'+
  '<label>배경음악<input type=checkbox '+(garden.enabled?'checked':'')+' onchange="garden.enabled=this.checked;localStorage.gardenMusic=this.checked?\'on\':\'off\';gardenSync()"></label>'+
- '<button type=button onclick="document.getElementById(&quot;bgmFile&quot;).click()">'+(garden.track?'음원 교체':'음원 선택')+' · 이 탭에서만</button><input hidden id=bgmFile type=file accept="audio/*" onchange="loadSong(this.files[0])">'+
+ '<button type=button onclick="document.getElementById(&quot;bgmFile&quot;).click()">'+(garden.track?'음원 교체':'음원 선택')+'</button><input hidden id=bgmFile type=file accept="audio/*" onchange="loadSong(this.files[0])">'+
  '<label>음악 음량<input type=range min=0 max=1 step=.01 value="'+garden.volume+'" oninput="gardenVolume(this.value)"></label>'+
  '<label>이동 전 확인<input type=checkbox '+(careful?'checked':'')+' onchange="careful=this.checked;localStorage.confirmMoves=careful?\'yes\':\'no\'"></label>'+
- '<label>움직임 줄이기<input type=checkbox '+(low?'checked':'')+' onchange="low=this.checked;localStorage.low=low?\'yes\':\'no\';document.body.classList.toggle(\'low\',low)"></label></div>')
+ '<label>움직임 줄이기<input type=checkbox '+(low?'checked':'')+' onchange="low=this.checked;localStorage.low=low?\'yes\':\'no\';document.body.classList.toggle(\'low\',low)"></label><div class=extraMenu><button onclick="help()">규칙 보기</button><button onclick="records()">내 기록</button></div></div>')
 }
 let ctx
 function say(k){fx(k)}
