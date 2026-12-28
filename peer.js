@@ -45,7 +45,17 @@ function serve(c){
  c.on('close',()=>clients.delete(c))
  c.on('error',()=>clients.delete(c))
  c.on('data',async msg=>{
- if(!ownerCode||!msg?.request)return
+ if(!ownerCode)return
+ if(Number.isInteger(msg?.react)&&c.bound&&g?.p){
+ if(Date.now()-(c.reacted||0)<1000)return
+ c.reacted=Date.now()
+ let row=JSON.parse(localStorage['table_'+ownerCode]||'null')
+ if(!row)return
+ const seat=JSON.parse(row.data).u.findIndex(u=>u?.id===c.bound)
+ if(seat>0)relayFace(seat,msg.react)
+ return
+ }
+ if(!msg?.request)return
  const x=msg.request
  if(x.code!==ownerCode||!['join','get','ready','leave','play'].includes(x.act)||typeof x.id!=='string'||!Number.isSafeInteger(msg.seq))return
  if(c.bound&&c.bound!==x.id)return
@@ -72,7 +82,7 @@ function connect(code,hosting){
  let c=wire=p.connect(key,{reliable:true,serialization:'json'})
  c.on('open',success);c.on('error',fail)
  c.on('close',()=>{if(wire===c){wire=null;statusText('방장 재연결 중…')}fail()})
- c.on('data',m=>{if(m?.refresh){if(!busy&&!polling)sync();return}pending.get(m?.seq)?.(m.value)})
+ c.on('data',m=>{if(m?.reaction&&Array.isArray(m.reaction)){displayFace(m.reaction[0],m.reaction[1]);return}if(m?.refresh){if(!busy&&!polling)sync();return}pending.get(m?.seq)?.(m.value)})
  })
  })
 }

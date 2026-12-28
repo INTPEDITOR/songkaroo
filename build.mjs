@@ -37,6 +37,16 @@ page=page.replace(/let profile=\{\}[\s\S]*? let all=profile.results/,`function r
  .replace("function pick(n,e)",`document.addEventListener('keydown',e=>{if(e.key==='Enter'&&['nick','code'].includes(e.target.id)&&!e.isComposing&&!modal.open){e.preventDefault();send($('code').value.trim()?'join':'create')}})
 function pick(n,e)`)
 page=page.replace('async function fetch(url,opts)','async function gameRequest(url,opts)').replace("await fetch('/',","await gameRequest('/',")
+
+page=page.replace('</style>',()=>fs.readFileSync('table.css','utf8')+'</style>')
+page=page.slice(0,page.indexOf('function board(p,m)'))+fs.readFileSync('table.js','utf8')+"\nlet speech='첫 수는 출발 카드로!'\n"+page.slice(page.indexOf('let trail=[]'))
+page=page.replace('speech=lines[k]',"mood=facesFor[k]||0;speech=lines[k]").replace("if(!x.last)speech=","if(!x.last){mood=0;emoteNow=null}if(!x.last)speech=")
+.replace("let card=$('c'+sel)||document.querySelector('.center')","let card=$('c'+sel)||document.querySelector('.speak')")
+.replace("if(card)await card.animate","if(card&&card.offsetWidth)await card.animate")
+.replace("let title=final?(!final.steps.length?'이동 가능한 카드가 없어요'", "let title=final?(!final.steps.length?'이동 불가 · 한 장 버리기'")
+.replace("desc[g.hand[sel]][1]+'<br>'+title","'<b>'+desc[g.hand[sel]][1]+'</b><span>'+title")
+.replace("title+left+'</div><div class=choices>'","title+left+'</span></div><div class=choices>'")
+
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
 
