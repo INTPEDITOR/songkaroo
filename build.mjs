@@ -112,7 +112,7 @@ page=page.replace('function home(){',()=>fs.readFileSync('front.js','utf8')+'\nf
 page=page.replace(/^function help\(\).*$/m,'').replace(/^function records\(\)\{[\s\S]*?^\}/m,'')
 page=page.replaceAll("url('pigtails.jpg')",'none').replaceAll("url('sd.png')","url('chibi.png')").replace(/url\('(?:mint|dealer|emo)\.jpg'\)/g,"url('bubbles.jpg')").replace(/ if\(result.win!=null&&result.summary\)\{[\s\S]*?(?= return Response.json\(result\))/,'')
 page=page.replace('family=Jua','family=Do+Hyeon').replaceAll('Jua', 'Do Hyeon')
-page=page.replace('<meta charset=utf-8>','<meta charset=utf-8><link rel="preload" as="image" href="mint-dealer.png"><link rel="preload" as="image" href="title.png">')
+page=page.replace('<meta charset=utf-8>','<meta charset=utf-8><link rel="preload" as="image" href="mint-fine.png"><link rel="preload" as="image" href="title.png">')
 .replace(/^ .*explainMode.*구슬이 도착할 때마다.*$/m,'')
 .replace(/function giftBook\(\)[\s\S]*?\+\(\(g.flags.length/, 'function giftRow(){if(!g.aug)return "";return ((g.flags.length')
 .replace(/(<div class=goals[^\n]*?)<\/div><\/div><\/div>/,"$1</div></div>'+earnedCards(i)+'</div>")

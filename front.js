@@ -19,7 +19,7 @@ function fitScreen(){
  const home=scene.matches('.lobby.enter')
  const room=scene.classList.contains('room')
  const narrow=home&&matchMedia('(max-width:820px),(max-aspect-ratio:1/1)').matches
- const available=innerHeight-(home?scene.querySelector('.mintSign').offsetHeight:0)-(home?(narrow?Math.min(innerHeight*.335,innerWidth*.68):66):room?30:5)
+ const available=innerHeight-(home?2*scene.querySelector('.mintSign').offsetHeight:0)-(home?(narrow?Math.min(innerHeight*.335,innerWidth*.68):32):room?30:5)
  let height=target.offsetHeight
  if(!room&&!home&&!target.querySelector('.side.special')){
   const board=target.querySelector('.arena'),hand=target.querySelector('.cards')
