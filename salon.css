@@ -9,7 +9,7 @@ body.game{background:radial-gradient(ellipse at 50% 36%,#318f9a,#175770 60%,#102
 .seat{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;color:white;background:linear-gradient(110deg,#112f49,#153e56ee);border:2px solid #ffffff56;border-radius:44px 14px 14px 44px;width:clamp(155px,16vw,210px);padding:5px 10px 5px 5px;box-shadow:0 5px #09233c80;text-align:left}
 .s0,.s1{right:96%}.s2,.s3{left:96%}.s1,.s2{top:12%}.s0,.s3{bottom:9%}
 .seat>div{min-width:0}.seat b,.seat small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}.seat small{font-size:12px;color:var(--c)}
-.portrait{width:38%;aspect-ratio:1;flex:none;border-radius:50%;background:url(crew.jpg) 0 0/300% 200%;border:2px solid var(--c)}
+.portrait{width:38%;aspect-ratio:1;flex:none;border-radius:50%;background:url(team.jpg) 0 0/300% 200%;border:2px solid var(--c)}
 .s1 .portrait{background-position:50% 0}.s2 .portrait{background-position:100% 0}.s3 .portrait{background-position:0 100%}
 .goals{display:flex;gap:4px;padding:4px 0}.goals i{width:9px;height:9px;border-radius:50%;border:1px solid var(--c);background:#071f33}.goals .in{background:var(--c);box-shadow:0 0 5px var(--c)}
 .lit{border-color:var(--c);background:linear-gradient(110deg,#12354b,#135e70);box-shadow:0 0 0 2px white,0 0 25px var(--c)}
@@ -46,7 +46,7 @@ body:not(.low) .enter .arena .ball{animation:land .36s ease-out}
 @keyframes land{from{translate:0 -16px;opacity:0}75%{translate:0 2px}}
 
 
-:root{--art:url('pop.jpg')}
+:root{--art:url('twins.jpg')}
 .game .seat .portrait{box-shadow:none;border:2px solid #11162a}
 .game .arena .seat,.game .side .card,.game .side .emoteLaunch,.lobby .panel,.lobby button,dialog,.reactionGrid button{border:2px solid #11162a;box-shadow:0 4px #11162a}
 .game .arena .lit{border-color:var(--c);box-shadow:0 0 0 2px #101833,0 0 0 5px var(--c),0 6px 16px #0b243daa}
@@ -69,7 +69,7 @@ body:not(.low) .enter .arena .ball{animation:land .36s ease-out}
 .game .side .tools #status{color:white}
 .game .side .giftbar{position:absolute;left:2vw;top:0;max-width:24vw;background:#153751;color:white}
 .game .side .buffline{font-size:12px}
-body .face:is(.dealer,.f0,.f1,.f2,.f3,.f4,.f5,.f6,.f7,.f8,.f9,.f10,.f11){background-image:url('express.jpg');background-size:400% 300%}
+body .face:is(.dealer,.f0,.f1,.f2,.f3,.f4,.f5,.f6,.f7,.f8,.f9,.f10,.f11){background-image:url('bubbles.jpg');background-size:400% 300%}
 body .face.f0{background-position:0% 0%}
 body .face.f1{background-position:33.333333333333336% 0%}
 body .face.f2{background-position:66.66666666666667% 0%}
@@ -82,7 +82,7 @@ body .face.f8{background-position:0% 100%}
 body .face.f9{background-position:33.333333333333336% 100%}
 body .face.f10{background-position:66.66666666666667% 100%}
 body .face.f11{background-position:100% 100%}
-body:is(.game,:has(.room)):before,.lobby:not(.room) .panel:before{background-image:url('mini.png')}
+body:is(.game,:has(.room)):before,.lobby:not(.room) .panel:before{background-image:url('chibi.png')}
 .lobby .panel,.lobby:not(.room) .panel,.room .panel,dialog{background:#f4fffd;border:3px solid #10162b;box-shadow:6px 7px #10162b;border-radius:22px 6px;color:#132039}
 .lobby .panel button{border-radius:10px}.lobby .panel .primary{background:#7bf5d2;color:#122135}
 .lobby .panel .on{background:#183553;color:white}
@@ -122,7 +122,7 @@ body:is(.game,:has(.room)):before,.lobby:not(.room) .panel:before{background-ima
 .game.low *{animation:none!important;transition:none!important}
 
 
-.champ{aspect-ratio:2;background:url(crew.jpg) 100% 100%/150% 200%}
+.champ{aspect-ratio:2;background:url(team.jpg) 100% 100%/150% 200%}
 body,body button,body input,body .game,body .seal,body h1,body h2,body strong,body b,body .card b,body .primary,body .tag,body .roomCode,body .turnTitle,body header strong,body .lobby h1{font-family:Bangers,Jua,"Noto Sans KR",sans-serif;letter-spacing:.025em;font-weight:400}
 body .roomCode{font-family:monospace;width:7ch}
 body.game{background:radial-gradient(#11172c30 1px,transparent 1.2px) 0 0/7px 7px,radial-gradient(ellipse at 50% 42%,#43b7b2,#21667e 65%,#163754)}
@@ -167,5 +167,29 @@ body .lobby .primary{font-size:23px}
 @media(max-width:900px){
 .game .arena .seat #expression[data-seat]{width:74px;left:0;--tip:16px}
 .game .arena .seat:is(.s2,.s3) #expression[data-seat]{left:auto;right:0;--tip:40px}
+}
+
+
+.lobby h1:before{display:none}
+.game .arena .seat b,.game .arena .seat small,.game .side .turnTitle strong,.game .side .card b,.game .side .card span,.game .side .guide b{font-weight:400;letter-spacing:0}
+.game .side .tools{z-index:8}
+.game .side .turnTitle{width:auto;max-width:fit-content}
+.game .side .cards .card:focus-visible,.game button:focus-visible{outline:3px solid #ffdf61;outline-offset:3px}
+@media(min-width:901px){
+.game .arena .s0,.game .arena .s1{right:101%}
+.game .arena .s2,.game .arena .s3{left:101%}
+.game .side:not(.special) .turnTitle{right:auto;left:calc(50% + var(--size)*.5 + 26px);max-width:fit-content;width:max-content}
+.game .side:not(.special) .guide{right:auto;left:calc(50% + var(--size)*.5 + 18px);max-height:32dvh;overflow:auto}
+.game .side .guide .row{justify-content:center}
+.game .side .giftbar{left:2vw;top:0;max-width:calc((100vw - var(--size))*.46);font-size:12px;padding:3px}
+.game .side .giftbar .tier{padding:1px 4px;font-size:12px}
+.game .side .cards:has(:nth-child(6)){max-width:75vw}
+}
+@media(max-width:900px){
+.game .side .turnTitle{position:static}
+}
+@media(max-width:610px){
+body:has(.lobby.enter):before{background-position:19% top;background-size:auto 46vh;background-repeat:no-repeat}
+.lobby.enter{padding-top:29vh}
 }
 
