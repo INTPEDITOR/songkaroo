@@ -3,8 +3,8 @@ import worker from './worker/index.js'
 const html=await (await worker.fetch(new Request('https://local/'))).text()
 const engine=fs.readFileSync('worker/index.js','utf8').split('const html=')[0].replace('export default','const worker=').replace('code,me,v:rev','code,me,matchId:s.game,summary:s.stats?.[me],v:rev')
 let page=html.replace('<script>',()=>'<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>'+engine+fs.readFileSync('peer.js','utf8'))
-.replace('<style>',`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"><style>`)
-.replace('</style>',`body{font-family:"Noto Sans KR",sans-serif;letter-spacing:-.025em}h1,h2,strong,.primary,.card b{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400}h1{font-size:clamp(52px,6vw,78px);color:#08695f;text-shadow:0 3px white,0 6px #a0ebd7;letter-spacing:-.045em}strong{font-size:25px}.primary{font-size:23px}.card b{font-size:28px}.card{font-weight:700}#status{font-size:13px;color:#12625a;text-align:center}.side{gap:9px}@media(max-width:600px){header button{padding:7px 8px}strong{font-size:18px;padding:5px 10px}.card b{font-size:20px}.card{font-size:12px}}</style>`)
+.replace('<style>',`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"><style>`)
+.replace('</style>',`body{font-family:"Noto Sans KR",sans-serif;letter-spacing:-.025em}h1,h2,strong,.primary,.card b{font-family:"Noto Sans KR",sans-serif;font-weight:800}h1{font-size:clamp(52px,6vw,78px);color:#08695f;text-shadow:0 3px white,0 6px #a0ebd7;letter-spacing:-.045em}strong{font-size:25px}button,input{font-family:inherit}button{font-weight:700}.primary{font-size:23px}.card b{font-size:28px}.card{font-weight:700}#status{font-size:13px;color:#12625a;text-align:center}.side{gap:9px}@media(max-width:600px){header button{padding:7px 8px}strong{font-size:18px;padding:5px 10px}.card b{font-size:20px}.card{font-size:12px}}</style>`)
 .replaceAll('localStorage.room','sessionStorage.room')
 .replace('let id=localStorage.player||(localStorage.player=', 'let id=sessionStorage.player||(sessionStorage.player=')
 .replace("location.origin+'/?room='","location.origin+location.pathname+'?room='")
@@ -39,4 +39,5 @@ function pick(n,e)`)
 page=page.replace('async function fetch(url,opts)','async function gameRequest(url,opts)').replace("await fetch('/',","await gameRequest('/',")
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
+
 
