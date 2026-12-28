@@ -125,6 +125,7 @@ page=page.replace('<meta charset=utf-8>','<meta charset=utf-8><link rel="preload
 if(!page.includes("'+earnedCards(i)+'")||page.includes('function giftBook'))throw Error('bad seat')
 page=page.replace('<div class=row><button class=mini onclick="invite()">','<div class="row roomActions"><button class=mini onclick="settings()">⚙ 설정</button><button class=mini onclick="invite()">')
 .replaceAll('무료 출발합니다','새 공을 무료로 놓습니다').replaceAll('무료 출발시킵니다','무료로 놓습니다').replaceAll('상대가 출발하면','상대가 새 공을 놓으면').replaceAll('출발한 말은','새로 놓은 공은').replaceAll('상대 출발 직후','상대가 새 공을 놓은 직후').replaceAll('먼저 출발 카드가 필요해요','새 공 놓기 카드가 필요해요').replaceAll("['출발 또는','13칸 쓸기']","['새 공 놓기','또는 13칸 쓸기']").replace(/출발(?!점)/g,'새 공 놓기')
+page=page.replace('actionBar()+hand(pass)+guideHtml','actionBar()+(pass?discardHand(hand(pass),discarding?guideHtml:\'<div class="discard turnTitle" role="status"><strong>버릴 카드를 선택하세요</strong></div>\'):hand(pass)+guideHtml)')
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
 

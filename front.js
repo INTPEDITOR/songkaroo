@@ -74,3 +74,8 @@ window.addEventListener('resize',hideEarned)
 window.addEventListener('scroll',hideEarned,true)
 new MutationObserver(()=>{if(tipOwner&&!tipOwner.isConnected)hideEarned();revealDealer()}).observe(document.body,{childList:true,subtree:true})
 revealDealer()
+
+function discardHand(markup,hint){
+ const end=markup.lastIndexOf('</div>')
+ return end<0?markup:markup.slice(0,end)+hint+markup.slice(end)
+}
