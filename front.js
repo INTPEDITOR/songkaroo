@@ -26,6 +26,9 @@ function fitScreen(){
 }
 let fitFrame
 function scheduleFit(){cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitScreen)}
+const layoutWatch=new ResizeObserver(scheduleFit)
+let watched
+function watchLayout(){const el=document.querySelector('.lobby .panel,.game .play');if(el!==watched){layoutWatch.disconnect();if(el)layoutWatch.observe(el);watched=el}scheduleFit()}
 window.addEventListener('resize',scheduleFit)
 document.addEventListener('load',scheduleFit,true)
 document.fonts.addEventListener('loadingdone',scheduleFit)
@@ -56,7 +59,7 @@ document.addEventListener('pointerdown',e=>{if(!tipOwner?.contains(e.target))hid
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideEarned()})
 window.addEventListener('resize',hideEarned)
 window.addEventListener('scroll',hideEarned,true)
-new MutationObserver(()=>{if(tipOwner&&!tipOwner.isConnected)hideEarned();scheduleFit()}).observe(document.body,{childList:true,subtree:true})
+new MutationObserver(()=>{if(tipOwner&&!tipOwner.isConnected)hideEarned();watchLayout()}).observe(document.body,{childList:true,subtree:true})
 scheduleFit()
 
 function discardHand(markup,hint){

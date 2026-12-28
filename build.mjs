@@ -84,7 +84,7 @@ page=page.replace('</style>',()=>fs.readFileSync('club.css','utf8')+'</style>')
 .replace(/function lobby\(\).*/,s=>s.replace('lobby enter','lobby room'))
 .replace("let steps=Math.max(0,...l.steps", "flourish(l,k);let steps=Math.max(0,...l.steps")
 page=page.replace(/function settings\(\)[\s\S]*?let augMode=/,()=>fs.readFileSync('garden.js','utf8')+'\nlet augMode=')
-if(!page.includes('function loadSong')||page.includes('function voice('))throw Error('Invalid sound UI')
+if(page.includes('function loadSong')||!page.includes('효과음 음량')||page.includes('function voice('))throw Error('Invalid sound UI')
 page=page.replace(/function guide\(\)[\s\S]*?function choose\(k\)/,()=>fs.readFileSync('direct.js','utf8')+'\nfunction choose(k)')
 .replace("perkChoice=g.opts[k][0].perk??-1;sel=k;trail=[];redraw()", "if(sel===k)return cancelPick();perkChoice=g.opts[k][0].perk??-1;sel=k;trail=[];redraw()")
 .replace("테두리가 빛나는 선택지를 눌러 주세요","빛나는 구슬이나 도착 칸을 눌러 주세요")
@@ -111,12 +111,6 @@ page=page.replace(" if(['pick','card','pass','deal'].includes(k)){",` if(k==='ta
 page=page.replace('function home(){',()=>fs.readFileSync('front.js','utf8')+'\nfunction home(){').replace('<div class="lobby enter">','<div class="lobby enter">'+fs.readFileSync('scene.html','utf8').trim().replace(/\r?\n/g,'') ).replace('<h1>송카루</h1>','<h1><img alt="송카루" src="title.png"></h1>').replace('</style>',()=>fs.readFileSync('front.css','utf8')+'</style>')
 page=page.replace(/^function help\(\).*$/m,'').replace(/^function records\(\)\{[\s\S]*?^\}/m,'')
 page=page.replaceAll("url('pigtails.jpg')",'none').replaceAll("url('sd.png')","url('chibi.png')").replace(/url\('(?:mint|dealer|emo)\.jpg'\)/g,"url('bubbles.jpg')").replace(/ if\(result.win!=null&&result.summary\)\{[\s\S]*?(?= return Response.json\(result\))/,'')
-const swingFile='music-64s-4dd4c31f8590.wav'
-if(fs.existsSync('docs/'+swingFile)){
- const wav=fs.readFileSync('docs/'+swingFile)
- if(wav.length!==12288044||wav.toString('ascii',0,4)!=='RIFF'||wav.toString('ascii',8,12)!=='WAVE')throw Error('Invalid swing WAV')
- page=page.replace("const defaultMusic=''","const defaultMusic='"+swingFile+"'")
-}
 page=page.replace('family=Jua','family=Do+Hyeon').replaceAll('Jua', 'Do Hyeon')
 page=page.replace('<meta charset=utf-8>','<meta charset=utf-8><link rel="preload" as="image" href="mint-dealer.png"><link rel="preload" as="image" href="title.png">')
 .replace(/^ .*explainMode.*구슬이 도착할 때마다.*$/m,'')
@@ -126,6 +120,7 @@ if(!page.includes("'+earnedCards(i)+'")||page.includes('function giftBook'))thro
 page=page.replace('<div class=row><button class=mini onclick="invite()">','<div class="row roomActions"><button class=mini onclick="settings()">⚙ 설정</button><button class=mini onclick="invite()">')
 .replaceAll('무료 출발합니다','새 공을 무료로 놓습니다').replaceAll('무료 출발시킵니다','무료로 놓습니다').replaceAll('상대가 출발하면','상대가 새 공을 놓으면').replaceAll('출발한 말은','새로 놓은 공은').replaceAll('상대 출발 직후','상대가 새 공을 놓은 직후').replaceAll('먼저 출발 카드가 필요해요','새 공 놓기 카드가 필요해요').replaceAll("['출발 또는','13칸 쓸기']","['새 공 놓기','또는 13칸 쓸기']").replace(/출발(?!점)/g,'새 공 놓기')
 page=page.replace('actionBar()+hand(pass)+guideHtml','actionBar()+(pass?discardHand(hand(pass),discarding?guideHtml:\'<div class="discard turnTitle" role="status"><strong>버릴 카드를 선택하세요</strong></div>\'):hand(pass)+guideHtml)')
+page=page.replace('✦ 증강 모드','증강 모드').replace(/\.mode button\.on:before\{content:'✓ [^}]+\}/g,'')
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
 
