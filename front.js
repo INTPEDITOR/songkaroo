@@ -31,7 +31,7 @@ function fitScreen(){
  }
  const ratio=Math.min(1,available/Math.max(1,height),innerWidth/Math.max(1,target.offsetWidth))
  const zoom=String(Math.max(.25,Math.floor(ratio*1000)/1000))
- if(!room&&!home){target.style.setProperty('--stageScale',zoom);return} if(target.style.zoom!==zoom)target.style.zoom=zoom; if(home)scene.style.setProperty('--menuH',target.getBoundingClientRect().height+'px')
+ if(!room&&!home){target.style.setProperty('--stageScale',zoom);return} if(target.style.zoom!==zoom)target.style.zoom=zoom; if(home)scene.style.setProperty('--panelW',target.getBoundingClientRect().width+'px');if(home)scene.style.setProperty('--menuH',target.getBoundingClientRect().height+'px')
 }
 let fitFrame
 function scheduleFit(){cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitScreen)}

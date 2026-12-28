@@ -249,3 +249,17 @@ body.low .signLoop{animation:none}
  body .lobby.enter .sprite{width:min(100vw,66dvh);top:max(6px,calc(100dvh - var(--sign) - min(100vw,66dvh) - var(--menuH,440px) + 12px))}
 }
 
+
+@media(min-width:821px) and (aspect-ratio>1/1){
+ body .lobby.enter{
+  --art:min(70vw,calc(113vw - 511px),116dvh);
+  --panelW:440px;
+  --pairGap:min(clamp(16px,2vw,44px),calc(100vw - var(--art) - var(--panelW) - 32px));
+  --pairLeft:calc((100vw - var(--art) - var(--panelW) - var(--pairGap)) / 2);
+  padding-inline:0 var(--pairLeft);grid-template-columns:1fr;justify-items:end
+ }
+ body .lobby.enter .sprite{left:var(--pairLeft)}
+ body .lobby.enter .rays{left:calc(var(--pairLeft) + var(--art) * .46)}
+ body .lobby.enter .panel{justify-self:end}
+}
+

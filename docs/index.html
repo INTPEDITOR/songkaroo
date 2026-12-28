@@ -829,6 +829,20 @@ body.low .signLoop{animation:none}
  body .lobby.enter .sprite{width:min(100vw,66dvh);top:max(6px,calc(100dvh - var(--sign) - min(100vw,66dvh) - var(--menuH,440px) + 12px))}
 }
 
+
+@media(min-width:821px) and (aspect-ratio>1/1){
+ body .lobby.enter{
+  --art:min(70vw,calc(113vw - 511px),116dvh);
+  --panelW:440px;
+  --pairGap:min(clamp(16px,2vw,44px),calc(100vw - var(--art) - var(--panelW) - 32px));
+  --pairLeft:calc((100vw - var(--art) - var(--panelW) - var(--pairGap)) / 2);
+  padding-inline:0 var(--pairLeft);grid-template-columns:1fr;justify-items:end
+ }
+ body .lobby.enter .sprite{left:var(--pairLeft)}
+ body .lobby.enter .rays{left:calc(var(--pairLeft) + var(--art) * .46)}
+ body .lobby.enter .panel{justify-self:end}
+}
+
 </style><main id="app"></main><dialog id="modal"></dialog><div id="note" role=status></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>const tiers=['실버','골드','프리즘']
 const gifts=[
@@ -2014,7 +2028,7 @@ function fitScreen(){
  }
  const ratio=Math.min(1,available/Math.max(1,height),innerWidth/Math.max(1,target.offsetWidth))
  const zoom=String(Math.max(.25,Math.floor(ratio*1000)/1000))
- if(!room&&!home){target.style.setProperty('--stageScale',zoom);return} if(target.style.zoom!==zoom)target.style.zoom=zoom; if(home)scene.style.setProperty('--menuH',target.getBoundingClientRect().height+'px')
+ if(!room&&!home){target.style.setProperty('--stageScale',zoom);return} if(target.style.zoom!==zoom)target.style.zoom=zoom; if(home)scene.style.setProperty('--panelW',target.getBoundingClientRect().width+'px');if(home)scene.style.setProperty('--menuH',target.getBoundingClientRect().height+'px')
 }
 let fitFrame
 function scheduleFit(){cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitScreen)}
