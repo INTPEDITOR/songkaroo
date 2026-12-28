@@ -766,6 +766,18 @@ body.game .arena .board button.point:is(:hover,:focus,:active,:focus-visible){
 }
 body.game .arena .board button.point.piece:is(:hover,:focus-visible){outline-color:white;box-shadow:0 0 0 .5cqw #087868,0 0 1.3cqw #64ffdb}
 
+
+/* Reserve a full hand even between the last play and the next deal. */
+body.game .play .side:not(.special) .cards{
+ --hand-width:clamp(100px,13.5dvh,130px);
+ box-sizing:border-box;height:calc(var(--hand-width) * 1.4 + 19px);
+ flex-shrink:0;padding-block:5px 14px
+}
+body.game .play .side:not(.special) .cards button.card{width:var(--hand-width)}
+@media(max-width:900px){
+ body.game .play .side:not(.special) .cards{--hand-width:min(22vw,100px,16dvh)}
+}
+
 </style><main id="app"></main><dialog id="modal"></dialog><div id="note" role=status></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>const tiers=['실버','골드','프리즘']
 const gifts=[

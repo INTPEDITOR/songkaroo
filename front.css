@@ -186,3 +186,15 @@ body.game .arena .board button.point:is(:hover,:focus,:active,:focus-visible){
 }
 body.game .arena .board button.point.piece:is(:hover,:focus-visible){outline-color:white;box-shadow:0 0 0 .5cqw #087868,0 0 1.3cqw #64ffdb}
 
+
+/* Reserve a full hand even between the last play and the next deal. */
+body.game .play .side:not(.special) .cards{
+ --hand-width:clamp(100px,13.5dvh,130px);
+ box-sizing:border-box;height:calc(var(--hand-width) * 1.4 + 19px);
+ flex-shrink:0;padding-block:5px 14px
+}
+body.game .play .side:not(.special) .cards button.card{width:var(--hand-width)}
+@media(max-width:900px){
+ body.game .play .side:not(.special) .cards{--hand-width:min(22vw,100px,16dvh)}
+}
+
