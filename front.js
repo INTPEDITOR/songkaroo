@@ -89,3 +89,14 @@ function discardHand(markup,hint){
 function handActions(html){
  return html?'<section class="handActions">'+html+'</section>':''
 }
+
+function dockTurnNotice(){
+ const side=document.querySelector('.play .side:not(.special)')
+ const cards=side?.querySelector('.cards')
+ const title=side?.querySelector(':scope > .turnTitle')
+ if(!cards||!title)return
+ if(!title.textContent.trim()||cards.querySelector('.discard')){title.remove();return}
+ let dock=cards.querySelector('.handActions')
+ if(!dock){dock=document.createElement('section');dock.className='handActions';cards.append(dock)}
+ dock.prepend(title)
+}

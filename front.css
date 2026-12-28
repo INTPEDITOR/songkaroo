@@ -282,3 +282,9 @@ body .lobby.enter .sprite:has(img[src^="http"])::before,body .lobby.enter .sprit
 body .lobby.enter .sprite:has(img[src^="http"])::before{left:59.77%;top:35.94%}
 body .lobby.enter .sprite:has(img[src^="http"])::after{left:61.93%;top:35.45%}
 
+
+body.game .play .side:not(.special) .cards .handActions .turnTitle{
+ position:static;inset:auto;transform:none;margin:0;max-width:95vw;width:fit-content;display:flex;align-items:center;justify-content:center;padding:8px 14px;text-align:center
+}
+
+.mintSign.topSign .signLoop{animation-direction:reverse}
