@@ -16,7 +16,7 @@ function fitScreen(){
  const scene=document.querySelector('.lobby.enter,.lobby.room,.game .play')
  if(!scene)return
  const target=scene.querySelector(':scope > .panel')||scene
- const home=scene.classList.contains('enter')
+ const home=scene.matches('.lobby.enter')
  const room=scene.classList.contains('room')
  const narrow=home&&matchMedia('(max-width:820px),(max-aspect-ratio:1/1)').matches
  const available=innerHeight-(home?(narrow?Math.min(innerHeight*.335,innerWidth*.68):66):room?30:5)
@@ -74,4 +74,8 @@ scheduleFit()
 function discardHand(markup,hint){
  const end=markup.lastIndexOf('</div>')
  return end<0?markup:markup.slice(0,end)+hint+markup.slice(end)
+}
+
+function handActions(html){
+ return html?'<section class="handActions">'+html+'</section>':''
 }

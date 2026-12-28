@@ -210,3 +210,21 @@ body.game .play .side .cards>.guide.ten b{font:600 14px "Noto Sans KR",sans-seri
 body.game .play .side .cards>.guide.ten small{display:none}
 @media(max-width:740px){body.game .play .side .cards>.guide.ten b{display:none}body.game .play .side .cards>.guide.ten .row button{font-size:clamp(12px,3.8vw,16px);padding:3px 6px}}
 
+
+body.game .play .side:not(.special) .cards>.handActions{
+ position:absolute;bottom:calc(100% + 7px);left:50%;translate:-50% 0;width:max-content;max-width:96vw;display:flex;align-items:center;justify-content:center;gap:5px;z-index:14;flex-wrap:wrap;pointer-events:auto
+}
+body.game .play .side:not(.special) .handActions :is(.guide,.abilities,.powers){
+ position:static;inset:auto;transform:none;display:flex;flex-flow:row wrap;align-items:center;justify-content:center;margin:0;gap:8px;width:auto;max-width:96vw;padding:5px 10px;border-radius:14px;color:white;background:#14273f;box-sizing:border-box;line-height:1.2
+}
+body.game .play .side .handActions .guide .row{width:auto;flex:none;display:flex;flex-wrap:nowrap;gap:6px;margin:0}
+body.game .play .side .handActions button{font-size:16px;height:33px;min-height:33px;padding:4px 10px;white-space:nowrap;box-shadow:none}
+body.game .play .side .handActions b{font:600 14px "Noto Sans KR",sans-serif;color:white}
+body.game .play .side .handActions .guide small{display:none}
+body.game .play .side .handActions .badgeArt{width:22px;height:22px}
+@media(max-width:740px){
+ body.game .play .side .handActions button{font-size:clamp(12px,3.8vw,16px);padding:3px 6px}
+ body.game .play .side .handActions .ten b{display:none}
+ body.game .play .side .handActions b{font-size:13px}
+}
+
