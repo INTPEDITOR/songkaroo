@@ -1,5 +1,110 @@
+const tiers=['실버','골드','프리즘']
+const gifts=[
+['새싹','2칸 카드로 출발',[2],[0]],
+['세잎클로버','3칸 카드로 출발',[3],[0]],
+['반대로','후진 카드로 4칸 전진',[4],[4]],
+['작은 발걸음','2·3칸 카드로 1칸 전진',[2,3],[1]],
+['나비걸음','2칸 카드로 4칸 전진',[2],[4]],
+['두 배의 행운','3칸 카드로 6칸 전진',[3],[6]],
+['한 발 뒤로','5·6칸 카드로 1칸 후진',[5,6],[-1]],
+['달빛 교환','교환 카드로 3칸 전진',[11],[3]],
+['여유로운 산책','6칸 카드로 5칸 또는 7칸 전진',[6],[5,7]],
+['저속 기어','8·9칸 카드로 4칸 전진',[8,9],[4]],
+['사뿐히','10·12칸 카드로 2칸 전진',[10,12],[2]],
+['돌아보기','8칸 카드로 3칸 후진',[8],[-3]],
+['소풍','9칸 카드로 8칸 또는 10칸 전진',[9],[8,10]],
+['덧셈 연습','10칸 카드로 11칸 전진',[10],[11]],
+['시계추','12칸 카드로 6칸 전진 또는 후진',[12],[6,-6]],
+['샛길','분배 카드로 3칸 후진',[7],[-3]],
+['숨 고르기','쓸기 카드로 1칸 전진',[13],[1]],
+['가벼운 출발','1·11칸 카드로 2칸 전진',[1],[2]],
+['비상구','마지막 패로 1칸 후진',null,[-1],'last'],
+['준비 운동','첫 패로 3칸 전진',null,[3],'first'],
+['아침 이슬','매 패 첫 카드로 출발',null,[0],'first'],
+['막차','마지막 패로 출발 또는 2칸 전진',null,[0,2],'last'],
+['쌍둥이 별','2·3칸 카드로 출발 또는 5칸 전진',[2,3],[0,5]],
+['반전의 묘미','후진 카드로 출발 또는 8칸 전진',[4],[0,8]],
+['금빛 사다리','5·6칸 카드로 10칸 또는 12칸 전진',[5,6],[10,12]],
+['바람 가르기','8·9칸 카드로 다른 말과 교환',[8,9],['swap']],
+['지름길','10·12칸 카드로 4칸 후진',[10,12],[-4]],
+['황금 나침반','교환 카드로 출발 또는 11칸 전진',[11],[0,11]],
+['쏜살같이','분배 카드로 14칸 전진 또는 출발',[7],[14,0]],
+['왕의 품격','쓸기 카드로 교환 또는 7칸 분배',[13],['swap','split']],
+['세 갈래 길','1·11칸 카드로 3·5·7칸 전진',[1],[3,5,7]],
+['발끝 조절','짝수 전진 카드로 1칸 또는 2칸 전진',[2,6,8,10,12],[1,2]],
+['두 번째 기회','손에 3장일 때 교환 가능',null,['swap'],'second'],
+['여우비','3·5·9칸 카드로 2칸 또는 3칸 후진',[3,5,9],[-2,-3]],
+['꽃길','6·8칸 카드로 출발 또는 7칸 분배',[6,8],[0,'split']],
+['급제동','손에 2장일 때 1~3칸 전진',null,[1,2,3],'third'],
+['행운의 일곱','2·3·5칸 카드로 7칸 분배',[2,3,5],['split']],
+['황금 돌진','12칸 카드로 13칸 쓸기',[12],['sweep']],
+['여행 가방','9·10칸 카드로 출발 또는 5칸 전진',[9,10],[0,5]],
+['집 앞 산책','모든 카드로 안전지대에 1~3칸 전진 진입',null,[1,2,3],'finish'],
+['무한 출발','모든 카드로 출발',null,[0]],
+['시간 역행','모든 카드로 4칸 후진',null,[-4]],
+['정밀 조준','모든 카드로 1칸 또는 2칸 전진',null,[1,2]],
+['도약의 날개','모든 카드로 12칸 전진',null,[12]],
+['무지개 교차','모든 카드로 다른 말과 교환',null,['swap']],
+['별의 분열','모든 카드로 7칸 이동 또는 분배',null,['split']],
+['프리즘 폭풍','손에 4장 또는 1장일 때 13칸 쓸기',null,['sweep'],'ends'],
+['거울 세계','일반 전진 카드로 같은 수만큼 후진',[2,3,6,8,9,10,12],['mirror']],
+['가속 장치','일반 전진 카드로 두 배 전진',[2,3,6,8,9,10,12],['twice']],
+['마지막 소원','마지막 패로 1~12칸 중 선택 전진',null,[1,2,3,4,5,6,7,8,9,10,11,12],'last'],
+['별빛 착륙','모든 카드로 1~12칸 전진해 안전지대 진입',null,[1,2,3,4,5,6,7,8,9,10,11,12],'finish'],
+['왕관의 힘','2·3·4·5칸 카드로 출발 또는 13칸 쓸기',[2,3,4,5],[0,'sweep']],
+['변신 마법','교환·분배 카드로 출발, 4칸 후진 또는 쓸기',[7,11],[0,-4,'sweep']],
+['은하 여행','첫 패로 출발, 8·16·24칸 전진',null,[0,8,16,24],'first'],
+['시공 이동','손에 2·3장일 때 출발 또는 교환',null,[0,'swap'],'middle'],
+['눈부신 귀환','모든 카드로 1~5칸 후진해 출발점 뒤로 이동',null,[-1,-2,-3,-4,-5],'shortcut'],
+['한 걸음의 기적','일반 전진 카드의 칸 수를 ±1 또는 ±2 조절',[2,3,6,8,9,10,12],['tune']],
+['유성 사냥','모든 카드로 1~8칸 전진해 말 잡기',null,[1,2,3,4,5,6,7,8],'catch'],
+['빛의 파동','모든 카드로 3·6·9칸 전진',null,[3,6,9]],
+['만능 열쇠','출발 카드 두 종류로 1~12칸 중 선택 전진',[1,13],[1,2,3,4,5,6,7,8,9,10,11,12]]
+]
+function rand(n){return crypto.getRandomValues(new Uint32Array(1))[0]%n}
+function resetGifts(s){
+ s.order=s.aug?[rand(3),rand(3),rand(3)]:[]
+ s.picks=[[],[],[],[]];s.offer=null
+}
+function nextGift(s){
+ s.offer=null
+ if(!s.aug||s.win!=null)return
+ for(let i of seats(s.n)){
+ let level=s.picks[i].length
+ if(level>=3||s.stats[i][2]<=level)continue
+ let tier=s.order[level],pool=Array.from({length:20},(_,j)=>tier*20+j).filter(j=>!s.picks[i].includes(j))
+ s.offer={i,tier,choices:Array.from({length:3},()=>pool.splice(rand(pool.length),1)[0])}
+ break
+ }
+}
+function acceptGift(s,i,k){
+ if(!s.offer||s.offer.i!==i||!s.offer.choices.includes(k))throw Error('현재 제시된 증강을 선택하세요')
+ s.picks[i].push(k);nextGift(s)
+}
+function extraMoves(s,c){
+ const options=moves(s,c)
+ if(!s.aug)return options
+ let len=s.h[s.t].length,seen=new Set(options.map(x=>JSON.stringify(x.steps)))
+ for(let id of s.picks[s.t]){
+ let [,,cards,values,cond]=gifts[id]
+ if(cards&&!cards.includes(c))continue
+ if(cond&&({last:len!==1,first:len!==4,second:len!==3,third:len!==2,ends:len!==1&&len!==4,middle:len!==2&&len!==3})[cond])continue
+ for(let v of values.flatMap(x=>x==='tune'?[c-2,c-1,c+1,c+2].filter(n=>n>0):x==='mirror'?-c:x==='twice'?c*2:x)){
+ let effect=v==='split'?7:v==='swap'?11:v==='sweep'?13:null
+ for(let m of effect?moves(s,effect):moves(s,0,v)){
+ let j=m.steps[0].i
+ if(cond==='finish'&&(s.p[j]>=64||m.r[j]<64)||cond==='catch'&&!m.hits.length||cond==='shortcut'&&s.p[j]>=m.r[j])continue
+ let key=JSON.stringify(m.steps);if(seen.has(key))continue
+ seen.add(key);options.push({...m,perk:id,effect:effect||0})
+ }
+ }
+ }
+ return options
+}
+
+
 const owner=i=>i>>2, pos=(i,v)=>(v+16*owner(i))%64, seats=n=>n===2?[0,2]:[0,1,2,3]
-function moves(s,c){
+function moves(s,c,direct){
  let p=s.p,t=s.t,done=i=>p.slice(i*4,i*4+4).every(x=>x>=64),a=done(t)?(t+2)%4:t,out=[]
  function go(q,i,d,prev=[],dead=[]){
  let r=q.slice(),v=r[i],w=owner(i),path=[],hits=dead.slice()
@@ -15,8 +120,8 @@ function moves(s,c){
  if(d)path.push(v)
  let j=v>=64?r.findIndex((z,b)=>z===v&&owner(b)===w):at(pos(i,v))
  if(j>=0){
- if(owner(j)===w||base(j)||d===13&&p[j]>=0&&p[j]<64&&p.some((u,b)=>b!==i&&u>=0&&u<64&&pos(b,u)===(pos(j,p[j])+63)%64))return
- if(k===Math.abs(d||1)||d===13){r[j]=-1;hits.push(j)}
+ if(owner(j)===w||base(j)||c===13&&p[j]>=0&&p[j]<64&&p.some((u,b)=>b!==i&&u>=0&&u<64&&pos(b,u)===(pos(j,p[j])+63)%64))return
+ if(k===Math.abs(d||1)||c===13){r[j]=-1;hits.push(j)}
  }
  }
  r[i]=v
@@ -32,7 +137,7 @@ function moves(s,c){
  p.forEach((x,j)=>{if(owner(j)===a||!free(j))return
  let r=p.slice();r[i]=(pos(j,x)+64-owner(i)*16)%64;r[j]=(pos(i,v)+64-owner(j)*16)%64
  if(r[i]<64&&r[j]<64)out.push({r,hits:[],steps:[i,j].map(i=>({i,path:[r[i]]}))})})
- }else for(let d of c===1?[0,1,11]:c===13?[0,13]:c===7?[1,2,3,4,5,6,7]:[c===4?-4:c])go(p,i,d)
+ }else for(let d of direct!==undefined?[direct]:c===1?[0,1,11]:c===13?[0,13]:c===7?[1,2,3,4,5,6,7]:[c===4?-4:c])go(p,i,d)
  })
  return out
 }
@@ -42,31 +147,31 @@ function deal(s){
  for(let i of ids)s.h[i]=Array.from({length:4},()=>s.deck.splice(crypto.getRandomValues(new Uint32Array(1))[0]%s.deck.length,1)[0])
 }
 function options(s){
- let m=s.h[s.t].map(c=>moves(s,c))
+ if(s.offer)return [];let m=s.h[s.t].map(c=>extraMoves(s,c))
  return m.some(x=>x.length)?m:m.map(()=>[{steps:[],hits:[],r:s.p}])
 }
 function play(s,k,b){
  let m=options(s)[k]?.[b]
  if(!m)throw Error('다시 선택해 주세요')
  let t=s.t,c=s.h[t].splice(k,1)[0]
- s.stats[t][3]++;for(let j of m.hits){s.stats[owner(j)][1]++;if(owner(j)!==t)s.stats[t][0]++}for(let a of m.steps)if(m.r[a.i]>=64&&s.p[a.i]<64)s.stats[owner(a.i)][2]++;s.last={...m,c,t,old:s.p};s.p=m.r
+ s.stats[t][3]++;for(let j of m.hits){s.stats[owner(j)][1]++;if(owner(j)!==t)s.stats[t][0]++}for(let a of m.steps)if(m.r[a.i]>=64&&s.p[a.i]<64)s.stats[owner(a.i)][2]++;s.last={...m,c,t,turn:s.stats.reduce((n,a)=>n+a[3],0),old:s.p};s.p=m.r
  let ids=seats(s.n)
  for(let i of ids)if(ids.filter(j=>s.n===2?j===i:j%2===i%2).every(j=>s.p.slice(4*j,4*j+4).every(v=>v>=64)))s.win=i
  s.t=ids[(ids.indexOf(t)+1)%ids.length]
- if(!s.h[s.t].length)deal(s)
+ if(!s.h[s.t].length)deal(s);nextGift(s)
 }
-function begin(s){Object.assign(s,{game:(crypto.randomUUID?.()||Date.now()),stats:Array.from({length:4},()=>[0,0,0,0]),h:[[],[],[],[]],deck:[],p:Array(16).fill(-1),t:0,last:null,win:null});deal(s)}
+function begin(s){Object.assign(s,{game:(crypto.randomUUID?.()||Date.now()),stats:Array.from({length:4},()=>[0,0,0,0]),h:[[],[],[],[]],deck:[],p:Array(16).fill(-1),t:0,last:null,win:null});resetGifts(s);deal(s)}
 let init
 export default {async fetch(req,env){
  if(req.method==='GET')return new Response(html,{headers:{'content-type':'text/html;charset=utf-8'}})
  try{
- let {act,id,name,n,code,k,b,v}=await req.json(),db=env.DB
- if(!/^[a-f0-9-]{36}$/.test(id)||!['create','join','bot','ready','start','get','play','leave'].includes(act))throw Error('요청 오류')
+ let {act,id,name,n,code,k,b,v,aug}=await req.json(),db=env.DB
+ if(!/^[a-f0-9-]{36}$/.test(id)||!['create','join','bot','ready','start','get','play','augment','leave'].includes(act))throw Error('요청 오류')
  await (init??=db.prepare('CREATE TABLE IF NOT EXISTS rooms(code TEXT PRIMARY KEY,data TEXT,v INTEGER)').run())
  if(env.user)id="user:"+env.user;let s,me=0,rev=0,who={id,account:env.user,name:env.user||String(name||'민트').slice(0,10)}
  if(act==='create'){
  code=Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('')
- s={n:n===2?2:4,u:[who],time:Date.now()}
+ s={aug:aug===true,n:n===2?2:4,u:[who],time:Date.now()}
  await db.prepare('INSERT INTO rooms VALUES(?,?,0)').bind(code,JSON.stringify(s)).run()
  }else{
  let row=await db.prepare('SELECT * FROM rooms WHERE code=?').bind(code).first()
@@ -75,19 +180,21 @@ export default {async fetch(req,env){
  if(act==='join'&&me<0&&!s.p){me=seats(s.n).find(i=>!s.u[i])??-1;if(me>=0)s.u[me]=who}
  if(me<0)throw Error('입장할 수 없는 방이에요')
  if(act==='bot'&&me===0&&!s.p&&seats(s.n).includes(k)&&k&&(!s.u[k]||s.u[k].bot))s.u[k]=s.u[k]?null:{name:['','살구봇','포도봇','소다봇'][k],ready:true,bot:true}
- if(act==='get'&&s.p&&s.win==null&&s.u[s.t]?.bot&&Date.now()-s.time>1700){
+ if(act==='augment'){if(!s.p||v!==rev)throw Error('이미 처리된 선택입니다');acceptGift(s,me,k)}
+ if(act==='get'&&s.p&&s.offer&&s.u[s.offer.i]?.bot&&Date.now()-s.time>1100){acceptGift(s,s.offer.i,s.offer.choices[rand(3)]);act='auto'}
+ if(act==='get'&&s.p&&!s.offer&&s.win==null&&s.u[s.t]?.bot&&Date.now()-s.time>1700){
  let a=s.t,list=options(s).flatMap((arr,k)=>arr.map((m,b)=>({k,b,value:m.r.reduce((z,v,i)=>z+((s.n===2?owner(i)===a:owner(i)%2===a%2)?1:-1)*(v<0?-12:v>=64?v+30:v),0)+Math.random()*4})))
  let choice=list.sort((a,b)=>b.value-a.value)[0];play(s,choice.k,choice.b);act='auto'
  }
  if(act==='ready'&&!s.p)s.u[me].ready=!s.u[me].ready; if(act==='start'){if(me||s.u.filter((x,i)=>x&&(i===0||x.ready)).length!==s.n||s.p&&s.win==null)throw Error('모든 참가자를 기다려 주세요');begin(s)}
  if(act==='play'){if(v!==rev||s.t!==me||s.win!=null||!Number.isInteger(k)||!Number.isInteger(b))throw Error('차례를 확인해 주세요');play(s,k,b)}
- if(act==='leave'){if(!me){await db.prepare('DELETE FROM rooms WHERE code=?').bind(code).run();return Response.json({})}s.u[me]=null;delete s.p}
+ if(act==='leave'){s.offer=null;if(!me){await db.prepare('DELETE FROM rooms WHERE code=?').bind(code).run();return Response.json({})}s.u[me]=null;delete s.p}
  if(act!=='get'){s.time=Date.now();
  if(!(await db.prepare('UPDATE rooms SET data=?,v=v+1 WHERE code=? AND v=?').bind(JSON.stringify(s),code,rev).run()).meta.changes)throw Error('다시 시도해 주세요')
  rev++
  }
  }
- return Response.json({code,me,v:rev,n:s.n,bots:s.u.map(x=>x?.bot),ready:s.u.map(x=>x?.ready),names:s.u.map(x=>x?.name),p:s.p,t:s.t,win:s.win,last:s.last,hand:s.p?s.h[me]:[],opts:s.p&&s.t===me&&s.win==null?options(s):[]})
+ return Response.json({code,me,v:rev,aug:s.aug,order:s.order,picks:s.picks,offer:s.offer?{i:s.offer.i,tier:s.offer.tier,choices:s.offer.i===me?s.offer.choices:[]}:null,n:s.n,bots:s.u.map(x=>x?.bot),ready:s.u.map(x=>x?.ready),names:s.u.map(x=>x?.name),p:s.p,t:s.t,win:s.win,last:s.last,hand:s.p?s.h[me]:[],opts:s.p&&s.t===me&&s.win==null?options(s):[]})
  }catch(e){return Response.json({error:e.message})}
 }}
 const html=String.raw`<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>송카루</title>

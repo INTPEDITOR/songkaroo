@@ -47,6 +47,21 @@ page=page.replace('speech=lines[k]',"mood=facesFor[k]||0;speech=lines[k]").repla
 .replace("desc[g.hand[sel]][1]+'<br>'+title","'<b>'+desc[g.hand[sel]][1]+'</b><span>'+title")
 .replace("title+left+'</div><div class=choices>'","title+left+'</span></div><div class=choices>'")
 
+
+page=page.replace('function home()',()=>fs.readFileSync('augment-ui.js','utf8')+'\nfunction home()')
+.replace('function home(){g=null;', 'function home(){g=null;augMode=false;')
+.replace('<button class=primary onclick="send(', '<div class="row mode variants"><button class=on onclick="setAug(false,this)">일반 모드</button><button onclick="setAug(true,this)">✦ 증강 모드</button></div><small id=explainMode>기본 카드 효과로 플레이합니다</small><button class=primary onclick="send(')
+.replace('대기실 · ', "'+(g.aug?'증강 모드':'일반 모드')+' · ")
+.replace('act,id,code,name,n:mode','act,id,code,name,aug:augMode,n:mode')
+.replace("let animate=g?.p&&x.last&&x.v!==g.v","let animate=g?.p&&x.last&&x.last.turn!==g.last?.turn")
+.replace("let list=(g.opts[sel]||[]).map((m,b)=>({m,b,seq:m.steps.flatMap(a=>g.hand[sel]===11?", "let list=(g.opts[sel]||[]).map((m,b)=>({m,b,seq:m.steps.flatMap(a=>cardEffect()===11?")
+.replace('a.path.at(-1)])}))','a.path.at(-1)])})).filter(x=>(x.m.perk??-1)===perkChoice)')
+.replace('swap=g.hand[sel]===11','swap=cardEffect()===11')
+.replace("let left=g.hand[sel]===7","let left=cardEffect()===7")
+.replace("'<b>'+desc[g.hand[sel]][1]","'<b>'+powerTitle()")
+.replace("sel=k;trail=[];redraw()", "perkChoice=g.opts[k][0].perk??-1;sel=k;trail=[];redraw()")
+.replace("function choose(k){","function choose(k){if(g.offer)return notice('증강 선택 후 진행됩니다');")
+
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
 

@@ -57,7 +57,7 @@ function serve(c){
  }
  if(!msg?.request)return
  const x=msg.request
- if(x.code!==ownerCode||!['join','get','ready','leave','play'].includes(x.act)||typeof x.id!=='string'||!Number.isSafeInteger(msg.seq))return
+ if(x.code!==ownerCode||!['join','get','ready','leave','play','augment'].includes(x.act)||typeof x.id!=='string'||!Number.isSafeInteger(msg.seq))return
  if(c.bound&&c.bound!==x.id)return
  c.bound=x.id
  let value=await local(x)

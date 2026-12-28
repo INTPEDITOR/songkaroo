@@ -114,9 +114,136 @@ header strong{font-size:17px;padding:5px 9px}header button{font-size:12px;paddin
 @media(max-width:360px){.side{padding:10px 7px}.reactions{gap:6px}.side .person i{display:none}.card{font-size:11px}.card b{font-size:13px}.lobby .panel{padding:16px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
 
+
+#expression{inset:auto;top:50%;left:50%;translate:-50% -50%;width:22%;aspect-ratio:1;background:#0c4642;border:.3cqw solid var(--c);box-shadow:0 .5cqw 2cqw #002f42aa}
+#expression[data-seat="0"]{top:79%;left:62%}
+#expression[data-seat="1"]{top:62%;left:21%}
+#expression[data-seat="2"]{top:21%;left:38%}
+#expression[data-seat="3"]{top:38%;left:79%}
+#expression span{width:max-content;max-width:30cqw;bottom:-2cqw;font-size:clamp(11px,2.05cqw,17px);border:1px solid white}
+#expression .face{border:none;width:94%}
+.variants button{padding:9px 5px;font-size:15px}
+#explainMode{text-align:center;font-size:13px}
+.lobby:has(.variants) .panel{gap:11px;padding-block:24px}
+.giftbar,.powers{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.giftbar{background:#e8f3f2;font-size:13px;padding:6px;border:1px solid #d9e8e5}
+.tier{padding:3px 10px;border-radius:10px;border:1px solid #bac8d5;color:#304861;background:linear-gradient(130deg,#fff,#dce7f4)}
+.t1{background:linear-gradient(130deg,#fff9db,#f8d683);color:#764611;border-color:#dfb252}
+.t2{background:linear-gradient(125deg,#cef9ff,#f9e4ff,#d8ccff);color:#64338b;border-color:#b093ed}
+.draft{display:grid;gap:9px}.draft button{padding:12px;text-align:left;display:grid;grid-template-columns:30px 1fr;gap:3px 7px}
+.draft i{grid-row:span 2;align-self:center;font-size:24px}.draft span{font-size:14px;font-weight:500;word-break:keep-all}
+.powers button{padding:7px 11px;font-size:14px}
+.guide b{color:#096855;font-size:14px;word-break:keep-all}
+@media(max-width:950px){.picking .powers{order:0}.lobby:has(.variants) .panel{gap:8px}.variants button{font-size:14px}.giftbar{font-size:12px;gap:4px}.tier{padding:3px 7px}.draft button{padding:8px}.guide .choices button{font-size:12px}.picking .players{display:none}}
+
 </style><header><strong>♧ 송카루</strong><div><button id=account onclick="records()">내 기록</button> <button onclick="help()">규칙 보기</button> <button onclick="settings()">⚙ 설정</button></div></header><main id="app"></main><dialog id="modal"></dialog><div id="note" role=status></div>
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>const owner=i=>i>>2, pos=(i,v)=>(v+16*owner(i))%64, seats=n=>n===2?[0,2]:[0,1,2,3]
-function moves(s,c){
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>const tiers=['실버','골드','프리즘']
+const gifts=[
+['새싹','2칸 카드로 출발',[2],[0]],
+['세잎클로버','3칸 카드로 출발',[3],[0]],
+['반대로','후진 카드로 4칸 전진',[4],[4]],
+['작은 발걸음','2·3칸 카드로 1칸 전진',[2,3],[1]],
+['나비걸음','2칸 카드로 4칸 전진',[2],[4]],
+['두 배의 행운','3칸 카드로 6칸 전진',[3],[6]],
+['한 발 뒤로','5·6칸 카드로 1칸 후진',[5,6],[-1]],
+['달빛 교환','교환 카드로 3칸 전진',[11],[3]],
+['여유로운 산책','6칸 카드로 5칸 또는 7칸 전진',[6],[5,7]],
+['저속 기어','8·9칸 카드로 4칸 전진',[8,9],[4]],
+['사뿐히','10·12칸 카드로 2칸 전진',[10,12],[2]],
+['돌아보기','8칸 카드로 3칸 후진',[8],[-3]],
+['소풍','9칸 카드로 8칸 또는 10칸 전진',[9],[8,10]],
+['덧셈 연습','10칸 카드로 11칸 전진',[10],[11]],
+['시계추','12칸 카드로 6칸 전진 또는 후진',[12],[6,-6]],
+['샛길','분배 카드로 3칸 후진',[7],[-3]],
+['숨 고르기','쓸기 카드로 1칸 전진',[13],[1]],
+['가벼운 출발','1·11칸 카드로 2칸 전진',[1],[2]],
+['비상구','마지막 패로 1칸 후진',null,[-1],'last'],
+['준비 운동','첫 패로 3칸 전진',null,[3],'first'],
+['아침 이슬','매 패 첫 카드로 출발',null,[0],'first'],
+['막차','마지막 패로 출발 또는 2칸 전진',null,[0,2],'last'],
+['쌍둥이 별','2·3칸 카드로 출발 또는 5칸 전진',[2,3],[0,5]],
+['반전의 묘미','후진 카드로 출발 또는 8칸 전진',[4],[0,8]],
+['금빛 사다리','5·6칸 카드로 10칸 또는 12칸 전진',[5,6],[10,12]],
+['바람 가르기','8·9칸 카드로 다른 말과 교환',[8,9],['swap']],
+['지름길','10·12칸 카드로 4칸 후진',[10,12],[-4]],
+['황금 나침반','교환 카드로 출발 또는 11칸 전진',[11],[0,11]],
+['쏜살같이','분배 카드로 14칸 전진 또는 출발',[7],[14,0]],
+['왕의 품격','쓸기 카드로 교환 또는 7칸 분배',[13],['swap','split']],
+['세 갈래 길','1·11칸 카드로 3·5·7칸 전진',[1],[3,5,7]],
+['발끝 조절','짝수 전진 카드로 1칸 또는 2칸 전진',[2,6,8,10,12],[1,2]],
+['두 번째 기회','손에 3장일 때 교환 가능',null,['swap'],'second'],
+['여우비','3·5·9칸 카드로 2칸 또는 3칸 후진',[3,5,9],[-2,-3]],
+['꽃길','6·8칸 카드로 출발 또는 7칸 분배',[6,8],[0,'split']],
+['급제동','손에 2장일 때 1~3칸 전진',null,[1,2,3],'third'],
+['행운의 일곱','2·3·5칸 카드로 7칸 분배',[2,3,5],['split']],
+['황금 돌진','12칸 카드로 13칸 쓸기',[12],['sweep']],
+['여행 가방','9·10칸 카드로 출발 또는 5칸 전진',[9,10],[0,5]],
+['집 앞 산책','모든 카드로 안전지대에 1~3칸 전진 진입',null,[1,2,3],'finish'],
+['무한 출발','모든 카드로 출발',null,[0]],
+['시간 역행','모든 카드로 4칸 후진',null,[-4]],
+['정밀 조준','모든 카드로 1칸 또는 2칸 전진',null,[1,2]],
+['도약의 날개','모든 카드로 12칸 전진',null,[12]],
+['무지개 교차','모든 카드로 다른 말과 교환',null,['swap']],
+['별의 분열','모든 카드로 7칸 이동 또는 분배',null,['split']],
+['프리즘 폭풍','손에 4장 또는 1장일 때 13칸 쓸기',null,['sweep'],'ends'],
+['거울 세계','일반 전진 카드로 같은 수만큼 후진',[2,3,6,8,9,10,12],['mirror']],
+['가속 장치','일반 전진 카드로 두 배 전진',[2,3,6,8,9,10,12],['twice']],
+['마지막 소원','마지막 패로 1~12칸 중 선택 전진',null,[1,2,3,4,5,6,7,8,9,10,11,12],'last'],
+['별빛 착륙','모든 카드로 1~12칸 전진해 안전지대 진입',null,[1,2,3,4,5,6,7,8,9,10,11,12],'finish'],
+['왕관의 힘','2·3·4·5칸 카드로 출발 또는 13칸 쓸기',[2,3,4,5],[0,'sweep']],
+['변신 마법','교환·분배 카드로 출발, 4칸 후진 또는 쓸기',[7,11],[0,-4,'sweep']],
+['은하 여행','첫 패로 출발, 8·16·24칸 전진',null,[0,8,16,24],'first'],
+['시공 이동','손에 2·3장일 때 출발 또는 교환',null,[0,'swap'],'middle'],
+['눈부신 귀환','모든 카드로 1~5칸 후진해 출발점 뒤로 이동',null,[-1,-2,-3,-4,-5],'shortcut'],
+['한 걸음의 기적','일반 전진 카드의 칸 수를 ±1 또는 ±2 조절',[2,3,6,8,9,10,12],['tune']],
+['유성 사냥','모든 카드로 1~8칸 전진해 말 잡기',null,[1,2,3,4,5,6,7,8],'catch'],
+['빛의 파동','모든 카드로 3·6·9칸 전진',null,[3,6,9]],
+['만능 열쇠','출발 카드 두 종류로 1~12칸 중 선택 전진',[1,13],[1,2,3,4,5,6,7,8,9,10,11,12]]
+]
+function rand(n){return crypto.getRandomValues(new Uint32Array(1))[0]%n}
+function resetGifts(s){
+ s.order=s.aug?[rand(3),rand(3),rand(3)]:[]
+ s.picks=[[],[],[],[]];s.offer=null
+}
+function nextGift(s){
+ s.offer=null
+ if(!s.aug||s.win!=null)return
+ for(let i of seats(s.n)){
+ let level=s.picks[i].length
+ if(level>=3||s.stats[i][2]<=level)continue
+ let tier=s.order[level],pool=Array.from({length:20},(_,j)=>tier*20+j).filter(j=>!s.picks[i].includes(j))
+ s.offer={i,tier,choices:Array.from({length:3},()=>pool.splice(rand(pool.length),1)[0])}
+ break
+ }
+}
+function acceptGift(s,i,k){
+ if(!s.offer||s.offer.i!==i||!s.offer.choices.includes(k))throw Error('현재 제시된 증강을 선택하세요')
+ s.picks[i].push(k);nextGift(s)
+}
+function extraMoves(s,c){
+ const options=moves(s,c)
+ if(!s.aug)return options
+ let len=s.h[s.t].length,seen=new Set(options.map(x=>JSON.stringify(x.steps)))
+ for(let id of s.picks[s.t]){
+ let [,,cards,values,cond]=gifts[id]
+ if(cards&&!cards.includes(c))continue
+ if(cond&&({last:len!==1,first:len!==4,second:len!==3,third:len!==2,ends:len!==1&&len!==4,middle:len!==2&&len!==3})[cond])continue
+ for(let v of values.flatMap(x=>x==='tune'?[c-2,c-1,c+1,c+2].filter(n=>n>0):x==='mirror'?-c:x==='twice'?c*2:x)){
+ let effect=v==='split'?7:v==='swap'?11:v==='sweep'?13:null
+ for(let m of effect?moves(s,effect):moves(s,0,v)){
+ let j=m.steps[0].i
+ if(cond==='finish'&&(s.p[j]>=64||m.r[j]<64)||cond==='catch'&&!m.hits.length||cond==='shortcut'&&s.p[j]>=m.r[j])continue
+ let key=JSON.stringify(m.steps);if(seen.has(key))continue
+ seen.add(key);options.push({...m,perk:id,effect:effect||0})
+ }
+ }
+ }
+ return options
+}
+
+
+const owner=i=>i>>2, pos=(i,v)=>(v+16*owner(i))%64, seats=n=>n===2?[0,2]:[0,1,2,3]
+function moves(s,c,direct){
  let p=s.p,t=s.t,done=i=>p.slice(i*4,i*4+4).every(x=>x>=64),a=done(t)?(t+2)%4:t,out=[]
  function go(q,i,d,prev=[],dead=[]){
  let r=q.slice(),v=r[i],w=owner(i),path=[],hits=dead.slice()
@@ -132,8 +259,8 @@ function moves(s,c){
  if(d)path.push(v)
  let j=v>=64?r.findIndex((z,b)=>z===v&&owner(b)===w):at(pos(i,v))
  if(j>=0){
- if(owner(j)===w||base(j)||d===13&&p[j]>=0&&p[j]<64&&p.some((u,b)=>b!==i&&u>=0&&u<64&&pos(b,u)===(pos(j,p[j])+63)%64))return
- if(k===Math.abs(d||1)||d===13){r[j]=-1;hits.push(j)}
+ if(owner(j)===w||base(j)||c===13&&p[j]>=0&&p[j]<64&&p.some((u,b)=>b!==i&&u>=0&&u<64&&pos(b,u)===(pos(j,p[j])+63)%64))return
+ if(k===Math.abs(d||1)||c===13){r[j]=-1;hits.push(j)}
  }
  }
  r[i]=v
@@ -149,7 +276,7 @@ function moves(s,c){
  p.forEach((x,j)=>{if(owner(j)===a||!free(j))return
  let r=p.slice();r[i]=(pos(j,x)+64-owner(i)*16)%64;r[j]=(pos(i,v)+64-owner(j)*16)%64
  if(r[i]<64&&r[j]<64)out.push({r,hits:[],steps:[i,j].map(i=>({i,path:[r[i]]}))})})
- }else for(let d of c===1?[0,1,11]:c===13?[0,13]:c===7?[1,2,3,4,5,6,7]:[c===4?-4:c])go(p,i,d)
+ }else for(let d of direct!==undefined?[direct]:c===1?[0,1,11]:c===13?[0,13]:c===7?[1,2,3,4,5,6,7]:[c===4?-4:c])go(p,i,d)
  })
  return out
 }
@@ -159,31 +286,31 @@ function deal(s){
  for(let i of ids)s.h[i]=Array.from({length:4},()=>s.deck.splice(crypto.getRandomValues(new Uint32Array(1))[0]%s.deck.length,1)[0])
 }
 function options(s){
- let m=s.h[s.t].map(c=>moves(s,c))
+ if(s.offer)return [];let m=s.h[s.t].map(c=>extraMoves(s,c))
  return m.some(x=>x.length)?m:m.map(()=>[{steps:[],hits:[],r:s.p}])
 }
 function play(s,k,b){
  let m=options(s)[k]?.[b]
  if(!m)throw Error('다시 선택해 주세요')
  let t=s.t,c=s.h[t].splice(k,1)[0]
- s.stats[t][3]++;for(let j of m.hits){s.stats[owner(j)][1]++;if(owner(j)!==t)s.stats[t][0]++}for(let a of m.steps)if(m.r[a.i]>=64&&s.p[a.i]<64)s.stats[owner(a.i)][2]++;s.last={...m,c,t,old:s.p};s.p=m.r
+ s.stats[t][3]++;for(let j of m.hits){s.stats[owner(j)][1]++;if(owner(j)!==t)s.stats[t][0]++}for(let a of m.steps)if(m.r[a.i]>=64&&s.p[a.i]<64)s.stats[owner(a.i)][2]++;s.last={...m,c,t,turn:s.stats.reduce((n,a)=>n+a[3],0),old:s.p};s.p=m.r
  let ids=seats(s.n)
  for(let i of ids)if(ids.filter(j=>s.n===2?j===i:j%2===i%2).every(j=>s.p.slice(4*j,4*j+4).every(v=>v>=64)))s.win=i
  s.t=ids[(ids.indexOf(t)+1)%ids.length]
- if(!s.h[s.t].length)deal(s)
+ if(!s.h[s.t].length)deal(s);nextGift(s)
 }
-function begin(s){Object.assign(s,{game:(crypto.randomUUID?.()||Date.now()),stats:Array.from({length:4},()=>[0,0,0,0]),h:[[],[],[],[]],deck:[],p:Array(16).fill(-1),t:0,last:null,win:null});deal(s)}
+function begin(s){Object.assign(s,{game:(crypto.randomUUID?.()||Date.now()),stats:Array.from({length:4},()=>[0,0,0,0]),h:[[],[],[],[]],deck:[],p:Array(16).fill(-1),t:0,last:null,win:null});resetGifts(s);deal(s)}
 let init
 const worker= {async fetch(req,env){
  if(req.method==='GET')return new Response(html,{headers:{'content-type':'text/html;charset=utf-8'}})
  try{
- let {act,id,name,n,code,k,b,v}=await req.json(),db=env.DB
- if(!/^[a-f0-9-]{36}$/.test(id)||!['create','join','bot','ready','start','get','play','leave'].includes(act))throw Error('요청 오류')
+ let {act,id,name,n,code,k,b,v,aug}=await req.json(),db=env.DB
+ if(!/^[a-f0-9-]{36}$/.test(id)||!['create','join','bot','ready','start','get','play','augment','leave'].includes(act))throw Error('요청 오류')
  await (init??=db.prepare('CREATE TABLE IF NOT EXISTS rooms(code TEXT PRIMARY KEY,data TEXT,v INTEGER)').run())
  if(env.user)id="user:"+env.user;let s,me=0,rev=0,who={id,account:env.user,name:env.user||String(name||'민트').slice(0,10)}
  if(act==='create'){
  code=Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('')
- s={n:n===2?2:4,u:[who],time:Date.now()}
+ s={aug:aug===true,n:n===2?2:4,u:[who],time:Date.now()}
  await db.prepare('INSERT INTO rooms VALUES(?,?,0)').bind(code,JSON.stringify(s)).run()
  }else{
  let row=await db.prepare('SELECT * FROM rooms WHERE code=?').bind(code).first()
@@ -192,19 +319,21 @@ const worker= {async fetch(req,env){
  if(act==='join'&&me<0&&!s.p){me=seats(s.n).find(i=>!s.u[i])??-1;if(me>=0)s.u[me]=who}
  if(me<0)throw Error('입장할 수 없는 방이에요')
  if(act==='bot'&&me===0&&!s.p&&seats(s.n).includes(k)&&k&&(!s.u[k]||s.u[k].bot))s.u[k]=s.u[k]?null:{name:['','살구봇','포도봇','소다봇'][k],ready:true,bot:true}
- if(act==='get'&&s.p&&s.win==null&&s.u[s.t]?.bot&&Date.now()-s.time>1700){
+ if(act==='augment'){if(!s.p||v!==rev)throw Error('이미 처리된 선택입니다');acceptGift(s,me,k)}
+ if(act==='get'&&s.p&&s.offer&&s.u[s.offer.i]?.bot&&Date.now()-s.time>1100){acceptGift(s,s.offer.i,s.offer.choices[rand(3)]);act='auto'}
+ if(act==='get'&&s.p&&!s.offer&&s.win==null&&s.u[s.t]?.bot&&Date.now()-s.time>1700){
  let a=s.t,list=options(s).flatMap((arr,k)=>arr.map((m,b)=>({k,b,value:m.r.reduce((z,v,i)=>z+((s.n===2?owner(i)===a:owner(i)%2===a%2)?1:-1)*(v<0?-12:v>=64?v+30:v),0)+Math.random()*4})))
  let choice=list.sort((a,b)=>b.value-a.value)[0];play(s,choice.k,choice.b);act='auto'
  }
  if(act==='ready'&&!s.p)s.u[me].ready=!s.u[me].ready; if(act==='start'){if(me||s.u.filter((x,i)=>x&&(i===0||x.ready)).length!==s.n||s.p&&s.win==null)throw Error('모든 참가자를 기다려 주세요');begin(s)}
  if(act==='play'){if(v!==rev||s.t!==me||s.win!=null||!Number.isInteger(k)||!Number.isInteger(b))throw Error('차례를 확인해 주세요');play(s,k,b)}
- if(act==='leave'){if(!me){await db.prepare('DELETE FROM rooms WHERE code=?').bind(code).run();return Response.json({})}s.u[me]=null;delete s.p}
+ if(act==='leave'){s.offer=null;if(!me){await db.prepare('DELETE FROM rooms WHERE code=?').bind(code).run();return Response.json({})}s.u[me]=null;delete s.p}
  if(act!=='get'){s.time=Date.now();
  if(!(await db.prepare('UPDATE rooms SET data=?,v=v+1 WHERE code=? AND v=?').bind(JSON.stringify(s),code,rev).run()).meta.changes)throw Error('다시 시도해 주세요')
  rev++
  }
  }
- return Response.json({code,me,matchId:s.game,summary:s.stats?.[me],v:rev,n:s.n,bots:s.u.map(x=>x?.bot),ready:s.u.map(x=>x?.ready),names:s.u.map(x=>x?.name),p:s.p,t:s.t,win:s.win,last:s.last,hand:s.p?s.h[me]:[],opts:s.p&&s.t===me&&s.win==null?options(s):[]})
+ return Response.json({code,me,matchId:s.game,summary:s.stats?.[me],v:rev,aug:s.aug,order:s.order,picks:s.picks,offer:s.offer?{i:s.offer.i,tier:s.offer.tier,choices:s.offer.i===me?s.offer.choices:[]}:null,n:s.n,bots:s.u.map(x=>x?.bot),ready:s.u.map(x=>x?.ready),names:s.u.map(x=>x?.name),p:s.p,t:s.t,win:s.win,last:s.last,hand:s.p?s.h[me]:[],opts:s.p&&s.t===me&&s.win==null?options(s):[]})
  }catch(e){return Response.json({error:e.message})}
 }}
 const DB={prepare(sql){let a;return {bind(...args){a=args;return this},first(){return JSON.parse(localStorage['table_'+a[0]]||'null')},run(){
@@ -266,7 +395,7 @@ function serve(c){
  }
  if(!msg?.request)return
  const x=msg.request
- if(x.code!==ownerCode||!['join','get','ready','leave','play'].includes(x.act)||typeof x.id!=='string'||!Number.isSafeInteger(msg.seq))return
+ if(x.code!==ownerCode||!['join','get','ready','leave','play','augment'].includes(x.act)||typeof x.id!=='string'||!Number.isSafeInteger(msg.seq))return
  if(c.bound&&c.bound!==x.id)return
  c.bound=x.id
  let value=await local(x)
@@ -365,7 +494,36 @@ function voice(el,k){let f=el.files[0];if(!f)return;let r=new FileReader;r.onloa
 let audio,ctx
 function say(k){audio?.pause();if(!sound)return;if(localStorage['v'+k]){audio=new Audio(localStorage['v'+k]);audio.play().catch(()=>notice('음성 파일을 확인해 주세요'));return}
 ctx??=new AudioContext();let o=ctx.createOscillator(),a=ctx.createGain(),t=ctx.currentTime;o.frequency.value=k==='hit'?280:580;o.frequency.exponentialRampToValueAtTime(k==='hit'?90:910,t+.17);a.gain.setValueAtTime(.08,t);a.gain.exponentialRampToValueAtTime(.001,t+.28);o.connect(a).connect(ctx.destination);o.start();o.stop(t+.3)}
-function home(){g=null;document.body.classList.remove('game');app.innerHTML='<div class="lobby enter"><section class="panel stack"><div class=tag>SONG MINT　✦　MARBLE CLUB</div><h1>송카루</h1><label>게스트 닉네임<input id=nick maxlength=10 required autocomplete="nickname" placeholder="닉네임을 입력하세요 (1~10자)"></label><div class="row mode"><button class=on onclick="pick(2,this)">1 대 1</button><button onclick="pick(4,this)">2 대 2 팀전</button></div><button class=primary onclick="send(\'create\')">방 만들기</button><div class=sep>방장의 브라우저가 게임을 진행합니다</div><div class=row><input id=code maxlength=6 placeholder="6자리 방 코드" style="text-transform:uppercase"><button class=join onclick="send(\'join\')">입장하기</button></div></section></div>';mode=2;$('nick').value=sessionStorage.nick||'';$('code').value=new URLSearchParams(location.search).get('room')||'';if(location.search)history.replaceState(null,'',location.pathname)}
+let augMode=false,perkChoice=null
+function setAug(v,e){
+ augMode=v
+ for(let b of e.parentNode.children)b.classList.toggle('on',b===e)
+ $('explainMode').textContent=v?'구슬이 도착할 때마다 증강 선택 · 최대 3개':'기본 카드 효과로 플레이합니다'
+}
+function giftBook(){
+ popup('<h2>증강 현황</h2><p>처음 세 번의 안전지대 진입마다 세 후보 중 하나를 선택합니다. 순서는 모두 같으며 다른 사람과 같은 증강을 가질 수 있어요. 선택한 효과는 이번 경기 내내 기본 효과 대신 사용할 수 있습니다.</p>'+ids(g.n).map(i=>'<h3>'+marks[i]+' '+esc(g.names[i])+'</h3>'+g.order.map((tier,j)=>{
+ let id=g.picks[i][j];return '<p><b>'+tiers[tier]+' · '+(id==null?'미획득':gifts[id][0])+'</b>'+(id==null?'':'<br>'+gifts[id][1])+'</p>'
+ }).join('')).join(''))
+}
+function giftRow(){
+ if(!g.aug)return ''
+ return '<button class=giftbar onclick="giftBook()">증강 '+g.picks[g.me].length+'/3　'+g.order.map((x,j)=>'<span class="tier t'+x+'">'+(g.picks[g.me].length>j?'✓ ':'')+tiers[x]+'</span>').join('')+'</button>'
+}
+function draft(){
+ if(g.offer.i!==g.me)return '<div class=waiting>'+esc(g.names[g.offer.i])+' 님이 '+tiers[g.offer.tier]+' 증강을 선택하고 있어요.</div>'
+ return '<div class=draft>'+g.offer.choices.map(id=>'<button class="tier t'+g.offer.tier+'" onclick="send(\'augment\','+id+')"><i>✦</i><b>'+gifts[id][0]+'</b><span>'+gifts[id][1]+'</span></button>').join('')+'</div>'
+}
+function powers(){
+ if(sel<0||!g.opts[sel])return ''
+ let all=[...new Set(g.opts[sel].map(m=>m.perk??-1))]
+ if(all.length<2&&all[0]===-1)return ''
+ return '<div class=powers>'+all.map(id=>'<button class="'+(id===perkChoice?'on':'')+'" onclick="perkChoice='+id+';trail=[];redraw()">'+(id<0?'기본':gifts[id][0])+'</button>').join('')+'</div>'
+}
+function cardEffect(){let m=g.opts[sel]?.find(x=>(x.perk??-1)===perkChoice);return m?.effect??g.hand[sel]}
+function powerTitle(){return perkChoice>=0&&perkChoice!==null?gifts[perkChoice][1]:desc[g.hand[sel]][1]}
+
+
+function home(){g=null;augMode=false;document.body.classList.remove('game');app.innerHTML='<div class="lobby enter"><section class="panel stack"><div class=tag>SONG MINT　✦　MARBLE CLUB</div><h1>송카루</h1><label>게스트 닉네임<input id=nick maxlength=10 required autocomplete="nickname" placeholder="닉네임을 입력하세요 (1~10자)"></label><div class="row mode"><button class=on onclick="pick(2,this)">1 대 1</button><button onclick="pick(4,this)">2 대 2 팀전</button></div><div class="row mode variants"><button class=on onclick="setAug(false,this)">일반 모드</button><button onclick="setAug(true,this)">✦ 증강 모드</button></div><small id=explainMode>기본 카드 효과로 플레이합니다</small><button class=primary onclick="send(\'create\')">방 만들기</button><div class=sep>방장의 브라우저가 게임을 진행합니다</div><div class=row><input id=code maxlength=6 placeholder="6자리 방 코드" style="text-transform:uppercase"><button class=join onclick="send(\'join\')">입장하기</button></div></section></div>';mode=2;$('nick').value=sessionStorage.nick||'';$('code').value=new URLSearchParams(location.search).get('room')||'';if(location.search)history.replaceState(null,'',location.pathname)}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&['nick','code'].includes(e.target.id)&&!e.isComposing&&!modal.open){e.preventDefault();send($('code').value.trim()?'join':'create')}})
 function pick(n,e){mode=n;for(let b of e.parentNode.children)b.classList.toggle('on',b===e)}
 
@@ -374,7 +532,7 @@ function people(){return '<div class=players>'+ids(g.n).map(i=>'<div class="pers
 function invite(){if(failed){failed=false;location.reload();return}let u=location.origin+location.pathname+'?room='+g.code;if(!navigator.clipboard)return prompt('초대 주소',u);navigator.clipboard.writeText(u).then(()=>notice('초대 주소 복사 완료'),()=>prompt('초대 주소',u))}
 function leave(){if(confirm(g.me?'나가면 진행 중인 경기가 종료됩니다. 나갈까요?':'방을 닫을까요?'))send('leave')}
 function bar(){return '<div id=status>'+(!g.me?(failed?'연결 실패 · AI 전용':'내가 방장 · 탭을 열어 두세요'):'방장과 연결됨')+'</div><div class=row><button class=mini onclick="invite()">'+(failed?'다시 연결':'방 '+g.code+' · 초대')+'</button><button class=mini onclick="leave()">나가기</button></div>'}
-function lobby(){document.body.classList.remove('game');app.innerHTML='<div class="lobby enter"><section class="panel stack">'+bar()+'<div class=tag>SONG MINT　✦　LOBBY</div><h2>대기실 · '+(g.n===2?'1 대 1':'2 대 2')+'</h2>'+people()+'<button class=primary onclick="send(\''+(g.me?'ready':'start')+'\')">'+(!g.me?'게임 시작':g.ready[g.me]?'준비 취소':'준비 완료')+'</button></section></div>'}
+function lobby(){document.body.classList.remove('game');app.innerHTML='<div class="lobby enter"><section class="panel stack">'+bar()+'<div class=tag>SONG MINT　✦　LOBBY</div><h2>'+(g.aug?'증강 모드':'일반 모드')+' · '+(g.n===2?'1 대 1':'2 대 2')+'</h2>'+people()+'<button class=primary onclick="send(\''+(g.me?'ready':'start')+'\')">'+(!g.me?'게임 시작':g.ready[g.me]?'준비 취소':'준비 완료')+'</button></section></div>'}
 const angle=(i,r)=>[50-Math.sin(i*Math.PI/32)*r,50+Math.cos(i*Math.PI/32)*r],xy=([x,y])=>'left:'+x+'%;top:'+y+'%;'
 function coord(i,v){let w=i>>2;return v<0?angle(w*16+7+(i%2)*1.7,29+(i%4>>1)*5):v<64?angle(w*16+v,45):angle(w*16,39-(v-64)*5)}
 const feelings=['미소','분노','윙크','환호']
@@ -407,7 +565,7 @@ function paintFace(){
  if(!emoteNow||!$('board'))return
  const {i,n}=emoteNow
  $('expression')?.remove()
- $('board').insertAdjacentHTML('beforeend','<div id=expression role=status style="--c:'+colors[i]+'"><div class="face f'+n+'"></div><span>'+marks[i]+' '+esc(g.names[i])+' · '+feelings[n]+'</span></div>')
+ $('board').insertAdjacentHTML('beforeend','<div id=expression data-seat="'+i+'" role=status style="--c:'+colors[i]+'"><div class="face f'+n+'"></div><span>'+marks[i]+' '+esc(g.names[i])+' · '+feelings[n]+'</span></div>')
 }
 const facesFor={hit:1,lose:1,catch:2,swap:2,split:2,win:3,safe:3}
 function ornaments(){
@@ -436,7 +594,7 @@ function board(p,m){
  let i=w*4+j,active=m?.steps.some(a=>a.i===i)
  h+='<div id="b'+i+'" class="ball '+(active?'target':'')+'" style="'+xy(coord(i,p[i]))+'--c:'+colors[w]+'" title="'+names[w]+' '+(j+1)+'번">'+marks[w]+'</div>'
  }
- return h+'<div class=center><div class="portrait face f'+mood+'"></div><div class="ribbon">'+(g.win!=null?team(g.win)+' 승리':g.t===g.me?'내 차례':esc(g.names[g.t])+' 차례')+'</div></div>'
+ return h+'<div class=center><div class="portrait face f'+mood+'"></div><div class="ribbon">'+(g.win!=null?team(g.win)+' 승리':g.offer?'증강 선택':g.t===g.me?'내 차례':esc(g.names[g.t])+' 차례')+'</div></div>'
 }
 function roster(){
  return '<div class="players count'+g.n+'">'+ids(g.n).map(i=>{
@@ -461,10 +619,10 @@ function render(){
  let first=!document.body.classList.contains('game')
  if(first){mood=0;emoteNow=null}
  document.body.classList.add('game')
- let my=g.t===g.me,win=g.win!=null,m=stage().final,pass=my&&g.opts.some(a=>a.length)&&g.opts.every(a=>!a.some(b=>b.steps.length))
- let title=win?team(g.win)+' 승리!':my?(pass?'버릴 카드 한 장을 골라 주세요':sel<0?'카드를 선택하세요':'선택한 카드'):esc(g.names[g.t])+' 님의 차례'
- const guideHtml=sel>=0?guide():''
- app.innerHTML='<div class="play '+(first?'enter':'')+'"><div class=tableWrap><div class=board id=board>'+board(g.p,m)+overlay()+'</div></div><section class="panel stack side '+(sel>=0?'picking':'')+'"><div class=tools>'+bar()+'</div>'+roster()+'<div class=speak><b>송민트</b> '+speech+'</div><div class=turnTitle><strong>'+title+'</strong><small>'+(win?'경기 종료':my?'내 차례':team(g.t))+'</small></div>'+(win?'<div class=result>'+ (g.me?'호스트가 다시 시작할 수 있어요.':'<button class=primary onclick="send(\'start\')">다시 시작</button>')+'</div>':hand(pass)+guideHtml)+emotes()+'</section></div>'
+ let my=!g.offer&&g.t===g.me,win=g.win!=null,m=stage().final,pass=my&&g.opts.some(a=>a.length)&&g.opts.every(a=>!a.some(b=>b.steps.length))
+ let title=g.offer?(g.offer.i===g.me?tiers[g.offer.tier]+' 증강 하나 선택':'증강 선택 중'):win?team(g.win)+' 승리!':my?(pass?'버릴 카드 한 장을 골라 주세요':sel<0?'카드를 선택하세요':'선택한 카드'):esc(g.names[g.t])+' 님의 차례'
+ const guideHtml=sel>=0?powers()+guide():''
+ app.innerHTML='<div class="play '+(first?'enter':'')+'"><div class=tableWrap><div class=board id=board>'+board(g.p,m)+overlay()+'</div></div><section class="panel stack side '+(sel>=0?'picking':'')+'"><div class=tools>'+bar()+'</div>'+roster()+giftRow()+'<div class=speak><b>송민트</b> '+speech+'</div><div class=turnTitle><strong>'+title+'</strong><small>'+(g.offer?(g.picks[g.offer.i].length+1)+'/3':win?'경기 종료':my?'내 차례':team(g.t))+'</small></div>'+(g.offer?draft():win?'<div class=result>'+ (g.me?'호스트가 다시 시작할 수 있어요.':'<button class=primary onclick="send(\'start\')">다시 시작</button>')+'</div>':hand(pass)+guideHtml)+emotes()+'</section></div>'
  paintFace()
 }
 
@@ -472,9 +630,9 @@ function render(){
 let speech='첫 수는 출발 카드로!'
 let trail=[]
 function stage(){
- let list=(g.opts[sel]||[]).map((m,b)=>({m,b,seq:m.steps.flatMap(a=>g.hand[sel]===11?[a.i]:[a.i,a.path.at(-1)])}))
+ let list=(g.opts[sel]||[]).map((m,b)=>({m,b,seq:m.steps.flatMap(a=>cardEffect()===11?[a.i]:[a.i,a.path.at(-1)])})).filter(x=>(x.m.perk??-1)===perkChoice)
  for(let j=0;j<trail.length;j++)list=list.filter(x=>x.seq[j]===trail[j])
- let z=trail.length,f=list[0],final=f&&z===f.seq.length?f.m:null,swap=g.hand[sel]===11,ball=swap||z%2===0
+ let z=trail.length,f=list[0],final=f&&z===f.seq.length?f.m:null,swap=cardEffect()===11,ball=swap||z%2===0
  let items=final?[]:[...new Set(list.map(x=>x.seq[z]))].map(v=>{
  let i=ball?v:trail[z-1],pt=coord(i,ball?g.p[i]:v),a=list.find(x=>x.seq[z]===v).m.steps[z>>1]
  return {v,i,pt,a,label:ball?marks[i>>2]+names[i>>2]+' '+(i%4+1)+'번':a.d===0?'출발':(a.d>0?'+':'')+a.d+'칸'+(v>=64?' · 도착':'')}
@@ -495,19 +653,19 @@ function guide(){
  if(sel<0)return '<small>① 카드 선택　② 말 선택　③ 도착 칸 선택 · 숫자 1~4, Tab, Enter, Esc</small>'
  let {items,ball,final,f,z,swap}=stage()
  if(!f)return ''
- let left=g.hand[sel]===7&&z>=2&&!final?' · 남은 '+(7-f.m.steps[0].d)+'칸':''
+ let left=cardEffect()===7&&z>=2&&!final?' · 남은 '+(7-f.m.steps[0].d)+'칸':''
  let title=final?(!final.steps.length?'이동 불가 · 한 장 버리기':(final.hits.length?final.hits.length+'개 잡기 · ':'')+'경로 확인'):swap?(z?'③ 교환할 다른 말':'② 내 말'):ball?(z?'④ 두 번째 말':'② 움직일 말'):(z>1?'⑤ 마지막 도착 칸':'③ 도착 칸')
- return '<div class=guide><div aria-live=polite>'+'<b>'+desc[g.hand[sel]][1]+'</b><span>'+title+left+'</span></div><div class=choices>'+items.map((x,j)=>'<button onclick="selectStep('+x.v+')">'+(ball?'':(j+1)+'. ')+x.label+'</button>').join('')+'</div><div class=row>'+(z?'<button onclick="trail.pop();redraw()">이전</button>':'')+'<button onclick="cancelPick()">취소</button>'+(final?'<button class=on onclick="confirmMove()">'+(final.steps.length?'확정':'버리기')+'</button>':'')+'</div></div>'
+ return '<div class=guide><div aria-live=polite>'+'<b>'+powerTitle()+'</b><span>'+title+left+'</span></div><div class=choices>'+items.map((x,j)=>'<button onclick="selectStep('+x.v+')">'+(ball?'':(j+1)+'. ')+x.label+'</button>').join('')+'</div><div class=row>'+(z?'<button onclick="trail.pop();redraw()">이전</button>':'')+'<button onclick="cancelPick()">취소</button>'+(final?'<button class=on onclick="confirmMove()">'+(final.steps.length?'확정':'버리기')+'</button>':'')+'</div></div>'
 }
 function confirmMove(){let s=stage();if(s.final){index=s.f.b;send('play')}}
 function redraw(){render();document.querySelector('.guide .choices button,.guide .on,.card')?.focus({preventScroll:true})}
 function cancelPick(){if(busy)return;sel=-1;trail=[];redraw()}
 function selectStep(v){if(busy)return;if(stage().items.some(x=>x.v===v)){trail.push(v);redraw()}}
-function choose(k){
+function choose(k){if(g.offer)return notice('증강 선택 후 진행됩니다');
  if(busy)return notice('이동 중이에요');if(g.me!==g.t)return notice('내 차례에 선택할 수 있어요')
  let c=g.hand[k]
  if(!g.opts[k]?.length)return notice(c===11?'교환 가능한 두 말이 없어요':c===4?'후진할 말이 없거나 길이 막혔어요':g.p.slice(g.me*4,g.me*4+4).every(v=>v<0)?'먼저 출발 카드가 필요해요':'보호된 말이나 내 말에 막히거나 남은 칸이 부족해요')
- sel=k;trail=[];redraw()
+ perkChoice=g.opts[k][0].perk??-1;sel=k;trail=[];redraw()
 }
 document.addEventListener('keydown',e=>{if(!g?.p||modal.open||g.win!=null)return;if(e.key==='Escape'&&sel>=0)cancelPick();if(/^[1-4]$/.test(e.key)&&g.hand[e.key-1])choose(e.key-1)})
 document.addEventListener('click',e=>{if(e.target.matches('.ball,.spot'))notice(sel<0?'먼저 카드를 선택하세요':'테두리가 빛나는 선택지를 눌러 주세요')})
@@ -533,11 +691,11 @@ async function send(act,slot){
  if(act==='join'&&!code)return notice('방 코드를 입력하세요')
  if(act==='get')polling=true;else busy=true
  let original=g;try{
- let r=await gameRequest('/',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({act,id,code,name,n:mode,k:slot??sel,b:index,v:g?.v}),signal:AbortSignal.timeout(7000)}),x=await r.json()
+ let r=await gameRequest('/',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({act,id,code,name,aug:augMode,n:mode,k:slot??sel,b:index,v:g?.v}),signal:AbortSignal.timeout(7000)}),x=await r.json()
  if(act==="get"&&(g!==original||busy))return;if(x.error){if(act==='get'&&/방을 찾|입장할/.test(x.error)){delete sessionStorage.room;home()}notice(x.error);return}
  if(act==='leave'){delete sessionStorage.room;home();return}
  if(g&&g.v===x.v&&act==='get')return
- let animate=g?.p&&x.last&&x.v!==g.v
+ let animate=g?.p&&x.last&&x.last.turn!==g.last?.turn
  g=x;sessionStorage.room=x.code;sessionStorage.nick=name
  schedule();if(animate){busy=true;await motion()}
  sel=-1;index=0;if(!animate){trail=[];if(!x.last){mood=0;emoteNow=null}if(!x.last)speech="첫 수는 출발 카드로!";render()}

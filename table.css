@@ -102,3 +102,25 @@ header strong{font-size:17px;padding:5px 9px}header button{font-size:12px;paddin
 @media(max-width:360px){.side{padding:10px 7px}.reactions{gap:6px}.side .person i{display:none}.card{font-size:11px}.card b{font-size:13px}.lobby .panel{padding:16px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
 
+
+#expression{inset:auto;top:50%;left:50%;translate:-50% -50%;width:22%;aspect-ratio:1;background:#0c4642;border:.3cqw solid var(--c);box-shadow:0 .5cqw 2cqw #002f42aa}
+#expression[data-seat="0"]{top:79%;left:62%}
+#expression[data-seat="1"]{top:62%;left:21%}
+#expression[data-seat="2"]{top:21%;left:38%}
+#expression[data-seat="3"]{top:38%;left:79%}
+#expression span{width:max-content;max-width:30cqw;bottom:-2cqw;font-size:clamp(11px,2.05cqw,17px);border:1px solid white}
+#expression .face{border:none;width:94%}
+.variants button{padding:9px 5px;font-size:15px}
+#explainMode{text-align:center;font-size:13px}
+.lobby:has(.variants) .panel{gap:11px;padding-block:24px}
+.giftbar,.powers{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.giftbar{background:#e8f3f2;font-size:13px;padding:6px;border:1px solid #d9e8e5}
+.tier{padding:3px 10px;border-radius:10px;border:1px solid #bac8d5;color:#304861;background:linear-gradient(130deg,#fff,#dce7f4)}
+.t1{background:linear-gradient(130deg,#fff9db,#f8d683);color:#764611;border-color:#dfb252}
+.t2{background:linear-gradient(125deg,#cef9ff,#f9e4ff,#d8ccff);color:#64338b;border-color:#b093ed}
+.draft{display:grid;gap:9px}.draft button{padding:12px;text-align:left;display:grid;grid-template-columns:30px 1fr;gap:3px 7px}
+.draft i{grid-row:span 2;align-self:center;font-size:24px}.draft span{font-size:14px;font-weight:500;word-break:keep-all}
+.powers button{padding:7px 11px;font-size:14px}
+.guide b{color:#096855;font-size:14px;word-break:keep-all}
+@media(max-width:950px){.picking .powers{order:0}.lobby:has(.variants) .panel{gap:8px}.variants button{font-size:14px}.giftbar{font-size:12px;gap:4px}.tier{padding:3px 7px}.draft button{padding:8px}.guide .choices button{font-size:12px}.picking .players{display:none}}
+
