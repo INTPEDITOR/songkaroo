@@ -28,7 +28,7 @@ function paintFace(){
  if(!emoteNow||!$('board'))return
  const {i,n}=emoteNow
  $('expression')?.remove()
- $('board').insertAdjacentHTML('beforeend','<div id=expression data-seat="'+i+'" role=status style="--c:'+colors[i]+'"><div class="face f'+n+'"></div><span>'+marks[i]+' '+esc(g.names[i])+' · '+feelings[n]+'</span></div>')
+ $('board').parentElement.insertAdjacentHTML('beforeend','<div id=expression data-seat="'+i+'" role=status style="--c:'+colors[i]+'"><div class="face f'+n+'"></div><span>'+marks[i]+' '+esc(g.names[i])+' · '+feelings[n]+'</span></div>')
 }
 const facesFor={hit:1,lose:1,catch:2,swap:2,split:2,win:3,safe:3}
 function quarter(w,x,y){

@@ -271,6 +271,11 @@ body:not(.low) .enter .cards .card{animation:dealIn .36s backwards}
 .board .hoverPath circle{fill:#007764}
 #expression[data-seat="0"]{top:79%;left:29%}#expression[data-seat="1"]{top:29%;left:21%}#expression[data-seat="2"]{top:21%;left:71%}#expression[data-seat="3"]{top:71%;left:79%}
 
+
+.tableWrap{position:relative;overflow:visible;container-type:inline-size}
+.tableWrap>#expression{z-index:10;overflow:visible;filter:none}
+.tableWrap>#expression span{max-width:36cqw;white-space:normal;overflow:visible;overflow-wrap:anywhere;text-align:center;line-height:1.3;padding:.65cqw 1.35cqw;bottom:-2cqw;font-weight:700;box-shadow:0 2px 6px #15393038}
+
 </style><header><strong>♧ 송카루</strong><div><button id=account onclick="records()">내 기록</button> <button onclick="help()">규칙 보기</button> <button onclick="settings()">⚙ 설정</button></div></header><main id="app"></main><dialog id="modal"></dialog><div id="note" role=status></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>const tiers=['실버','골드','프리즘']
 const gifts=[
@@ -1531,7 +1536,7 @@ function paintFace(){
  if(!emoteNow||!$('board'))return
  const {i,n}=emoteNow
  $('expression')?.remove()
- $('board').insertAdjacentHTML('beforeend','<div id=expression data-seat="'+i+'" role=status style="--c:'+colors[i]+'"><div class="face f'+n+'"></div><span>'+marks[i]+' '+esc(g.names[i])+' · '+feelings[n]+'</span></div>')
+ $('board').parentElement.insertAdjacentHTML('beforeend','<div id=expression data-seat="'+i+'" role=status style="--c:'+colors[i]+'"><div class="face f'+n+'"></div><span>'+marks[i]+' '+esc(g.names[i])+' · '+feelings[n]+'</span></div>')
 }
 const facesFor={hit:1,lose:1,catch:2,swap:2,split:2,win:3,safe:3}
 function quarter(w,x,y){
