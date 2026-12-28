@@ -116,7 +116,7 @@ combo('no undo of scoring and draft',()=>{
  assert.equal(s.undo,null);assert(!skillList(s,1).some(x=>x[0]===40))
 })
 combo('slot and borrowed timers',()=>{
- let s=game([47],[58]);respond(s);skill(s,47);assert(s.jobs.length);respond(s)
+ let s=game([47],[58]);respond(s);while(s.jobs.length)respond(s);skill(s,47);assert(s.jobs.length);respond(s);while(s.jobs.length)respond(s)
  assert(has(s,0,s.fx[0].loan));startRound(s);assert.equal(s.fx[0].loan,null);assert.equal(s.jobs.length,2)
 })
 combo('shared advance nonrecursive',()=>{

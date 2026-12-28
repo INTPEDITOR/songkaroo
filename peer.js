@@ -68,7 +68,7 @@ function serve(c){
 }
 function connect(code,hosting){
  if(typeof Peer==='undefined')return Promise.reject(Error('연결 모듈 로드 실패'))
- const key='songkaru-v5-'+code
+ const key='songkaru-v6-'+code
  return new Promise((ok,no)=>{
  let done=false
  let fail=()=>{if(!done){done=true;clearTimeout(limit);no(Error('방장 연결 실패'))}}

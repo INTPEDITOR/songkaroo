@@ -92,6 +92,11 @@ page=page.replace(/function guide\(\)[\s\S]*?function choose\(k\)/,()=>fs.readFi
 page=page.replace(/^const lines=.*$/m,'').replace(/^let speech=.*$/m,'').replace('speech=lines[k][g.v%lines[k].length];','').replace('if(!x.last)speech="첫 수는 출발 카드로!";','')
 .replace('let paths=[...steps,...(ball?[]:items.map(x=>x.a))].map','let paths=steps.map')
 page=page.replace(/^function coord\(i,v\)\{let w=.*$/m,'').replace('숫자가 커지는 방향으로 한 바퀴 돌아','각 구역의 1~18번을 따라 이동합니다. 자기 구역으로 돌아오면 17번에서 안쪽으로 꺾어').replace('안쪽으로 꺾어 안쪽','안쪽으로 꺾어 안전지대')
+page=page.replace('앞으로 10칸','10칸 전진 또는 다음 사람 카드 버리기')
+.replace('교환은 트랙','10카드는 10칸 전진하거나 다음 사람이 직접 카드 한 장을 버리고 차례를 마치게 합니다. 다음 사람의 손패가 비면 방해할 수 없습니다.</p><p>교환은 트랙')
+.replace('===perkChoice)', '===perkChoice&&x.m.burn==null)')
+.replace('perkChoice=g.opts[k][0].perk??-1','perkChoice=g.opts[k].find(m=>m.burn==null)?.perk??-1')
+.replace('if(!careful&&stage().final','if(!careful&&stage().final')
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
 

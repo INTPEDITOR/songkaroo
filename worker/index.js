@@ -64,7 +64,7 @@ const gifts=[
 // Stable indices: S01=0, G01=20, P01=40. P15 is absorption, P19 is the universe.
 const itemNames=['방패','폭탄','자석','주사위','조커','청사과','투명 물약','덫']
 const itemHelp=['포획 1회 방어','상대 5칸 후진','6칸 안의 상대 바로 뒤로','무작위 1~6칸 전진','원하는 카드로 교체','무료 출발','다음 내 턴까지 보호','빈칸에 지뢰 설치']
-const shortCards=['','출발·1·11','2칸','3칸','후진','아무 말 5','6칸','분배','8칸','9칸','10칸','교환','12칸','쓸기']
+const shortCards=['','출발·1·11','2칸','3칸','후진','아무 말 5','6칸','분배','8칸','9칸','10칸 또는 버리기 공격','교환','12칸','쓸기']
 const normalCard=c=>[2,3,6,8,9,10,12].includes(c)
 const rand=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n
 const pickOne=a=>a[rand(a.length)]
@@ -403,6 +403,7 @@ function startTurn(s){
  s.phase='card';s.chain=0;s.extra=(a.credit||0)+(a.danceTurn?1:0)
  a.turn++;a.spent={};a.credit=0;a.danceTurn=false;a.hunt=false;a.combo=0;a.guard=[];a.ward=[];a.hide=false;a.caught=false;a.lastCard=false
  if(leftCount(s,s.t)===1&&has(s,s.t,55))s.extra++
+ if(s.burnTo===s.t){s.extra=0;return}
  if(a.save&&has(s,s.t,53))askEffect(s,s.t,53,'저장한 내 말 위치를 복구할까요?',[['복구','load']])
 }
 function cycle(s){
@@ -457,6 +458,13 @@ function augmentedPlay(s,k,b){
  let m=options(s)[k]?.[b]
  if(!m)throw Error('현재 사용할 수 없는 이동입니다')
  let t=s.t,a=s.fx[t],c=s.h[t].splice(k,1)[0]
+ if(m.forced||m.burn!=null){
+ s.burnTo=m.burn??null
+ s.undo=null;s.extra=0;s.phase='ending';s.stats[t][3]++
+ s.last={c,t,old:s.p.slice(),steps:[],hits:[],turn:++s.logId,forced:!!m.forced,burn:m.burn}
+ note(s,m.forced?s.u[t].name+' · 카드 한 장 버림':s.u[m.burn].name+' · 이번 차례 카드 버리기')
+ pump(s);return
+ }
  saveUndo(s)
  a.once.played=true;a.lastCard=!s.h[t].length
  if(normalCard(c))a.curse=false
@@ -557,7 +565,7 @@ function resolveChoice(s,i,k){
 
 
 function skillList(s,i){
- if(!s.aug||!s.p||s.offer||s.jobs.length||s.t!==i||s.win!=null||s.phase!=='card')return []
+ if(s.burnTo===i||!s.aug||!s.p||s.offer||s.jobs.length||s.t!==i||s.win!=null||s.phase!=='card')return []
  const f=s.fx[i],list=[],h=s.h[i],en=others(s,i),mineBalls=liveBalls(s,i),targets=en.flatMap(w=>liveBalls(s,w)),empty=range(76).filter(x=>atCell(s,x)===-1)
  const add=(id,label,...args)=>list.push([id,label,...args])
  const card=k=>(k+1)+'번 '+shortCards[h[k]]
@@ -735,7 +743,14 @@ function deal(s){
  for(let i of ids)s.h[i]=Array.from({length:4},()=>s.deck.splice(crypto.getRandomValues(new Uint32Array(1))[0]%s.deck.length,1)[0])
 }
 function options(s){
- if(s.offer||s.jobs?.length)return [];let m=s.h[s.t].map(c=>extraMoves(s,c))
+ if(s.offer||s.jobs?.length)return [];
+ const order=seats(s.n),next=order[(order.indexOf(s.t)+1)%order.length]
+ if(s.burnTo===s.t)return s.h[s.t].map(()=>[{steps:[],hits:[],r:s.p,forced:true}])
+ let m=s.h[s.t].map(c=>{
+ let list=extraMoves(s,c)
+ if(c===10&&s.burnTo==null&&s.h[next]?.length)list.push({steps:[],hits:[],r:s.p,burn:next,perk:-2})
+ return list
+ })
  return m.some(x=>x.length)?m:m.map(()=>[{steps:[],hits:[],r:s.p}])
 }
 function play(s,k,b){
@@ -743,13 +758,13 @@ function play(s,k,b){
  let m=options(s)[k]?.[b]
  if(!m)throw Error('다시 선택해 주세요')
  let t=s.t,c=s.h[t].splice(k,1)[0]
- s.stats[t][3]++;for(let j of m.hits){s.stats[owner(j)][1]++;if(owner(j)!==t)s.stats[t][0]++}for(let a of m.steps)if(m.r[a.i]>=76&&s.p[a.i]<76)s.stats[owner(a.i)][2]++;s.last={...m,c,t,turn:s.stats.reduce((n,a)=>n+a[3],0),old:s.p};s.p=m.r
+ s.burnTo=m.burn??null;s.stats[t][3]++;for(let j of m.hits){s.stats[owner(j)][1]++;if(owner(j)!==t)s.stats[t][0]++}for(let a of m.steps)if(m.r[a.i]>=76&&s.p[a.i]<76)s.stats[owner(a.i)][2]++;s.last={...m,c,t,turn:s.stats.reduce((n,a)=>n+a[3],0),old:s.p};s.p=m.r
  let ids=seats(s.n)
  for(let i of ids)if(ids.filter(j=>s.n===2?j===i:j%2===i%2).every(j=>s.p.slice(4*j,4*j+4).every(v=>v>=76)))s.win=i
  s.t=ids[(ids.indexOf(t)+1)%ids.length]
  if(!s.h[s.t].length)deal(s);nextGift(s)
 }
-function begin(s){Object.assign(s,{game:(crypto.randomUUID?.()||Date.now()),stats:Array.from({length:4},()=>[0,0,0,0]),h:[[],[],[],[]],deck:[],p:Array(16).fill(-1),t:0,last:null,win:null});resetGifts(s);if(s.aug){startRound(s);startTurn(s)}else deal(s)}
+function begin(s){Object.assign(s,{burnTo:null,game:(crypto.randomUUID?.()||Date.now()),stats:Array.from({length:4},()=>[0,0,0,0]),h:[[],[],[],[]],deck:[],p:Array(16).fill(-1),t:0,last:null,win:null});resetGifts(s);if(s.aug){startRound(s);startTurn(s)}else deal(s)}
 let init
 export default {async fetch(req,env){
  if(req.method==='GET')return new Response(html,{headers:{'content-type':'text/html;charset=utf-8'}})
@@ -783,7 +798,7 @@ export default {async fetch(req,env){
  if(s.aug&&!s.fx[s.t].spent.any&&skillList(s,s.t).length&&rand(4)!==0){
  let skills=skillList(s,s.t);useSkill(s,s.t,rand(skills.length));act='auto'
  }else{
- let a=s.t,list=options(s).flatMap((arr,k)=>arr.map((m,b)=>({k,b,value:m.r.reduce((z,v,i)=>z+((s.n===2?owner(i)===a:owner(i)%2===a%2)?1:-1)*(v<0?-12:v>=76?v+30:v),0)+Math.random()*4})))
+ let a=s.t,list=options(s).flatMap((arr,k)=>arr.map((m,b)=>({k,b,value:(m.burn!=null?rand(17):0)+m.r.reduce((z,v,i)=>z+((s.n===2?owner(i)===a:owner(i)%2===a%2)?1:-1)*(v<0?-12:v>=76?v+30:v),0)+Math.random()*4})))
  let choice=list.sort((a,b)=>b.value-a.value)[0];play(s,choice.k,choice.b);act='auto'}
  }
  if(act==='ready'&&!s.p)s.u[me].ready=!s.u[me].ready; if(act==='start'){if(me||s.u.filter((x,i)=>x&&(i===0||x.ready)).length!==s.n||s.p&&s.win==null)throw Error('모든 참가자를 기다려 주세요');begin(s)}
@@ -794,7 +809,7 @@ export default {async fetch(req,env){
  rev++
  }
  }
- return Response.json({...powerView(s,me),code,me,v:rev,aug:s.aug,order:s.order,picks:s.picks,offer:s.offer?{i:s.offer.i,tier:s.offer.tier,choices:s.offer.i===me?s.offer.choices:[]}:null,n:s.n,bots:s.u.map(x=>x?.bot),ready:s.u.map(x=>x?.ready),names:s.u.map(x=>x?.name),p:s.p,t:s.t,win:s.win,last:s.last,hand:s.p?s.h[me]:[],opts:s.p&&s.t===me&&s.win==null?options(s):[]})
+ return Response.json({...powerView(s,me),code,me,v:rev,aug:s.aug,order:s.order,picks:s.picks,offer:s.offer?{i:s.offer.i,tier:s.offer.tier,choices:s.offer.i===me?s.offer.choices:[]}:null,n:s.n,bots:s.u.map(x=>x?.bot),ready:s.u.map(x=>x?.ready),names:s.u.map(x=>x?.name),p:s.p,t:s.t,burnTo:s.burnTo,win:s.win,last:s.last,hand:s.p?s.h[me]:[],opts:s.p&&s.t===me&&s.win==null?options(s):[]})
  }catch(e){return Response.json({error:e.message})}
 }}
 const html=String.raw`<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>송카루</title>

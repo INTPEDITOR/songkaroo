@@ -64,7 +64,7 @@ const gifts=[
 // Stable indices: S01=0, G01=20, P01=40. P15 is absorption, P19 is the universe.
 const itemNames=['방패','폭탄','자석','주사위','조커','청사과','투명 물약','덫']
 const itemHelp=['포획 1회 방어','상대 5칸 후진','6칸 안의 상대 바로 뒤로','무작위 1~6칸 전진','원하는 카드로 교체','무료 출발','다음 내 턴까지 보호','빈칸에 지뢰 설치']
-const shortCards=['','출발·1·11','2칸','3칸','후진','아무 말 5','6칸','분배','8칸','9칸','10칸','교환','12칸','쓸기']
+const shortCards=['','출발·1·11','2칸','3칸','후진','아무 말 5','6칸','분배','8칸','9칸','10칸 또는 버리기 공격','교환','12칸','쓸기']
 const normalCard=c=>[2,3,6,8,9,10,12].includes(c)
 const rand=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n
 const pickOne=a=>a[rand(a.length)]
@@ -403,6 +403,7 @@ function startTurn(s){
  s.phase='card';s.chain=0;s.extra=(a.credit||0)+(a.danceTurn?1:0)
  a.turn++;a.spent={};a.credit=0;a.danceTurn=false;a.hunt=false;a.combo=0;a.guard=[];a.ward=[];a.hide=false;a.caught=false;a.lastCard=false
  if(leftCount(s,s.t)===1&&has(s,s.t,55))s.extra++
+ if(s.burnTo===s.t){s.extra=0;return}
  if(a.save&&has(s,s.t,53))askEffect(s,s.t,53,'저장한 내 말 위치를 복구할까요?',[['복구','load']])
 }
 function cycle(s){
@@ -457,6 +458,13 @@ function augmentedPlay(s,k,b){
  let m=options(s)[k]?.[b]
  if(!m)throw Error('현재 사용할 수 없는 이동입니다')
  let t=s.t,a=s.fx[t],c=s.h[t].splice(k,1)[0]
+ if(m.forced||m.burn!=null){
+ s.burnTo=m.burn??null
+ s.undo=null;s.extra=0;s.phase='ending';s.stats[t][3]++
+ s.last={c,t,old:s.p.slice(),steps:[],hits:[],turn:++s.logId,forced:!!m.forced,burn:m.burn}
+ note(s,m.forced?s.u[t].name+' · 카드 한 장 버림':s.u[m.burn].name+' · 이번 차례 카드 버리기')
+ pump(s);return
+ }
  saveUndo(s)
  a.once.played=true;a.lastCard=!s.h[t].length
  if(normalCard(c))a.curse=false
@@ -557,7 +565,7 @@ function resolveChoice(s,i,k){
 
 
 function skillList(s,i){
- if(!s.aug||!s.p||s.offer||s.jobs.length||s.t!==i||s.win!=null||s.phase!=='card')return []
+ if(s.burnTo===i||!s.aug||!s.p||s.offer||s.jobs.length||s.t!==i||s.win!=null||s.phase!=='card')return []
  const f=s.fx[i],list=[],h=s.h[i],en=others(s,i),mineBalls=liveBalls(s,i),targets=en.flatMap(w=>liveBalls(s,w)),empty=range(76).filter(x=>atCell(s,x)===-1)
  const add=(id,label,...args)=>list.push([id,label,...args])
  const card=k=>(k+1)+'번 '+shortCards[h[k]]

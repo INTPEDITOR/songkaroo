@@ -43,7 +43,8 @@ function boardTokens(){
 }
 function powers(){
  if(sel<0||!g.opts[sel])return ''
- let all=[...new Set(g.opts[sel].map(m=>m.perk??-1))]
+ let all=[...new Set(g.opts[sel].filter(m=>m.burn==null).map(m=>m.perk??-1))]
+ if(!all.length)return ''
  if(all.length<2&&all[0]===-1)return ''
  return '<div class=powers>'+all.map(id=>'<button class="'+(id===perkChoice?'on':'')+'" onclick="perkChoice='+id+';trail=[];redraw()">'+(id<0?'기본':gifts[id][0])+'</button>').join('')+'</div>'
 }

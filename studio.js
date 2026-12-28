@@ -10,7 +10,7 @@ function medallion(){
  let i=g.win??activeSeat()
  let c=sel>=0&&!busy?g.hand[sel]:g.last?.c
  let headline=g.win!=null?team(i)+' 승리':i===g.me?'내 차례':esc(g.names[i])
- return '<div class="center seal" style="--seat:'+colors[i]+'"><small>✦ '+marks[i]+' '+team(i)+(g.level?' · '+g.level+'R':'')+' ✦</small><b>'+headline+'</b><span>'+(g.win!=null?'경기 종료':g.offer?'증강 선택 중':g.request?'효과 선택 중':c?(sel>=0&&!busy?'선택 · ':'직전 · ')+desc[c][1]:'카드 선택')+'</span></div>'
+ return '<div class="center seal" style="--seat:'+colors[i]+'"><small>✦ '+marks[i]+' '+team(i)+(g.level?' · '+g.level+'R':'')+' ✦</small><b>'+headline+'</b><span>'+(g.win!=null?'경기 종료':g.offer?'증강 선택 중':g.request?'효과 선택 중':g.burnTo===i?'카드 1장 버리기':g.last?.forced&&sel<0?'카드 버림':c?(sel>=0&&!busy?'선택 · ':'직전 · ')+desc[c][1]:'카드 선택')+'</span></div>'
 }
 function levelFx(kind){return Math.min(1,Math.max(0,Number(localStorage[kind]??.65)))}
 function unlockFx(){
