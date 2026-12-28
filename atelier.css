@@ -1,0 +1,53 @@
+
+/* 송카루 | 별빛 살롱 */
+body.game,body:has(.room){background:radial-gradient(ellipse at 32% 42%,#318d89 0,#175c66 43%,#112e47 86%);isolation:isolate}
+body.game:before,body:has(.lobby.room):before{
+ background:url('sd.png') 0 0/208px 208px repeat,url('sd.png') 104px 104px/208px 208px repeat;
+ inset:-24%;transform:rotate(-12deg);opacity:.093;filter:grayscale(.75);pointer-events:none}
+body.game:after,body:has(.room):after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 10% 20%,#ffecb8 0 1px,transparent 2px) 0 0/173px 167px,radial-gradient(circle at 75% 60%,#bffce6 0 1px,transparent 2px) 0 0/237px 141px;opacity:.4}
+header>strong{font-weight:900;letter-spacing:-.06em}
+.game header,.roomHeader,body:has(.room) header{background:linear-gradient(180deg,#0c263dd6,#0b263e00)}
+:is(.game,body:has(.room)) header strong{color:#ffe5aa;background:none;text-shadow:0 2px 4px #073c42;box-shadow:none}
+:is(.game,body:has(.room)) header button{color:#f2fffe;background:#0f364ccb;border:1px solid #8de2d859;box-shadow:inset 0 1px #fff2;border-radius:12px}
+.lobby:not(.room) .panel,.room .panel,.side.panel,dialog{border-radius:24px 8px 24px 8px;border:2px solid #f9e4ad;background:linear-gradient(145deg,#fffffe,#effbf7 74%,#dbf4ee);box-shadow:0 15px 42px #06213740,inset 0 0 0 4px #fff,inset 0 0 0 5px #c2a35b65}
+.lobby:not(.room) .panel{position:relative;overflow:hidden;isolation:isolate}
+.lobby:not(.room) .panel:before{content:'';position:absolute;inset:-60%;background:url('sd.png') center/135px repeat;opacity:.047;transform:rotate(-15deg);pointer-events:none;z-index:-1}
+.lobby .primary,.room .primary{background:linear-gradient(#24b69c,#047370);text-shadow:0 1px 3px #015142;border-radius:15px 6px;box-shadow:inset 0 0 0 2px #a7f3d991,0 4px 0 #044f54,0 8px 17px #14887930}
+.side.panel{padding:18px 20px;gap:10px}
+.side .turnStrip{min-height:46px;border-radius:14px 4px;background:linear-gradient(110deg,#173549,#244e67);border:1px solid #ddbc79}
+.side .turnStrip.mine{background:linear-gradient(115deg,#004d55,#087f78 65%,#0e6864)}
+.side .turnStrip b{border-radius:9px 4px}
+.side .person{border-radius:12px 5px}
+.side .tools button{background:#e2f3f1;border:1px solid #cbe4dd}
+.side .card{border-radius:10px;box-shadow:inset 0 0 0 2px white,inset 0 0 0 3px #cfad65,0 3px 0 #c1a474,0 6px 9px #0b514420}
+.side .card.selected{outline:2px solid #13987e}
+.side .turnTitle strong{font-size:17px}
+.tableWrap{--oct:polygon(30.6% 0,69.4% 0,100% 30.6%,100% 69.4%,69.4% 100%,30.6% 100%,0 69.4%,0 30.6%);filter:drop-shadow(0 14px 10px #01142788);transform:perspective(1450px) rotateX(9deg);transform-origin:center;isolation:isolate}
+.plinth,.tableWrap:before,.tableWrap:after{content:'';position:absolute;inset:0;clip-path:var(--oct);pointer-events:none}
+.tableWrap:before{transform:translateY(3.1cqw);background:linear-gradient(90deg,#071827,#183637 27%,#122c32 31% 69%,#091b27 70%,#1a3545)}
+.tableWrap:after{transform:translateY(2.55cqw);background:linear-gradient(90deg,#a26d37,#ffe9ae 30%,#aa6f32 31%,#fcd89c 55%,#a46d36 69%,#ffe2a0 70%,#976432);z-index:-1}
+.tableWrap:before{z-index:-2}
+.plinth{transform:translateY(2.05cqw);background:linear-gradient(90deg,#0d343c 0%,#236059 29%,#388479 30%,#114448 31%,#0c3a44 69%,#072937 70%,#19514d)}
+.tableWrap .board{background:radial-gradient(ellipse at 40% 32%,#fff8df,#f8e3b7 59%,#d5a768);clip-path:var(--oct)}
+.board .spot{background:radial-gradient(ellipse at 57% 95%,#e9c68c,#b87f48 67%,#855031);box-shadow:inset .22cqw .41cqw .57cqw #49230eb5,0 .22cqw .12cqw #fff8dd}
+.board .spot.safe,.board .spot.nest{box-shadow:inset .12cqw .28cqw .43cqw #072537b8,0 .14cqw .13cqw #fffb}
+.board .ball{background:radial-gradient(ellipse at 32% 20%,white 3%,#fff9 10%,transparent 24%),radial-gradient(ellipse at 56% 80%,#fff9,transparent 44%),radial-gradient(circle at 42% 31%,color-mix(in srgb,var(--c),white 30%),var(--c) 43%,color-mix(in srgb,var(--c),#12314b 65%) 83%);box-shadow:inset 0 -.3cqw .32cqw #132d414d,.1cqw .45cqw .46cqw #2d1b10ae,0 0 .35cqw white}
+.board .center.seal{background:radial-gradient(ellipse at 46% 26%,#217770,#0a4249 61%,#082939);box-shadow:inset 0 .8cqw 1.5cqw #041622be,0 .4cqw .6cqw #ffe69cb5,0 0 0 .55cqw #8c5928}
+.side .reactions{padding:5px 0 0;border:none;justify-content:flex-end;margin:0}
+.side .reactions .emoteLaunch{display:flex;gap:8px;align-items:center;justify-content:center;width:auto;padding:4px 15px 4px 5px;min-height:44px;background:linear-gradient(120deg,#194655,#0a6464);color:white;font-size:14px;border-radius:24px;border:1px solid #dcc58e;box-shadow:0 2px 5px #11314832;outline:none}
+.emoteLaunch i{width:34px;box-shadow:0 0 0 1px #fff3c5}
+.emoteLaunch b{color:#ffe3a1}
+.side .reactions button.emoteLaunch:hover{transform:translateY(-2px)}
+dialog:has(.reactionGrid){width:min(440px,94vw);padding:20px;max-height:90dvh;overflow:auto}
+dialog::backdrop{background:#031f35a3;backdrop-filter:blur(4px)}
+#reactionTitle{margin:4px 0 18px;font-size:22px;color:#144950}
+.reactionGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.reactionGrid button{display:grid;gap:4px;place-items:center;padding:6px 3px;border-radius:14px;font-size:13px;background:#e2f4ef;border:1px solid #baddd8}
+.reactionGrid button:hover{background:#fff1c2;transform:translateY(-2px)}
+.reactionGrid .face{width:94%;box-shadow:0 0 0 2px white,0 2px 5px #12343b40}
+.face:is(.f4,.f5,.f6,.f7,.f8,.f9,.f10,.f11){background-image:url('emo.jpg');background-size:404% 202%}
+.face.f4{background-position:0 0}.face.f5{background-position:33.333% 0}.face.f6{background-position:66.666% 0}.face.f7{background-position:100% 0}
+.face.f8{background-position:0 100%}.face.f9{background-position:33.333% 100%}.face.f10{background-position:66.666% 100%}.face.f11{background-position:100% 100%}
+@media(min-width:951px){.play{grid-template-columns:min(52vw,calc(100dvh - 132px),800px) minmax(370px,472px);padding:0 2.4vw 32px}}
+@media(max-width:950px){.tableWrap{transform:perspective(1200px) rotateX(6deg)}.side.panel{padding:12px;gap:7px}.side .turnTitle strong{font-size:15px}.play{gap:20px}.reactionGrid{gap:6px}.game header button{padding:6px 8px}.side .reactions{justify-content:center}}
+

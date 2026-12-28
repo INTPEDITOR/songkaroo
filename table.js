@@ -1,9 +1,15 @@
-const feelings=['미소','분노','윙크','환호']
+const feelings=['미소','분노','윙크','환호','오열','충격','졸려','하트','메롱','당황','씨익','폭소']
 let mood=0,emoteUntil=0,emoteTimer,emoteNow
 function emotes(){
- return '<div class="reactions"><span>감정표현</span>'+feelings.map((s,i)=>'<button type="button" aria-label="'+s+' 보내기" title="'+s+'" onclick="sendFace('+i+')" class="face f'+i+'"></button>').join('')+'</div>'
+ return '<div class="reactions"><button class="emoteLaunch" type=button aria-haspopup="dialog" onclick="showFaces()"><i class="face f2"></i> 감정표현 <b>⌃</b></button></div>'
+}
+function showFaces(){
+ if(!g?.p)return
+ popup('<h2 id="reactionTitle">감정표현</h2><div class="reactionGrid">'+feelings.map((name,i)=>'<button type=button aria-label="'+name+' 보내기" onclick="sendFace('+i+')"><i class="face f'+i+'"></i>'+name+'</button>').join('')+'</div>')
 }
 function sendFace(n){
+ if(Date.now()<emoteUntil){notice('잠시 후 다시 보내세요');return}
+ if(modal.open)modal.close()
  if(!g?.p||Date.now()<emoteUntil)return
  if(g.me&&!wire?.open)return notice('방장과 다시 연결한 뒤 보내 주세요')
  emoteUntil=Date.now()+1200
@@ -11,7 +17,7 @@ function sendFace(n){
  else relayFace(0,n)
 }
 function relayFace(i,n){
- if(!g?.p||!g.names[i]||!Number.isInteger(n)||n<0||n>3)return
+ if(!g?.p||!g.names[i]||!Number.isInteger(n)||n<0||n>=feelings.length)return
  displayFace(i,n)
  for(let c of clients)if(c.open&&c.bound)c.send({reaction:[i,n]})
 }
@@ -49,7 +55,7 @@ function coord(i,v){
 function ornaments(){
  let out='<svg class="engraving" aria-hidden="true" viewBox="0 0 100 100"><defs><linearGradient id="rim" x2=".75" y2="1"><stop stop-color="#a5722c"/><stop offset=".35" stop-color="#fff1b8"/><stop offset=".74" stop-color="#ad7c36"/><stop offset="1" stop-color="#fff1bd"/></linearGradient></defs>'
  const edge='M31 1H69L99 31V69L69 99H31L1 69V31Z'
- out+='<path d="'+edge+'" fill="none" stroke="#21655c" stroke-width="2"/><path d="'+edge+'" fill="none" stroke="url(#rim)" stroke-width=".68"/>'
+ out+='<path d="'+edge+'" fill="none" stroke="#11534f" stroke-width="2"/><path d="'+edge+'" fill="none" stroke="url(#rim)" stroke-width=".68"/><path d="'+edge+'" transform="translate(1.35 1.35) scale(.973)" fill="none" stroke="#a17c4260" stroke-width=".2"/>'
  out+='<circle cx="50" cy="50" r="19.1" fill="#15574e" stroke="url(#rim)" stroke-width=".7"/><circle cx="50" cy="50" r="18.4" fill="none" stroke="#fbdea0" stroke-width=".2"/>'
  for(let w=0;w<4;w++){
  let live=ids(g.n).includes(w),c=live?colors[w]:'#e6cc96'
@@ -98,7 +104,7 @@ function render(){
  let my=!g.request&&!g.offer&&g.t===g.me,win=g.win!=null,m=stage().final,pass=my&&g.opts.some(a=>a.length)&&g.opts.every(a=>!a.some(b=>b.steps.length||b.burn!=null))
  let title=g.burnTo===g.t?(my?'방해받음 · 버릴 카드 1장 선택':esc(g.names[g.t])+' · 버릴 카드 선택 중'):g.request?gifts[g.request.id][0]:g.offer?(g.offer.i===g.me?tiers[g.offer.tier]+' 증강 하나 선택':'증강 선택 중'):win?team(g.win)+' 승리!':my?(pass?'버릴 카드를 누르세요':sel<0?'카드를 선택하세요':'선택한 카드'):'다음 차례를 기다려 주세요'
  const guideHtml=sel>=0?powers()+guide():''
- app.innerHTML='<div class="play '+(first?'enter':'')+'"><div class=tableWrap><div class=board id=board>'+board(g.p,m)+overlay()+'</div></div><section class="panel stack side '+(sel>=0?'picking':'')+'"><div class=tools>'+bar()+'</div>'+turnStrip()+roster()+giftRow()+'<div class=turnTitle><strong>'+title+'</strong><small>'+(g.request?'효과 선택':g.offer?(g.picks[g.offer.i].length+1)+'/3':win?'경기 종료':my?'':team(activeSeat()))+'</small></div>'+(g.request?requestPanel():g.offer?draft():win?'<div class=result><div class="dealer face f'+(team(g.win)===team(g.me)?3:1)+'"></div>'+scoreboard()+ (g.me?'호스트가 다시 시작할 수 있어요.':'<button class=primary onclick="send(\'start\')">다시 시작</button>')+'</div>':actionBar()+hand(pass)+guideHtml)+emotes()+'</section></div>'
+ app.innerHTML='<div class="play '+(first?'enter':'')+'"><div class=tableWrap><div class=plinth aria-hidden=true></div><div class=board id=board>'+board(g.p,m)+overlay()+'</div></div><section class="panel stack side '+(sel>=0?'picking':'')+'"><div class=tools>'+bar()+'</div>'+turnStrip()+roster()+giftRow()+'<div class=turnTitle><strong>'+title+'</strong><small>'+(g.request?'효과 선택':g.offer?(g.picks[g.offer.i].length+1)+'/3':win?'경기 종료':my?'':team(activeSeat()))+'</small></div>'+(g.request?requestPanel():g.offer?draft():win?'<div class=result><div class="dealer face f'+(team(g.win)===team(g.me)?3:1)+'"></div>'+scoreboard()+ (g.me?'호스트가 다시 시작할 수 있어요.':'<button class=primary onclick="send(\'start\')">다시 시작</button>')+'</div>':actionBar()+hand(pass)+guideHtml)+emotes()+'</section></div>'
  paintFace()
  boardControls()
 }

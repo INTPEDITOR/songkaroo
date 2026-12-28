@@ -97,6 +97,7 @@ page=page.replace('앞으로 10칸','10칸 전진 또는 다음 사람 카드 �
 .replace('===perkChoice)', '===perkChoice&&x.m.burn==null)')
 .replace('perkChoice=g.opts[k][0].perk??-1','perkChoice=g.opts[k].find(m=>m.burn==null)?.perk??-1')
 .replace('if(!careful&&stage().final','if(!careful&&stage().final')
+page=page.replace('</style>',()=>fs.readFileSync('atelier.css','utf8')+'</style>')
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
 
