@@ -90,7 +90,7 @@ function handActions(html){
  return html?'<section class="handActions">'+html+'</section>':''
 }
 
-function dockTurnNotice(){
+function dockTurnNotice(){separateDraft();
  const side=document.querySelector('.play .side:not(.special)')
  const cards=side?.querySelector('.cards')
  const title=side?.querySelector(':scope > .turnTitle')
@@ -99,4 +99,19 @@ function dockTurnNotice(){
  let dock=cards.querySelector('.handActions')
  if(!dock){dock=document.createElement('section');dock.className='handActions';cards.append(dock)}
  dock.prepend(title)
+}
+
+function separateDraft(){
+ const panel=document.querySelector('.side.special')
+ if(!panel||!(g.offer||g.request))return
+ panel.classList.add('draftOnly')
+ panel.querySelector('.reactions')?.remove()
+ panel.querySelector('.buffline')?.remove()
+ const tools=panel.querySelector('.tools')
+ if(tools){
+  const bar=document.createElement('aside')
+  bar.className='side draftControls'
+  bar.append(tools)
+  panel.before(bar)
+ }
 }
