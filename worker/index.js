@@ -704,14 +704,14 @@ function moves(s,c,direct){
  let p=s.p,t=s.t,done=i=>p.slice(i*4,i*4+4).every(x=>x>=76),a=done(t)?(t+2)%4:t,out=[]
  function go(q,i,d,prev=[],dead=[]){
  let r=q.slice(),v=r[i],w=owner(i),path=[],hits=dead.slice()
- let at=x=>r.findIndex((z,j)=>j!==i&&z>=0&&z<76&&pos(j,z)===x)
+ const canFinish=w===a||(c===5&&s.n===4&&w===(t+2)%4);let at=x=>r.findIndex((z,j)=>j!==i&&z>=0&&z<76&&pos(j,z)===x)
  let base=j=>r[j]===0||at((pos(j,r[j])+75)%76)>=0
  if(!d){if(v!==-1||at(w*19)>=0&&base(at(w*19)))return;v=0;path.push(v)}
  else if(v<0||v>=76&&d<0||w!==a&&(v>=76||base(i)))return
  for(let k=1;k<=Math.abs(d||1);k++){
- if(d)v=d>0&&v===75?0:d>0&&w===a&&v===74?76:v+Math.sign(d)
+ if(d)v=d>0&&v===75?0:d>0&&canFinish&&v===74?76:v+Math.sign(d)
  if(v<0)v+=76
- if(v>=76&&(d<0||w!==a))v%=76
+ if(v>=76&&(d<0||!canFinish))v%=76
  if(v>79)return
  if(d)path.push(v)
  let j=v>=76?r.findIndex((z,b)=>z===v&&owner(b)===w):at(pos(i,v))

@@ -151,3 +151,7 @@ body .lobby.room .roomActions button.mini,body.game .side .tools .roomActions bu
 body.game .side .tools{margin-top:4px}
 }
 
+
+body.game .side .cards button.card[aria-label*="10칸"] span:last-child,body.game .side .cards button.card[aria-label*="새 공"] span:last-child{font-size:clamp(11px,3.1vw,15px);line-height:1.2;margin-top:4px}
+body.game .side .cards button.card[aria-label*="10칸"] .gemArt{height:34%}
+
