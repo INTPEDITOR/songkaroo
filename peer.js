@@ -121,7 +121,7 @@ async function fetch(url,opts){
  if(!ownerCode&&!failed&&x.act!=='leave'){try{await connect(x.code,true)}catch{stopPeer();failed=true}}
  result=await local(x)
  }else{
- try{result=await remote(x);statusText('방장과 연결됨')}catch{
+ try{result=await remote(x);statusText('')}catch{
  if(x.act==='leave')result={}
  else{statusText('방장 연결 대기 중');return Response.json({error:'방장에게 연결할 수 없어요. 코드와 네트워크를 확인하세요.'})}
  }

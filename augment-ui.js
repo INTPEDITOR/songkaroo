@@ -2,7 +2,7 @@ let augMode=false,perkChoice=null
 function setAug(v,e){
  augMode=v
  for(let b of e.parentNode.children)b.classList.toggle('on',b===e)
- $('explainMode').textContent=v?'구슬이 도착할 때마다 증강 선택 · 최대 3개':'기본 카드 효과로 플레이합니다'
+ $('explainMode').textContent=v?'구슬이 도착할 때마다 증강 선택 · 최대 3개':''
 }
 function powerBadge(id){
  return '<span class="tier t'+Math.floor(id/20)+'">'+icon(id)+['S','G','P'][Math.floor(id/20)]+String(id%20+1).padStart(2,'0')+' '+gifts[id][0]+'</span>'

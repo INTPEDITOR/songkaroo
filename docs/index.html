@@ -282,7 +282,7 @@ body:not(.low) .enter .cards .card{animation:dealIn .36s backwards}
 body.game,body:has(.room){background:radial-gradient(ellipse at 32% 42%,#318d89 0,#175c66 43%,#112e47 86%);isolation:isolate}
 body.game:before,body:has(.lobby.room):before{
  background:url('sd.png') 0 0/208px 208px repeat,url('sd.png') 104px 104px/208px 208px repeat;
- inset:-24%;transform:rotate(-12deg);opacity:.093;filter:grayscale(.75);pointer-events:none}
+ inset:-24%;transform:rotate(-12deg);opacity:.067;filter:grayscale(.75);pointer-events:none}
 body.game:after,body:has(.room):after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 10% 20%,#ffecb8 0 1px,transparent 2px) 0 0/173px 167px,radial-gradient(circle at 75% 60%,#bffce6 0 1px,transparent 2px) 0 0/237px 141px;opacity:.4}
 header>strong{font-weight:900;letter-spacing:-.06em}
 .game header,.roomHeader,body:has(.room) header{background:linear-gradient(180deg,#0c263dd6,#0b263e00)}
@@ -330,6 +330,8 @@ dialog::backdrop{background:#031f35a3;backdrop-filter:blur(4px)}
 @media(min-width:951px){.play{grid-template-columns:min(52vw,calc(100dvh - 132px),800px) minmax(370px,472px);padding:0 2.4vw 32px}}
 @media(max-width:950px){.tableWrap{transform:perspective(1200px) rotateX(6deg)}.side.panel{padding:12px;gap:7px}.side .turnTitle strong{font-size:15px}.play{gap:20px}.reactionGrid{gap:6px}.game header button{padding:6px 8px}.side .reactions{justify-content:center}}
 
+
+#explainMode:empty,#status:empty{display:none}.side .tools:has(#status:empty){justify-content:flex-end}.enter .sep:empty{height:1px;background:#cce2df;margin:5px 0}
 </style><header><strong>♧ 송카루</strong><div><button id=account onclick="records()">내 기록</button> <button onclick="help()">규칙 보기</button> <button onclick="settings()">⚙ 설정</button></div></header><main id="app"></main><dialog id="modal"></dialog><div id="note" role=status></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>const tiers=['실버','골드','프리즘']
 const gifts=[
@@ -1268,7 +1270,7 @@ async function gameRequest(url,opts){
  if(!ownerCode&&!failed&&x.act!=='leave'){try{await connect(x.code,true)}catch{stopPeer();failed=true}}
  result=await local(x)
  }else{
- try{result=await remote(x);statusText('방장과 연결됨')}catch{
+ try{result=await remote(x);statusText('')}catch{
  if(x.act==='leave')result={}
  else{statusText('방장 연결 대기 중');return Response.json({error:'방장에게 연결할 수 없어요. 코드와 네트워크를 확인하세요.'})}
  }
@@ -1514,7 +1516,7 @@ let augMode=false,perkChoice=null
 function setAug(v,e){
  augMode=v
  for(let b of e.parentNode.children)b.classList.toggle('on',b===e)
- $('explainMode').textContent=v?'구슬이 도착할 때마다 증강 선택 · 최대 3개':'기본 카드 효과로 플레이합니다'
+ $('explainMode').textContent=v?'구슬이 도착할 때마다 증강 선택 · 최대 3개':''
 }
 function powerBadge(id){
  return '<span class="tier t'+Math.floor(id/20)+'">'+icon(id)+['S','G','P'][Math.floor(id/20)]+String(id%20+1).padStart(2,'0')+' '+gifts[id][0]+'</span>'
@@ -1564,7 +1566,7 @@ function cardEffect(){return g.hand[sel]}
 function powerTitle(){return perkChoice>=0&&perkChoice!==null?gifts[perkChoice][0]:desc[g.hand[sel]][1]}
 
 
-function home(){g=null;augMode=false;document.body.classList.remove('game');app.innerHTML='<div class="lobby enter"><section class="panel stack"><div class=tag>SONG MINT　✦　MARBLE CLUB</div><h1>송카루</h1><label>게스트 닉네임<input id=nick maxlength=10 required autocomplete="nickname" placeholder="닉네임을 입력하세요 (1~10자)"></label><div class="row mode"><button class=on onclick="pick(2,this)">1 대 1</button><button onclick="pick(4,this)">2 대 2 팀전</button></div><div class="row mode variants"><button class=on onclick="setAug(false,this)">일반 모드</button><button onclick="setAug(true,this)">✦ 증강 모드</button></div><small id=explainMode>기본 카드 효과로 플레이합니다</small><button class=primary onclick="send(\'create\')">방 만들기</button><div class=sep>방장의 브라우저가 게임을 진행합니다</div><div class=row><input id=code maxlength=6 placeholder="6자리 방 코드" style="text-transform:uppercase"><button class=join onclick="send(\'join\')">입장하기</button></div></section></div>';mode=2;$('nick').value=sessionStorage.nick||'';$('code').value=new URLSearchParams(location.search).get('room')||'';if(location.search)history.replaceState(null,'',location.pathname)}
+function home(){g=null;augMode=false;document.body.classList.remove('game');app.innerHTML='<div class="lobby enter"><section class="panel stack"><div class=tag>SONG MINT　✦　MARBLE CLUB</div><h1>송카루</h1><label>닉네임<input id=nick maxlength=10 required autocomplete="nickname" placeholder="1~10자"></label><div class="row mode"><button class=on onclick="pick(2,this)">1 대 1</button><button onclick="pick(4,this)">2 대 2 팀전</button></div><div class="row mode variants"><button class=on onclick="setAug(false,this)">일반 모드</button><button onclick="setAug(true,this)">✦ 증강 모드</button></div><small id=explainMode></small><button class=primary onclick="send(\'create\')">방 만들기</button><div class=sep></div><div class=row><input id=code maxlength=6 placeholder="6자리 방 코드" style="text-transform:uppercase"><button class=join onclick="send(\'join\')">입장하기</button></div></section></div>';mode=2;$('nick').value=sessionStorage.nick||'';$('code').value=new URLSearchParams(location.search).get('room')||'';if(location.search)history.replaceState(null,'',location.pathname)}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&['nick','code'].includes(e.target.id)&&!e.isComposing&&!modal.open){e.preventDefault();send($('code').value.trim()?'join':'create')}})
 function pick(n,e){mode=n;for(let b of e.parentNode.children)b.classList.toggle('on',b===e)}
 
@@ -1572,7 +1574,7 @@ function team(i){return g.n===2?names[i]:(i%2?'B팀':'A팀')}
 function people(){return lounge()}
 function invite(){if(failed){failed=false;location.reload();return}let u=location.origin+location.pathname+'?room='+g.code;if(!navigator.clipboard)return prompt('초대 주소',u);navigator.clipboard.writeText(u).then(()=>notice('초대 주소 복사 완료'),()=>prompt('초대 주소',u))}
 function leave(){if(confirm(g.me?'나가면 진행 중인 경기가 종료됩니다. 나갈까요?':'방을 닫을까요?'))send('leave')}
-function bar(){return '<div id=status>'+(!g.me?(failed?'연결 실패 · AI 전용':'내가 방장 · 탭을 열어 두세요'):'방장과 연결됨')+'</div><div class=row><button class=mini onclick="invite()">'+(failed?'다시 연결':'방 '+g.code+' · 초대')+'</button><button class=mini onclick="leave()">나가기</button></div>'}
+function bar(){return '<div id=status>'+(!g.me?(failed?'연결 실패 · AI 전용':g.p?'':'방장이 탭을 닫으면 게임이 중단됩니다'):'')+'</div><div class=row><button class=mini onclick="invite()">'+(failed?'다시 연결':'방 '+g.code+' · 초대')+'</button><button class=mini onclick="leave()">나가기</button></div>'}
 function lobby(){document.body.classList.remove('game');app.innerHTML='<div class="lobby room"><section class="panel stack">'+bar()+'<div class=tag><div class="dealer face f0"></div>SONG MINT　✦　LOBBY</div><h2>'+(g.aug?'증강 모드':'일반 모드')+' · '+(g.n===2?'1 대 1':'2 대 2')+'</h2>'+people()+'<button class=primary onclick="send(\''+(g.me?'ready':'start')+'\')">'+(!g.me?'게임 시작':g.ready[g.me]?'준비 취소':'준비 완료')+'</button></section></div>'}
 const angle=(i,r)=>[50-Math.sin(i*Math.PI/32)*r,50+Math.cos(i*Math.PI/32)*r],xy=([x,y])=>'left:'+x+'%;top:'+y+'%;'
 
