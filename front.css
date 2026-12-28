@@ -174,3 +174,15 @@ body.game .side .cards button.card span:last-child{font-size:clamp(13px,17cqi,19
 body.game .side .cards button.card:is([aria-label*="10칸"],[aria-label*="새 공"]) span:last-child{font-size:clamp(11px,14cqi,15px);letter-spacing:-.035em!important}
 @media(max-width:900px){body.game .side .cards button.card{width:min(22vw,100px,16dvh)}}
 
+
+@media(min-width:821px) and (aspect-ratio>1/1){
+ body .lobby.enter .sprite{top:1.5dvh;bottom:auto;left:-2.8vw;width:min(70vw,calc(113vw - 511px),116dvh)}
+}
+
+
+body.game .arena .board button.point,
+body.game .arena .board button.point:is(:hover,:focus,:active,:focus-visible){
+ transform:none!important;translate:-50% -50%!important;scale:1!important;animation:none!important;transition:filter .12s;min-height:0;min-width:0;padding:0
+}
+body.game .arena .board button.point.piece:is(:hover,:focus-visible){outline-color:white;box-shadow:0 0 0 .5cqw #087868,0 0 1.3cqw #64ffdb}
+

@@ -20,7 +20,16 @@ function fitScreen(){
  const room=scene.classList.contains('room')
  const narrow=home&&matchMedia('(max-width:820px),(max-aspect-ratio:1/1)').matches
  const available=innerHeight-(home?(narrow?Math.min(innerHeight*.335,innerWidth*.68):66):room?30:5)
- const ratio=Math.min(1,available/Math.max(1,target.offsetHeight),innerWidth/Math.max(1,target.offsetWidth))
+ let height=target.offsetHeight
+ if(!room&&!home&&!target.querySelector('.side.special')){
+  const board=target.querySelector('.arena'),hand=target.querySelector('.cards')
+  if(board&&hand){
+   const css=getComputedStyle(board)
+   height=board.offsetHeight+parseFloat(css.marginTop)+parseFloat(css.marginBottom)+hand.offsetHeight+parseFloat(getComputedStyle(target).paddingTop)+14
+   if(innerWidth<=900)height+=110
+  }
+ }
+ const ratio=Math.min(1,available/Math.max(1,height),innerWidth/Math.max(1,target.offsetWidth))
  const zoom=String(Math.max(.25,Math.floor(ratio*1000)/1000))
  if(!room&&!home){target.style.setProperty('--stageScale',zoom);return} if(target.style.zoom!==zoom)target.style.zoom=zoom
 }
