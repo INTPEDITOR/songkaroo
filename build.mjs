@@ -130,6 +130,7 @@ if(!page.includes('handActions(actionBar()+guideHtml)'))throw Error('Missing han
 page=page.replace('__MINT_PREVIEW__','data:image/png;base64,'+fs.readFileSync('dealer-preview.png').toString('base64')).replaceAll('mint-fine.png','mint-fine.png?v=2')
 page=page.replace(' paintFace()\n boardControls()', ' paintFace()\n dockTurnNotice()\n boardControls()')
 if(!page.includes('dockTurnNotice()\n boardControls()'))throw Error('Missing notice dock')
+page=page.replace(/<button class=mini onclick="invite\(\)">.*?<\/button>/,button=>"' + (g.p ? '' : '"+button+"') + '")
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
 
