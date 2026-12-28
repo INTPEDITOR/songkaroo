@@ -766,7 +766,7 @@ body.game .arena .board button.point:is(:hover,:focus,:active,:focus-visible){
 }
 body.game .arena .board button.point.piece:is(:hover,:focus-visible){outline-color:white;box-shadow:0 0 0 .5cqw #087868,0 0 1.3cqw #64ffdb}
 
-</style><header><div><button onclick="settings()">⚙ 설정</button></div></header><main id="app"></main><dialog id="modal"></dialog><div id="note" role=status></div>
+</style><main id="app"></main><dialog id="modal"></dialog><div id="note" role=status></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>const tiers=['실버','골드','프리즘']
 const gifts=[
 ['보험 들어놨지','처음 잡히면 빈 출발점으로 귀환합니다.'],
@@ -2284,7 +2284,7 @@ function choose(k){if(busy)return;fx('pick');if(g.request)return notice('먼저 
  if(busy)return notice('이동 중이에요');if(g.me!==g.t)return notice('내 차례에 선택할 수 있어요')
  let c=g.hand[k]
  if(!g.opts[k]?.length)return notice(c===11?'교환 가능한 두 말이 없어요':c===4?'후진할 말이 없거나 길이 막혔어요':g.p.slice(g.me*4,g.me*4+4).every(v=>v<0)?'새 공 놓기 카드가 필요해요':'보호된 말이나 내 말에 막히거나 남은 칸이 부족해요')
- if(sel===k)return cancelPick();perkChoice=g.opts[k].find(m=>m.burn==null)?.perk??-1;sel=k;trail=[];redraw()
+ if(g.opts.every(a=>a.every(m=>!m.steps.length&&m.burn==null))){sel=k;trail=[];index=0;return send('play')} if(sel===k)return cancelPick();perkChoice=g.opts[k].find(m=>m.burn==null)?.perk??-1;sel=k;trail=[];redraw()
 }
 document.addEventListener('keydown',e=>{if(!g?.p||modal.open||g.win!=null)return;if(e.key==='Escape'&&sel>=0)cancelPick();if(/^[1-4]$/.test(e.key)&&g.hand[e.key-1])choose(e.key-1)})
 document.addEventListener('click',e=>{if(e.target.matches('.ball,.spot'))notice(sel<0?'먼저 카드를 선택하세요':'빛나는 구슬이나 도착 칸을 눌러 주세요')})

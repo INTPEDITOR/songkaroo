@@ -7,7 +7,7 @@ function test(c,list,seq,expected,check=false){
  let ui=make({confirmMoves:check?'yes':'no'},{hand:[c],opts:[list.map(steps=>({steps,hits:[]}))],me:0,t:0,p:[2,3,5]})
  ui.choose(0)
  for(let v of seq){assert(!ui.moves.length);ui.selectStep(v)}
- if(check){assert(!ui.moves.length);ui.confirmMove()}
+ if(check&&seq.length){assert(!ui.moves.length);ui.confirmMove()}
  assert.deepEqual(ui.moves,[expected])
 }
 test(8,[[step(0,8)]],[0],0)
@@ -17,5 +17,6 @@ test(7,[[step(0,7)],[step(0,3),step(1,4)]],[0,3,1],1)
 test(7,[[step(0,7)],[step(0,3),step(1,4)]],[0,7],0)
 test(4,[[step(1,-4)]],[1],0,true)
 test(6,[[]],[],0,true)
-let discard=make({},{hand:[6,2],opts:[[{steps:[]}],[{steps:[]}]],me:0,t:0,p:[-1]});discard.choose(0);discard.choose(0);discard.choose(1);assert.deepEqual(discard.moves,[]);discard.confirmMove();assert.deepEqual(discard.moves,[0])
+let discard=make({},{hand:[6,2],opts:[[{steps:[]}],[{steps:[]}]],me:0,t:0,p:[-1]});discard.choose(1);assert.deepEqual(discard.moves,[0])
+let attack=make({},{hand:[10],opts:[[{steps:[],burn:1}]],me:0,t:0,p:[-1]});attack.choose(0);assert.deepEqual(attack.moves,[])
 console.log('Direct controls OK')
