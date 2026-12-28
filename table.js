@@ -42,7 +42,7 @@ function ornaments(){
  }
  for(let j=0;j<4;j++)a+='<g transform="rotate('+j*90+' 500 500)"><path fill="#be8b40" d="M604 67l10 -6 -4 10 -10 5Z"/><path fill="#e5ca83" d="M500 289l-5 10h10Z"/></g>'
  for(let w of ids(g.n))a+='<rect x="470" y="580" width="60" height="210" rx="30" transform="rotate('+w*90+' 500 500) translate(0 136)" stroke-width="3" fill="'+colors[w]+'" fill-opacity=".24"/>'
- return a+'</g></svg>'
+ return a+(g.n===2?duelDecor():'')+'</g></svg>'
 }
 function board(p,m){
  let h=ornaments()
@@ -66,10 +66,7 @@ function roster(){
  }).join('')+'</div>'
 }
 const rankText=[null,['출발','또는 1·11칸'],['앞으로','2칸'],['앞으로','3칸'],['뒤로','4칸'],['아무 말','5칸 전진'],['앞으로','6칸'],['7칸 이동','나누기 가능'],['앞으로','8칸'],['앞으로','9칸'],['앞으로','10칸'],['다른 말과','자리 교환'],['앞으로','12칸'],['출발 또는','13칸 쓸기']]
-function sigil(c){
- let shape=({1:'M32 4L39 23L59 30L39 37L32 57L25 37L5 30L25 23Z',4:'M4 24L25 5V17Q60 15 57 54Q49 32 25 32V44Z',5:'M32 4L40 21L58 22L45 36L49 55L32 46L15 55L19 36L6 22L24 21Z',7:'M9 6H29L22 13L32 25L42 13L35 6H55V26L49 20L38 34V55H26V34L15 20L9 26Z',11:'M5 15H40V6L59 21L40 36V27H5ZM59 47H24V56L5 41L24 26V35H59Z',13:'M4 12L20 27L32 5L44 27L60 12L53 44H11ZM12 49H52V55H12Z'})[c]||'M32 4L59 31L45 31V54H19V31H5Z'
- return '<svg class="sigil" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="white" stroke="#c89d55" stroke-dasharray="2 3"/><circle cx="40" cy="40" r="33" fill="var(--pale)" stroke="#cdab65"/><path transform="translate(8 9) scale(1 .99)" d="'+shape+'" fill="currentColor" stroke="white" stroke-width="1.4" stroke-linejoin="round"/><path d="M13 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2ZM64 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#d6a24b"/></svg>'
-}
+function sigil(c){return artCard(c)}
 function hand(pass){
  return '<div class=cards>'+g.hand.map((c,k)=>{
  let kind=[1,13].includes(c)?'golden':c===4?'rose':[5,11,7].includes(c)?'lilac':'green'
@@ -85,7 +82,7 @@ function render(){
  let my=!g.request&&!g.offer&&g.t===g.me,win=g.win!=null,m=stage().final,pass=my&&g.opts.some(a=>a.length)&&g.opts.every(a=>!a.some(b=>b.steps.length))
  let title=g.request?gifts[g.request.id][0]:g.offer?(g.offer.i===g.me?tiers[g.offer.tier]+' 증강 하나 선택':'증강 선택 중'):win?team(g.win)+' 승리!':my?(pass?'버릴 카드 한 장을 골라 주세요':sel<0?'카드를 선택하세요':'선택한 카드'):esc(g.names[g.t])+' 님의 차례'
  const guideHtml=sel>=0?powers()+guide():''
- app.innerHTML='<div class="play '+(first?'enter':'')+'"><div class=tableWrap><div class=board id=board>'+board(g.p,m)+overlay()+'</div></div><section class="panel stack side '+(sel>=0?'picking':'')+'"><div class=tools>'+bar()+'</div>'+roster()+giftRow()+'<div class=speak><b>송민트</b> '+speech+'</div><div class=turnTitle><strong>'+title+'</strong><small>'+(g.request?'효과 선택':g.offer?(g.picks[g.offer.i].length+1)+'/3':win?'경기 종료':my?'내 차례':team(g.t))+'</small></div>'+(g.request?requestPanel():g.offer?draft():win?'<div class=result><div class="dealer face f'+(team(g.win)===team(g.me)?3:1)+'"></div>'+ (g.me?'호스트가 다시 시작할 수 있어요.':'<button class=primary onclick="send(\'start\')">다시 시작</button>')+'</div>':actionBar()+hand(pass)+guideHtml)+emotes()+'</section></div>'
+ app.innerHTML='<div class="play '+(first?'enter':'')+'"><div class=tableWrap><div class=board id=board>'+board(g.p,m)+overlay()+'</div></div><section class="panel stack side '+(sel>=0?'picking':'')+'"><div class=tools>'+bar()+'</div>'+roster()+giftRow()+'<div class=speak><b>송민트</b> '+speech+'</div><div class=turnTitle><strong>'+title+'</strong><small>'+(g.request?'효과 선택':g.offer?(g.picks[g.offer.i].length+1)+'/3':win?'경기 종료':my?'내 차례':team(g.t))+'</small></div>'+(g.request?requestPanel():g.offer?draft():win?'<div class=result><div class="dealer face f'+(team(g.win)===team(g.me)?3:1)+'"></div>'+scoreboard()+ (g.me?'호스트가 다시 시작할 수 있어요.':'<button class=primary onclick="send(\'start\')">다시 시작</button>')+'</div>':actionBar()+hand(pass)+guideHtml)+emotes()+'</section></div>'
  paintFace()
 }
 

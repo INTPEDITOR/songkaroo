@@ -5,7 +5,7 @@ function setAug(v,e){
  $('explainMode').textContent=v?'구슬이 도착할 때마다 증강 선택 · 최대 3개':'기본 카드 효과로 플레이합니다'
 }
 function powerBadge(id){
- return '<span class="tier t'+Math.floor(id/20)+'">'+['S','G','P'][Math.floor(id/20)]+String(id%20+1).padStart(2,'0')+' '+gifts[id][0]+'</span>'
+ return '<span class="tier t'+Math.floor(id/20)+'">'+icon(id)+['S','G','P'][Math.floor(id/20)]+String(id%20+1).padStart(2,'0')+' '+gifts[id][0]+'</span>'
 }
 function giftBook(){
  popup('<h2>증강 현황</h2><p>처음 세 번의 안전지대 진입마다 한 개를 선택합니다. 다른 사람과 같은 증강을 가져도 됩니다. 라운드는 모두의 손패가 소진될 때 끝납니다.</p><p>✦ 소모품과 직접 사용하는 능력은 내 차례의 증강 사용에서 선택하세요. 트랙 번호는 아래 민트 출발점이 1번이고 시계 방향입니다.</p>'+ids(g.n).map(i=>'<h3>'+marks[i]+' '+esc(g.names[i])+'</h3>'+g.order.map((tier,j)=>{
@@ -14,11 +14,11 @@ function giftBook(){
 }
 function giftRow(){
  if(!g.aug)return ''
- return '<button class=giftbar onclick="giftBook()">'+g.level+'라운드　증강 '+g.picks[g.me].length+'/3 '+g.order.map((x,j)=>'<span class="tier t'+x+'">'+(g.picks[g.me].length>j?'✓ ':'')+tiers[x]+'</span>').join('')+'</button>'+((g.flags.length||g.events.length)?'<div class="buffline" role=status>'+g.flags.map(x=>'<span>'+esc(x)+'</span>').join('')+'<small>'+esc(g.events[0]||'')+'</small></div>':'')
+ return '<button class=giftbar onclick="giftBook()">'+g.level+'라운드　증강 '+g.picks[g.me].length+'/3 '+g.order.map((x,j)=>'<span class="tier t'+x+'">'+(g.picks[g.me].length>j?icon(g.picks[g.me][j]):'')+tiers[x]+'</span>').join('')+'</button>'+((g.flags.length||g.events.length)?'<div class="buffline" role=status>'+g.flags.map(x=>'<span>'+esc(x)+'</span>').join('')+'<small>'+esc(g.events[0]||'')+'</small></div>':'')
 }
 function draft(){
  if(g.offer.i!==g.me)return '<div class=waiting>'+esc(g.names[g.offer.i])+' 님이 '+tiers[g.offer.tier]+' 증강을 선택하고 있어요.</div>'
- return '<div class=draft><div class="dealer face f2"></div>'+g.offer.choices.map(id=>'<button class="tier t'+g.offer.tier+'" onclick="send(\'augment\','+id+')"><i>✦</i><b>'+gifts[id][0]+'</b><span>'+gifts[id][1]+'</span></button>').join('')+'</div>'
+ return '<div class=draft><div class="dealer face f2"></div>'+g.offer.choices.map(id=>'<button class="tier t'+g.offer.tier+'" onclick="send(\'augment\','+id+')"><i>'+icon(id)+'</i><b>'+gifts[id][0]+'</b><span>'+gifts[id][1]+'</span></button>').join('')+'</div>'
 }
 function requestPanel(){
  let r=g.request
@@ -28,7 +28,7 @@ function requestPanel(){
 function actionBar(){
  if(!g.aug||!g.available?.length||g.request||g.offer||sel>=0)return ''
  let keys=[...new Set(g.available.map(([key])=>key))]
- return '<div class=abilities><small>증강 사용</small>'+keys.map(k=>'<button class="tier t'+Math.floor(k/20)+'" onclick="skillMenu('+k+')">'+gifts[k][0]+'</button>').join('')+'</div>'
+ return '<div class=abilities><small>증강 사용</small>'+keys.map(k=>'<button class="tier t'+Math.floor(k/20)+'" onclick="skillMenu('+k+')">'+icon(k)+gifts[k][0]+'</button>').join('')+'</div>'
 }
 function skillMenu(id){
  if(busy)return

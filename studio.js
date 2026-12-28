@@ -29,13 +29,14 @@ function fx(k,d=0){
  return
  }
  if(k==='step'){ping(1250,950,.073,0,.043);ping(2600,2400,.06,0,.019);return}
- if(k==='hit'||k==='catch'){ping(210,48,.32,0,.24,'triangle');ping(1500,470,.12);ping(2160,1300,.15,.04,.045);if(k==='hit')ping(460,135,.42,.06);return}
+ if(k==='hit'||k==='catch'){glass();ping(210,48,.32,0,.24,'triangle');ping(1500,470,.12);ping(2160,1300,.15,.04,.045);if(k==='hit')ping(460,135,.42,.06);return}
  if(k==='swap'){ping(320,1100,.29);ping(1100,320,.29,.06);return}
  let pitches=({out:[400,800],split:[610,920],safe:[880,1320,1760],win:[523,784,1046,1568],lose:[490,330,245],silver:[1450,2180],gold:[740,1110,1480],prism:[660,990,1320,1650,1980],emote:[680,870]})[k]
  pitches?.forEach((p,j)=>{ping(p,p,.47,j*.072);ping(p*2,p*2,.24,j*.072,.015)})
 }
 function sceneChange(old,x){
  if(!x.p)return
+ if(x.win!=null&&old?.win==null&&team(x.win)===team(x.me))finale()
  if(!old?.p||old.win!=null&&x.win==null||old.level!==x.level)for(let i=0;i<4;i++)fx('deal',i*.07)
  if(x.offer&&x.offer.i===x.me&&old?.offer?.choices?.join()!==x.offer.choices?.join())fx(['silver','gold','prism'][x.offer.tier],.28)
  if(x.aug&&old?.picks)for(let i of ids(x.n)){

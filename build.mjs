@@ -82,6 +82,13 @@ page=page.replace("function settings()",()=>fs.readFileSync('studio.js','utf8')+
 .replace("say(k)\n if(low)", "if(!low&&l.hits.length){fx('card');setTimeout(()=>say(k),($('c'+sel)?210:0)+280+Math.max(0,...l.steps.map(a=>a.path.length))*42)}else say(k)\n if(low)")
 .replace('sound=this.checked;', 'sound=this.checked;if(!sound)audio?.pause();else unlockFx();')
 page=page.replace('function burst(i)','function burst(i,pos=g.p[i])').replace("xy(coord(i,g.p[i]))+'background:", "xy(coord(i,pos))+'background:")
+page=page.replace('</style>',()=>fs.readFileSync('club.css','utf8')+'</style>')
+.replace('function medallion()',()=>fs.readFileSync('club.js','utf8')+'\nfunction medallion()')
+.replace(/function people\(\).*?\n/, 'function people(){return lounge()}\n')
+.replace(/function lobby\(\).*/,s=>s.replace('lobby enter','lobby room'))
+.replace("volumeUI()+'<h3>", "volumeUI()+musicUI()+'<h3>")
+.replace('if(!sound)audio?.pause();else unlockFx();','if(!sound){audio?.pause();clubAudio?.pause()}else unlockFx();')
+.replace("let steps=Math.max(0,...l.steps", "flourish(l,k);let steps=Math.max(0,...l.steps")
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
 
