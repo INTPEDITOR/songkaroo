@@ -103,11 +103,28 @@ function dockTurnNotice(){separateDraft();
 
 function separateDraft(){
  const panel=document.querySelector('.side.special')
- if(!panel||!(g.offer||g.request))return
+ if(!panel)return
  panel.classList.add('draftOnly')
  panel.querySelector('.reactions')?.remove()
  panel.querySelector('.buffline')?.remove()
  const tools=panel.querySelector('.tools')
+ const result=panel.querySelector('.result')
+ if(result){
+  const actions=document.createElement('div')
+  actions.className='resultActions'
+  const restart=result.querySelector('button.primary')||document.createElement('button')
+  restart.className='primary'
+  restart.textContent='다시 시작'
+  restart.disabled=g.me!==0
+  if(restart.disabled)restart.title='방장만 다시 시작할 수 있어요'
+  const leaveButton=tools.querySelector('button[onclick="leave()"]')
+  actions.append(restart,leaveButton)
+  tools.remove()
+  result.append(actions)
+  panel.classList.remove('draftOnly')
+  panel.classList.add('resultOnly')
+  return
+ }
  if(tools){
   const bar=document.createElement('aside')
   bar.className='side draftControls'
