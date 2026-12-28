@@ -1,0 +1,5 @@
+let fs=require('fs')
+let engine=fs.readFileSync('augments.js','utf8').replaceAll('queue(','askEffect(')
+fs.writeFileSync('augments.js',engine)
+let worker=fs.readFileSync('worker/index.js','utf8')
+fs.writeFileSync('worker/index.js',engine+'\n'+worker.slice(worker.indexOf('const owner=')))

@@ -1,2 +1,13 @@
-{"name":"songkaru","private":true,"type":"module","engines":{"node":">=24"},"scripts":{"start":"node server.mjs","test":"node check.mjs && node account-test.mjs","build":"node build.mjs"}}
-
+{
+  "name": "songkaru",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node check.mjs && node account-test.mjs && node cloud-test.mjs && node effect-test.mjs && node augment-test.mjs && node peer-test.mjs",
+    "build": "node sync.cjs && node build.mjs"
+  }
+}

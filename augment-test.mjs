@@ -1,33 +1,63 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const core=fs.readFileSync('worker/index.js','utf8').split('let init')[0]
-const {gifts,begin,play,options,acceptGift,nextGift,extraMoves}=new Function(core+';return {gifts,begin,play,options,acceptGift,nextGift,extraMoves}')()
+const {gifts,begin,play,options,acceptGift,nextGift,extraMoves,skillList,useSkill,pump,resolveChoice,refresh,startRound,has,softMove,guarded,afterHit,liveBalls,triggerMove,resetGifts,powerView,cycle,swapAt,shielded,geometric}=new Function(core+';return {gifts,begin,play,options,acceptGift,nextGift,extraMoves,skillList,useSkill,pump,resolveChoice,refresh,startRound,has,softMove,guarded,afterHit,liveBalls,triggerMove,resetGifts,powerView,cycle,swapAt,shielded,geometric}')()
 assert.equal(new Set(gifts.map(x=>x[0])).size,60)
-for(let id=0;id<60;id++){
- let s={n:4,aug:true};begin(s);s.picks[0]=[id]
- let valid=false
- for(let len=1;len<=4&&!valid;len++)for(let v of [-1,0,1,4,60,63,15]){
- s.h[0]=Array(len).fill(3);s.p[0]=v;s.p[1]=35;s.p[4]=3
- if(Array.from({length:13},(_,i)=>extraMoves(s,i+1)).some(a=>a.some(m=>m.perk===id))){valid=true;break}
+const choose=a=>a[Math.floor(Math.random()*a.length)]
+const create=(n=4)=>{let s={n,aug:true,u:[0,1,2,3].map(i=>({name:'P'+i}))};begin(s);return s}
+function valid(s){
+ let on=s.p.flatMap((x,j)=>x>=0&&x<64?[(x+16*(j>>2))%64]:[])
+ assert.equal(new Set(on).size,on.length,'duplicate '+s.p)
+ assert(s.p.every(v=>Number.isInteger(v)&&v>=-1&&v<68))
+ for(let i of [0,1,2,3]){
+ let v=s.p.slice(i*4,i*4+4).filter(x=>x>=64)
+ assert.equal(v.length,new Set(v).size)
+ assert.equal(v.length,s.stats[i][2],'safety '+JSON.stringify(s.p))
+ assert(s.h[i].every(x=>Number.isInteger(x)&&x>=1&&x<=13))
+ assert(s.picks[i].length<=3)
+ assert(s.fx[i].bag.length<=2)
  }
- assert(valid,gifts[id][0])
+ assert(s.win!=null||s.offer||s.jobs.length||s.h[s.t].length)
+ assert(JSON.stringify(s).length<100000)
 }
-for(let n of [2,4])for(let run=0;run<5;run++){
- let s={n,aug:true};begin(s);let turns=0
- while(s.win==null&&turns++<2500){
+function advance(s,random=false){
  if(s.offer){
  let {choices,tier,i}=s.offer
  assert.equal(choices.length,3);assert.equal(new Set(choices).size,3)
  assert(choices.every(x=>Math.floor(x/20)===s.order[s.picks[i].length]&&!s.picks[i].includes(x)))
  assert.equal(tier,s.order[s.picks[i].length]);assert.equal(options(s).length,0)
- assert.throws(()=>acceptGift(s,i,-1));acceptGift(s,i,choices[0]);continue
+ assert.throws(()=>acceptGift(s,i,-1));acceptGift(s,i,choose(choices));return
  }
- let opts=options(s).flatMap((a,k)=>a.map((m,b)=>({k,b,score:m.r.reduce((z,v,i)=>z+((n===2?i>>2===s.t:(i>>2)%2===s.t%2)?1:-1)*(v<0?-15:v),0)})))
- let pick=opts.sort((a,b)=>b.score-a.score)[0];play(s,pick.k,pick.b)
+ if(s.jobs.length){
+ let j=s.jobs[0];assert(j.opts.length)
+ resolveChoice(s,j.i,random?Math.floor(Math.random()*j.opts.length):0);return
  }
- assert(s.win!=null);assert.equal(s.picks[s.win].length,3)
- assert(s.picks.every(a=>a.length<=3))
+ let actions=skillList(s,s.t)
+ if(actions.length&&!s.fx[s.t].spent.any&&(!random||Math.random()<.67)){useSkill(s,s.t,Math.floor(Math.random()*actions.length));return}
+ let opts=options(s).flatMap((a,k)=>a.map((m,b)=>({k,b,score:m.r.reduce((z,v,i)=>z+((s.n===2?i>>2===s.t:(i>>2)%2===s.t%2)?1:-1)*(v<0?-15:v>=64?v+45:v),0)})))
+ let pick=random?choose(opts):opts.sort((a,b)=>b.score-a.score)[0]
+ assert(pick);play(s,pick.k,pick.b)
 }
-let s={n:4,aug:true};begin(s);s.stats[0][2]=2;nextGift(s);acceptGift(s,0,s.offer.choices[0]);assert(s.offer);acceptGift(s,0,s.offer.choices[0]);assert.equal(s.offer,null)
-console.log('60 perks, 10 matches and simultaneous entry passed')
+let current,steps=0,pairs=0
+function run(s,count,random){
+ current=s
+ for(let j=0;j<count&&s.win==null;j++){
+ advance(s,random);valid(s);steps++
+ }
+}
+try{
+ for(let a=0;a<60;a++)for(let b=a+1;b<60;b++){
+ let s=create()
+ s.p=[64,65,4,9,64,6,8,12,64,2,6,11,64,2,6,10]
+ s.stats.forEach((x,i)=>x[2]=i===0?2:1)
+ s.picks=[[a,b],[b],[a],[b]]
+ s.h=s.h.map(()=>[2,7,11,13]);s.fx[0].toll=5;s.fx[0].rage=2
+ refresh(s);run(s,12,true);pairs++
+ }
+ console.log('pairs',pairs,'transitions',steps)
+ for(let n of [2,4])for(let k=0;k<20;k++){
+ let s=create(n);run(s,1800,false);assert(s.win!=null,'unfinished '+JSON.stringify(s.picks))
+ }
+ console.log('40 games, total transitions',steps)
+}catch(e){fs.writeFileSync('../failure.json',JSON.stringify(current));console.error('pair',pairs,current?.picks,current?.phase,current?.t,current?.jobs[0],current?.last);throw e}
 

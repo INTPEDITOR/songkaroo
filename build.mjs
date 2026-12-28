@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import worker from './worker/index.js'
+if(!fs.readFileSync('worker/index.js','utf8').startsWith(fs.readFileSync('augments.js','utf8')))throw Error('Run node sync.cjs first')
 const html=await (await worker.fetch(new Request('https://local/'))).text()
 const engine=fs.readFileSync('worker/index.js','utf8').split('const html=')[0].replace('export default','const worker=').replace('code,me,v:rev','code,me,matchId:s.game,summary:s.stats?.[me],v:rev')
 let page=html.replace('<script>',()=>'<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>'+engine+fs.readFileSync('peer.js','utf8'))
@@ -62,6 +63,11 @@ page=page.replace('function home()',()=>fs.readFileSync('augment-ui.js','utf8')+
 .replace("sel=k;trail=[];redraw()", "perkChoice=g.opts[k][0].perk??-1;sel=k;trail=[];redraw()")
 .replace("function choose(k){","function choose(k){if(g.offer)return notice('증강 선택 후 진행됩니다');")
 
+page=page.replace("function choose(k){if(g.offer)","function choose(k){if(g.request)return notice('먼저 증강 효과를 선택하세요');if(g.offer)")
+.replace("a.d===0?'출발'", "a.stay?'정지':a.d===0?'출발'")
+.replace("if(!animate){trail=[]","if(!animate){trail=[]")
+.replace("sel=-1;index=0;if(!animate)","sel=-1;index=0;if(!animate)")
+.replace("let animate=g?.p&&x.last", "let animate=g?.p&&x.last")
 new Function(page.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('docs/index.html',page)
 

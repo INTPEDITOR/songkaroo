@@ -57,7 +57,7 @@ function serve(c){
  }
  if(!msg?.request)return
  const x=msg.request
- if(x.code!==ownerCode||!['join','get','ready','leave','play','augment'].includes(x.act)||typeof x.id!=='string'||!Number.isSafeInteger(msg.seq))return
+ if(x.code!==ownerCode||!['join','get','ready','leave','play','augment','skill','respond'].includes(x.act)||typeof x.id!=='string'||!Number.isSafeInteger(msg.seq))return
  if(c.bound&&c.bound!==x.id)return
  c.bound=x.id
  let value=await local(x)
@@ -66,7 +66,7 @@ function serve(c){
 }
 function connect(code,hosting){
  if(typeof Peer==='undefined')return Promise.reject(Error('연결 모듈 로드 실패'))
- const key='songkaru-v3-'+code
+ const key='songkaru-v4-'+code
  return new Promise((ok,no)=>{
  let done=false
  let fail=()=>{if(!done){done=true;clearTimeout(limit);no(Error('방장 연결 실패'))}}
